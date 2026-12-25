@@ -19,7 +19,7 @@ ON THE PHONE
 
 UPDATING THE APP LATER
  Upload the new files over the old ones (step 3). If index.html changed, also bump the APP cache name in sw.js
- (e.g. rt-app-v90 -> rt-app-v91) so phones fetch the new version.
+ (e.g. rt-app-v96 -> rt-app-v97) so phones fetch the new version.
 
 RACE MODE (base station)
  Tap Connect and pick the base station (RT-Base-xxxx). The whole app becomes race control

@@ -95,6 +95,9 @@ main{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-rig
 #ptChev{font-style:normal;color:var(--muted);transition:transform .15s}.ptShut #ptChev{transform:rotate(-90deg)}.ptShut .grid{display:none}
 .modeBox{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}.modeBox .seg{border:0;margin:0;background:none}
 #moreBtn{padding:9px 12px;font-size:18px;line-height:1}.modeBox .seg{display:none}
+.workCard{display:block;width:100%;text-align:left;font:inherit;color:var(--fg)}.workCard .lbl{display:flex;justify-content:space-between}.workCard b{display:block;font-size:17px;margin:4px 0 2px}.workCard span.s{display:block;color:var(--muted);font-size:14px;line-height:1.4}.workCard span.p{display:block;font-size:14px;margin-top:6px;color:var(--green)}.workCard span.p.w{color:var(--yellow)}
+.trimRow{display:flex;align-items:center;gap:8px;margin-bottom:6px}.trimRow span{flex:1}.trimRow b{font-variant-numeric:tabular-nums}#trimPanel input[type=range]{width:100%}
+body.trimming :is(#rideTab,#summary,#workCard,#lapNav,#vsRow,#gapWrap,#ptBox,#lapsCard,.tlBar,.modeBox,#rideNote,#renameBtn,#moreBtn,#favBtn,#marksBtn){display:none!important}
 .rideMenu{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:-4px 0 12px;overflow:hidden}.rideMenu button{background:none;border:0;border-top:1px solid var(--line);color:var(--fg);text-align:left;padding:13px 16px;font:inherit;font-size:15px}.rideMenu button:first-child{border-top:0}.rideMenu button[hidden]{display:none}.rideMenu button.danger{color:var(--red)}
 .tbRow{display:flex;align-items:center;gap:10px;padding:4px 8px 8px 14px;font-size:13px;color:var(--muted)}.tbRow div{flex:1;min-width:0}.tbRow b{color:var(--fg);font-weight:650}
 .tbRow .btn{padding:6px 12px;font-size:13px}.tbRow .btn.pri{background:var(--accent);color:var(--onaccent)}
@@ -334,7 +337,7 @@ body.island main{padding-bottom:190px}#toast{bottom:calc(92px + env(safe-area-in
       <button id="moreBtn" class="btn" aria-label="More">&#8943;</button>
     </div>
     <div id="rideMenu" class="rideMenu" hidden>
-      <button id="rmNote">Add a note</button><button id="rmMode"></button><button id="rCsv">Download review file</button><button id="delRideBtn" class="danger">Delete ride</button>
+      <button id="rmNote">Add a note</button><button id="rmTrim">Trim ride</button><button id="rmMode"></button><button id="rCsv">Download review file</button><button id="delRideBtn" class="danger">Delete ride</button>
     </div>
     <textarea id="rideNote" rows="1" maxlength="400" placeholder="Add a note - tyre pressures, clickers, conditions…"></textarea>
     <div class="seg" id="rideTab"><button data-t="ride" class="on">Ride</button><button data-t="ana">Insights</button></div>
@@ -342,11 +345,22 @@ body.island main{padding-bottom:190px}#toast{bottom:calc(92px + env(safe-area-in
     <div id="ridePane">
     <div class="modeBox"><div class="seg" id="modeSeg"><button data-m="0">Track</button><button data-m="1">Adventure</button></div>
       <div id="trackBanner" class="tbRow" hidden><div id="trackBannerText"></div><button id="trackBannerBtn" class="btn"></button></div></div>
+    <button id="workCard" class="card workCard" hidden></button>
     <div id="summary" class="card summary"></div>
     <div class="mapWrap">
       <canvas id="map"></canvas>
       <div class="mapBtns"><button id="layerBtn">Satellite</button><button id="colourBtn">Speed</button><button id="fitBtn">Fit</button><button id="marksBtn">Marks</button></div>
       <div id="mapNote" class="mapNote" hidden></div><div id="attrib" class="attrib"></div>
+    </div>
+    <div id="trimPanel" class="card" hidden>
+      <div class="lbl" style="margin-bottom:8px">Trim ride</div>
+      <button class="btn" id="tmDrive" hidden style="width:100%;margin-bottom:12px"></button>
+      <div class="trimRow"><span>Start <b id="tmA"></b></span><button class="btn" data-n="a-5" aria-label="Start 5 seconds earlier">&minus;5 s</button><button class="btn" data-n="a5" aria-label="Start 5 seconds later">+5 s</button></div>
+      <input id="tmInA" type="range" min="0" step="1" aria-label="Start">
+      <div class="trimRow" style="margin-top:12px"><span>End <b id="tmB"></b></span><button class="btn" data-n="b-5" aria-label="End 5 seconds earlier">&minus;5 s</button><button class="btn" data-n="b5" aria-label="End 5 seconds later">+5 s</button></div>
+      <input id="tmInB" type="range" min="0" step="1" aria-label="End">
+      <p class="note" id="tmNote" style="margin:12px 0"></p>
+      <div class="row"><button id="tmSave" class="btn pri">Trim ride</button><button id="tmCancel" class="btn">Cancel</button><button id="tmUndo" class="btn" hidden>Put it all back</button></div>
     </div>
     <div id="setupPanel" class="card" hidden>
       <div class="lbl" style="margin-bottom:8px">Track setup</div>
@@ -384,10 +398,10 @@ body.island main{padding-bottom:190px}#toast{bottom:calc(92px + env(safe-area-in
 
 <section id="v-help" hidden>
   <div class="card help"><h3>Riding</h3>
-    <p><b>Start:</b> wait for the green GPS light, then hold Ride 1 s.</p>
-    <p><b>Pause:</b> hold Ride, let go on blue. Tap Ride to carry on.</p>
-    <p><b>Finish:</b> hold Ride 4 s (all red). Connect the phone to copy it over.</p>
-    <p style="margin:0"><b>Marker:</b> tap to mark a spot.</p></div>
+    <p><b>Start:</b> wait for the green GPS light, then hold the button 1 s.</p>
+    <p><b>Pause:</b> hold the button, let go on blue. Tap to carry on.</p>
+    <p><b>Finish:</b> hold it 4 s, let go when all red. Ends itself after 15 min parked.</p>
+    <p style="margin:0"><b>Marker:</b> tap while recording.</p></div>
   <div class="card help"><h3>Lights</h3>
     <div class="lights">
       <div><i style="background:var(--green)"></i><div><b>Battery</b><span>Green · yellow under 50% · red under 20%</span></div></div>
@@ -397,16 +411,17 @@ body.island main{padding-bottom:190px}#toast{bottom:calc(92px + env(safe-area-in
     <p style="margin:10px 0 0">Over the line all lights flash: <b class="purple">purple</b> best, <b class="green">green</b> faster, <b class="yellow">yellow</b> slower. Amber = you forgot to start.</p></div>
   <div class="card help"><h3>Tracks &amp; Insights</h3>
     <p>Ride 3 laps somewhere new and the track sets itself up. Red laps don't count - tap <b>Count it</b> if one was fine.</p>
-    <p style="margin:0">Insights shows where you lose time. On the map: yellow arcs = jumps, blue = wheelies.</p></div>
+    <p><b>What to work on</b> is the biggest thing slowing you down. Tap it for the rest.</p>
+    <p style="margin:0"><b>Trim</b> off a drive home: open the ride, tap ⋯. On the map: yellow arcs = jumps, blue = wheelies.</p></div>
   <div class="card help"><h3>Timer &amp; starts</h3>
     <p><b>Timer:</b> set it on the Live tab. Lights flash white when it's up.</p>
-    <p style="margin:0"><b>Start practice:</b> tap Ride 3 times, sit still, go on green.</p></div>
+    <p style="margin:0"><b>Start practice:</b> Live tab → <b>Practise a start</b>, sit still, go on green.</p></div>
   <div class="card help"><h3>Racing</h3>
     <p style="margin:0">Riders turn on Settings &gt; Live timing. Race control taps Connect, picks the base station, and runs practice, races and red flags from the phone.</p></div>
   <div class="card help"><h3>Not working?</h3>
     <p><b>Can't connect:</b> Chrome on Android, Bluefy on iPhone. Or switch the unit off and on.</p>
     <p style="margin:0"><b>No GPS:</b> needs open sky - give it a minute.</p></div>
-  <p class="note" style="text-align:center;margin:4px 0 20px">RideTracker v4.0</p>
+  <p class="note" style="text-align:center;margin:4px 0 20px">RideTracker v5.0</p>
 </section>
 <section id="v-tracks" hidden>
   <div id="trList"></div>
@@ -453,8 +468,7 @@ body.island main{padding-bottom:190px}#toast{bottom:calc(92px + env(safe-area-in
   </div>
   <div class="card stShut" id="stCard">
     <button class="lapsHead" id="stHead"><span class="lbl">Unit status</span><span id="stSum"></span><i id="stChev">&#9662;</i></button>
-    <div id="stBody" style="margin-top:12px"><div class="kv" id="dStatus"></div>
-      <div class="row" style="margin-top:12px"><button class="btn" id="reportBtn">Unit report for Claude</button></div></div>
+    <div id="stBody" style="margin-top:12px"><div class="kv" id="dStatus"></div></div>
   </div>
   <div class="card">
     <div id="details">
@@ -491,7 +505,8 @@ const BLE={dev:null,cmd:null,up:null,data:null,id:1,pend:new Map(),ok:false,lock
   async pick(){this.dev=await navigator.bluetooth.requestDevice({filters:[{namePrefix:'MX-'},{namePrefix:'RT-Base'},{services:[SVC]}],optionalServices:[SVC]});this.watch();await this.open();},
   async remembered(){                            // Chrome can reconnect to a unit picked before, without asking again
     if(!navigator.bluetooth.getDevices)return false;
-    try{const want=LS.get('mxUnit',''),wid=LS.get('mxDevId','');const ds=(await navigator.bluetooth.getDevices()).filter(x=>!/^RT-Base/.test(x.name||''));   // bike units only - race mode is opened on purposeconst d=ds.find(x=>wid&&x.id===wid)||ds.find(x=>x.name===want)||ds.find(x=>(x.name||'').startsWith('MX-'))||(ds.length===1?ds[0]:null);
+    try{const want=LS.get('mxUnit',''),wid=LS.get('mxDevId','');const ds=(await navigator.bluetooth.getDevices()).filter(x=>!/^RT-Base/.test(x.name||''));   // bike units only - race mode is opened on purpose
+      const d=ds.find(x=>wid&&x.id===wid)||ds.find(x=>x.name===want)||ds.find(x=>(x.name||'').startsWith('MX-'))||(ds.length===1?ds[0]:null);
       if(!d)return false;this.dev=d;this.watch();await this.open();return true;}catch(e){return false;}},
   watch(){if(this.dev._w)return;this.dev._w=1;this.dev.addEventListener('gattserverdisconnected',()=>this.dropped());},
   async open(){
@@ -641,6 +656,20 @@ function parseRide(buf){
     o+=l;
   }
   return{head,fixes:F,markers,pauses,health,starts,races,imu:I.ms.length?I:null};
+}
+
+const parseBytes=b=>parseRide(b.buffer.slice(b.byteOffset,b.byteOffset+b.length));
+// Trim: meta.trim={a,b} = the part to keep, in seconds from the start of the whole ride. The recording itself is
+// never cut, so it can always be put back. Everything after this sees only the kept part.
+function trimRide(R,meta){
+  const T=meta&&meta.trim,F=R.fixes;if(!T||F.length<2)return R;
+  let i0=F.findIndex(f=>f.t>=T.a),i1=F.length-1;while(i1>0&&F[i1].t>T.b)i1--;
+  if(i0<0||i1-i0<20)return R;                                   // makes no sense for this file: show it whole
+  const t0=F[i0].t,ma=F[i0].ms,mb=F[i1].ms,K=F.slice(i0,i1+1);K.forEach(f=>{f.t-=t0;});
+  const at=l=>l.filter(x=>x.i>=i0&&x.i<=i1).map(x=>Object.assign({},x,{i:x.i-i0}));
+  let I=R.imu;if(I){const k=[];for(let i=0;i<I.ms.length;i++)if(I.ms[i]>=ma&&I.ms[i]<=mb)k.push(i);const pick=a=>k.map(i=>a[i]);
+    I=k.length?Object.assign({},I,{ms:pick(I.ms),ax:pick(I.ax),ay:pick(I.ay),az:pick(I.az),gx:pick(I.gx),gy:pick(I.gy),gz:pick(I.gz)}):null;}
+  return Object.assign({},R,{fixes:K,markers:at(R.markers),pauses:at(R.pauses),starts:at(R.starts),imu:I});
 }
 
 /* ---------- bike sensor (IMU) - rough, EXPERIMENTAL ----------
@@ -1041,6 +1070,7 @@ const TL=(()=>{
     ctx.fillStyle='#ff9f0a';for(const m of cur.R.markers){const f=F[m.i];if(!f)continue;const x=X(f.t);ctx.beginPath();ctx.moveTo(x-5,0);ctx.lineTo(x+5,0);ctx.lineTo(x,9);ctx.closePath();ctx.fill();}
     if(v1!==null){const T=total();ctx.fillStyle='rgba(243,244,246,.18)';ctx.fillRect(0,H-2,W,2);ctx.fillStyle='#f3f4f6';ctx.fillRect((v0-lo())/T*W,H-2,Math.max(3,TS/T*W),2);}  // where this zoomed bit sits in the whole ride
     drawGap(T0,TS);
+    if(trimming){ctx.fillStyle='rgba(5,8,6,.78)';const xa=X(trimming.a),xb=X(trimming.b);ctx.fillRect(0,0,Math.max(0,xa),H);ctx.fillRect(xb,0,Math.max(0,W-xb),H);ctx.fillStyle=css('--accent');ctx.fillRect(xa-1,0,2,H);ctx.fillRect(xb-1,0,2,H);}
     const s=F[scrub];if(s){const x=Math.max(1.5,Math.min(W-1.5,X(s.t)));ctx.fillStyle='#fff';ctx.fillRect(x-1.5,0,3,H);}
   }
   // One lap: speed on top (white = this lap, blue = the one you're comparing with, lined up by time from the
@@ -1125,6 +1155,7 @@ const TL=(()=>{
 // recording). Riding to and from the track is still in the ride - flick to Adventure to see all of it.
 // Setting up a track always shows everything, so a line can go anywhere.
 function rng(){const F=cur.R.fixes,n=F.length;
+  if(trimming)return{i0:0,i1:Math.max(0,n-1),trim:false};
   if(!setup&&cur.mode===0&&cur.laps&&cur.laps.cross&&cur.laps.cross.length){const cr=cur.laps.cross,a=cr[0].i,b=cur.e.rec||cur.live||cr.length<2?n-1:Math.min(n-1,cr[cr.length-1].i);
     if(b-a>20)return{i0:Math.max(0,a-1),i1:b,trim:a>1||b<n-1};}
   return{i0:0,i1:Math.max(0,n-1),trim:false};}
@@ -1136,13 +1167,13 @@ function setScrub(i,follow){
   if(!scrubRaf)scrubRaf=requestAnimationFrame(()=>{scrubRaf=0;if(!cur)return;renderLapNav();TL.draw();TL.label();renderPoint();   // at most once per screen frame, however fast the finger moves
     const l=lapAt(scrub);if(l!==lastLapHi){lastLapHi=l;document.querySelectorAll('#laps tr').forEach(tr=>tr.classList.toggle('cur',!!l&&+tr.dataset.n===l.n));}});
 }
-let scrubRaf=0,lastLapHi=null;
+let scrubRaf=0,lastLapHi=null,trimming=null;
 // Compare two laps: first picked = white, second = blue. Gap = how far the blue lap is behind the white one
 // at the same point round the track (matched by distance into the lap).
 const cmp={on:false,sel:[]};
 // Track mode: the timeline shows one lap at a time - the one the scrub marker is in. While recording, the lap
 // you're on now counts as a lap too. cur.vs = the lap number it's being compared with (or none).
-function lapView(){return!!(cur&&cur.mode===0&&cur.laps&&cur.laps.length&&!setup);}
+function lapView(){return!!(cur&&!trimming&&cur.mode===0&&cur.laps&&cur.laps.length&&!setup);}
 function runningLap(){const L=cur.laps,cr=L&&L.cross,F=cur.R.fixes;if(!cr||!cr.length||!(cur.e.rec||cur.live))return null;const a=cr[cr.length-1].i;if(F.length-1-a<5)return null;
   let vm=0;for(let i=a;i<F.length;i++)vm=Math.max(vm,F[i].kmh);
   return{n:L.length+1,i0:a,i1:F.length-1,t0:cr[cr.length-1].t||F[a].t,t1:F[F.length-1].t,time:F[F.length-1].t-(cr[cr.length-1].t||F[a].t),dist:F[F.length-1].d-F[a].d,vmax:vm,col:'',running:true};}
@@ -1228,8 +1259,9 @@ function rideName(e,trackName){
   if(m.race)return fmtDay(d)+' · Race · P'+m.race.pos+' of '+m.race.of;
   return fmtDay(d)+' · '+(mode===0?(trackName||m.track||'Track session'):(m.area||'Adventure'));
 }
+const sumOf=e=>e.meta&&e.meta.trim?Object.assign({},e.sum,e.meta.trim.sum):e.sum||{};   // a trimmed ride's own distance and time
 function rideSub(e){
-  const m=e.meta||{},s=e.sum||{},d=rideDate(s.date,s.t0),mode=m.mode!==undefined?m.mode:s.mode,bits=[];
+  const m=e.meta||{},s=sumOf(e),d=rideDate(s.date,s.t0),mode=m.mode!==undefined?m.mode:s.mode,bits=[];
   if(m.name)bits.push(fmtDay(d));
   if(m.starts&&m.starts.n>=2&&!m.laps){if(d)bits.push(fmtClock(d));bits.push(m.starts.n+' starts');if(m.starts.best)bits.push('best '+m.starts.best.toFixed(2)+' s');return bits.join(' · ');}
   if(mode===0){if(d)bits.push(d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}).replace(/\s?([AP])M/i,(x,a)=>a.toLowerCase()+'m'));
@@ -1241,16 +1273,19 @@ function rideSub(e){
   return bits.join(' · ');
 }
 function entry(no){return RIDES.find(r=>r.n===no);}
-async function saveMeta(no){const e=entry(no);if(!e)return;cacheRides();if(e.phone)return;try{await BLE.upload('meta',no,enc.encode(JSON.stringify(e.meta||{})));}catch(x){toast('Not saved on the unit - connect and try again');}}
+async function saveMeta(no,quiet){const e=entry(no);if(!e)return;if(!e.phone)e.dirty=1;cacheRides();if(e.phone)return;   // dirty = the unit doesn't have this change yet
+  const txt=JSON.stringify(e.meta||{});try{await BLE.upload('meta',no,enc.encode(txt));if(JSON.stringify(e.meta||{})===txt){delete e.dirty;cacheRides();}}catch(x){if(!quiet)toast('Saved on this phone - goes to the unit when it connects');}}
+async function sendDirty(){for(const e of RIDES.slice()){if(!BLE.ok||BLE.quiet)return;if(e.dirty&&!e.phone&&!e.rec)await saveMeta(e.n,true);}}
 
 // ctx 'live' = the ride being recorded (shown on the Live tab, follows the newest fix); 'history' = any ride.
 async function openRide(no,ctx){
   const live=ctx==='live';const e=entry(no);if(!e)return;
+  endTrim();
   if(live)liveOpening=true;
   show(live?'live':'ride');
   $('rideBody').hidden=true;$('rideEmpty').hidden=false;$('rideEmpty').textContent=live?'Loading the ride so far…':'Loading ride…';setup=null;$('setupPanel').hidden=true;
   try{
-    const bytes=await getRideBytes(no,e.size),R=parseRide(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length)),A=analyse(R);
+    const bytes=await getRideBytes(no,e.size),R=trimRide(parseBytes(bytes),live?null:e.meta),A=analyse(R);
     e.meta=e.meta||{};
     cmp.on=false;cmp.sel=[];
     cur={no,R,A,e,live,mode:e.meta.mode!==undefined?e.meta.mode:(e.sum&&e.sum.mode!==undefined?e.sum.mode:R.head.mode),track:null,laps:null};scrub=live?Math.max(0,R.fixes.length-1):0;
@@ -1306,7 +1341,7 @@ function renderLive(){
     em.hidden=true;lapClock=null;wake();return;}
   const g=S.gps,q=g.quality,rec=S.ride.active&&!S.ride.paused;
   const armed=S.ride.armed&&!S.ride.active;
-  const head=S.ride.stopped?'Not recording':S.ride.paused?'Paused · tap Ride to carry on':S.ride.active?'Recording · Ride '+S.ride.n:armed?'Recording on · waiting for GPS':!g.alive?'No GPS found':'Not recording';
+  const head=S.ride.stopped?'Not recording':S.ride.paused?'Paused · tap the button to carry on':S.ride.active?'Recording · Ride '+S.ride.n:armed?'Recording on · waiting for GPS':!g.alive?'No GPS found':'Not recording';
   const L=cur&&cur.live&&cur.R.fixes.length?cur.A:null;
   const dur=L?fmtDur(L.dur):S.ride.active?fmtDur(S.ride.fixes/10):'–';
   const gpsTxt=S.ride.stopped?'Stopped: '+S.ride.stopped:g.fix?(q===2?'Strong':'Weak')+' GPS · '+g.sats+' sats':armed?'Starts at the first GPS fix':'Finding GPS…';
@@ -1330,12 +1365,12 @@ function renderLive(){
       h+=`<div class="timerRow${tm.alert?' up':''}"><span>Lap target · ${tm.laps} laps${tm.alert?' · lights flashing':''}</span><b>${tm.up?'Done':l===1?'Last lap':l+' laps left'}</b>${tm.alert?'<button class="btn" id="tmOk">Stop flashing</button>':''}</div>`;}
     else timerClock=null;
     {const st=S.start||{},ls=st.last,okT=S.mode===0||!!S.near||(cur&&cur.live&&cur.mode===0);
-      if(okT||st.phase)h+=`<div class="timerRow"><span>${st.phase===1?'Start practice · <b style="font-size:inherit;color:var(--red)">wait for green</b>':st.phase===2?'Start practice · <b style="font-size:inherit;color:var(--green)">GO</b>':ls?(ls.jump?'Last start: jump start':'Last start: '+(ls.react>=0?(ls.react/1000).toFixed(2)+' s reaction · ':'')+'60 m in '+(ls.tDist/1000).toFixed(2)+' s'):'Start practice: tap Ride 3 times'}</span>${st.phase===1||st.phase===2||!okT?'':'<button class="btn" id="gateBtn" style="flex-basis:auto">Practise a start</button>'}</div>`;}
+      if(okT||st.phase)h+=`<div class="timerRow"><span>${st.phase===1?'Start practice · <b style="font-size:inherit;color:var(--red)">wait for green</b>':st.phase===2?'Start practice · <b style="font-size:inherit;color:var(--green)">GO</b>':ls?(ls.jump?'Last start: jump start':'Last start: '+(ls.react>=0?(ls.react/1000).toFixed(2)+' s reaction · ':'')+(ls.dist||60)+' m in '+(ls.tDist/1000).toFixed(2)+' s'):'Start practice'}</span>${st.phase===1||st.phase===2||!okT?'':'<button class="btn" id="gateBtn" style="flex-basis:auto">Practise a start</button>'}</div>`;}
     h+=`<div class="liveCtl"><button class="btn${S.ride.paused?' pri':''}" id="lcPause">${S.ride.paused?'Resume':'Pause'}</button><button class="btn" id="lcMark"${S.ride.paused?' disabled':''}>Marker</button><button class="btn danger" id="lcEnd">${Date.now()-liveEndArm<4000?'Tap again':'End ride'}</button></div>`;
     h+=`<div class="toggleRow"><span>Keep screen on</span><button class="sw${LS.get('mxAwake','0')==='1'?' on':''}" id="awakeSw" aria-label="Keep screen on"></button></div>`;
   }else lapClock=null;
   c.innerHTML=h;
-  const gb=$('gateBtn');if(gb)gb.onclick=()=>liveAct('gate','Sit still - go on green');
+  const gb=$('gateBtn');if(gb)gb.onclick=()=>gateGo();
   const tok=$('tmOk');if(tok)tok.onclick=()=>liveAct('timerok','Lights back to normal');
   const lp=$('lcPause');if(lp){lp.onclick=()=>liveAct('pause',S.ride.paused?'Resumed':'Paused');$('lcMark').onclick=()=>liveAct('marker','Marker dropped');
     $('lcEnd').onclick=()=>{if(Date.now()-liveEndArm>4000){liveEndArm=Date.now();renderLive();setTimeout(renderLive,4100);return;}liveEndArm=0;liveAct('end','Ride ended - saved');};}
@@ -1348,13 +1383,14 @@ function renderLive(){
     const nr=S.notRec?'<div class="noRec"><b>You\'re riding but not recording</b><span>The lights are flashing amber.</span><div class="row"><button class="btn pri" id="nrStart">Start recording</button><button class="btn" id="nrOk">Ignore</button></div></div>':'';
     em.innerHTML=nr+'<div class="timerPick"><span>Timer'+(near?' · at '+esc(near):'')+'</span>'+(near||T.laps?'<div class="seg mini" id="tmKind"><button data-k="min" class="'+(timerKind==='min'?'on':'')+'">Minutes</button><button data-k="laps" class="'+(timerKind==='laps'?'on':'')+'">Laps</button></div>':'')+
       '<div class="seg" id="tmSeg">'+opts.map(m=>`<button data-t="${m}" class="${m===cur_?'on':''}">${m?m+(timerKind==='laps'?'':' min'):'Off'}</button>`).join('')+'</div></div>'+(armed?'Recording is on - the ride starts as soon as the GPS gets a fix.<br><button class="btn" id="stopBtn" style="margin-top:12px">Cancel</button>':
-      S.ride.stopped?'':'Hold the button on the unit for 1 second to start recording,<br>or<br><button class="btn pri" id="startBtn" style="margin-top:10px">Start recording</button>')+
+      S.ride.stopped?'':'Hold the button on the unit for 1 second to start recording,<br>or<br><button class="btn pri" id="startBtn" style="margin-top:10px">Start recording</button>'+((S.mode===0||near)&&!(S.radio&&S.radio.sess==='race')?'<br><button class="btn" id="gateBtn2" style="margin-top:10px">Practise a start</button>':''))+
       (last?'<br><button class="btn" id="lastBtn" style="margin-top:12px">Open last ride</button>':'');
     $('tmSeg').onclick=e=>{const b=e.target.closest('button');if(b)setTimer(+b.dataset.t);};
     const tk=$('tmKind');if(tk)tk.onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.k!==timerKind){timerKind=b.dataset.k;setTimer(0);}};
     const ns=$('nrStart');if(ns){ns.onclick=()=>liveAct('start','Recording on');$('nrOk').onclick=()=>liveAct('norecok','Warning cleared');}
     const lb=$('lastBtn');if(lb)lb.onclick=()=>openRide(last.n,'history');
     const sb=$('startBtn');if(sb)sb.onclick=()=>liveAct('start','Recording on');
+    const g2=$('gateBtn2');if(g2)g2.onclick=()=>gateGo();
     const cb=$('stopBtn');if(cb)cb.onclick=()=>liveAct('end','Recording off');}
   wake();
 }
@@ -1364,6 +1400,9 @@ let timerKind='min';
 async function setTimer(m){const laps=timerKind==='laps';try{S=await BLE.json('settings',(laps?'tlaps=':'timer=')+m);if(m)toast(laps?m+' laps - lights flash white after lap '+m:'Timer '+m+' min - lights flash white when it\'s up');renderLive();}catch(x){toast('Could not set the timer - connect first');}}
 setInterval(()=>{if(timerClock&&!timerClock.paused&&view==='live'){const e=$('tmLeft');if(e){const l=Math.max(0,Math.round((timerClock.end-Date.now())/1000));e.textContent=l?fmtDur(l)+' left':'Time\'s up';}}},500);
 let liveEndArm=0;   // End ride needs a second tap within 4 s, so a stray thumb doesn't finish the ride
+// Start practice: the unit says yes by going to red (phase 1). Anything else = it refused, so say why.
+async function gateGo(){try{S=await BLE.json('action','gate');onState();const p=(S.start||{}).phase;
+  toast(p===1||p===2?'Sit still - go on green':S.ride.stopped?'Not recording: '+S.ride.stopped:!S.gps.fix?'Needs a GPS fix first':S.radio&&S.radio.sess==='race'?'Race on - the base runs the starts':'Only at a track - not on trail rides');renderLive();}catch(x){toast(x.message);}}
 async function liveAct(a,msg){try{S=await BLE.json('action',a);onState();toast(msg);renderLive();}catch(x){toast(x.message);}}
 setInterval(()=>{if(lapClock&&view==='live'){const e=$('lapRun');if(e)e.textContent=fmtLap((Date.now()-lapClock.start)/1000);}},500);
 // Keep screen on (Live tab, recording, toggle on). Phones drop the lock when the page is hidden, so re-ask.
@@ -1396,13 +1435,12 @@ function recompute(){
   {const okL=cur.laps?cur.laps.filter(l=>!l.del&&!l.bad):[],av=okL.length?+(okL.reduce((x,l)=>x+l.time,0)/okL.length).toFixed(2):null;
     if(cur.mode===0&&!e.rec&&(e.meta.avg||null)!==av){if(av)e.meta.avg=av;else delete e.meta.avg;cacheRides();}}
   if(cur.mode===0&&((e.meta.best||null)!==best||(e.meta.track||null)!==tn||(e.meta.laps||0)!==nl)){if(best)e.meta.best=best;else delete e.meta.best;if(tn)e.meta.track=tn;else delete e.meta.track;if(nl)e.meta.laps=nl;else delete e.meta.laps;saveMeta(cur.no);}
-  renderRide();showRideTab();
+  renderRide();showRideTab();renderWork();
 }
 /* ---------- Insights (second tab on a track session, or a start practice ride) ----------
    Turns are saved on the track (spot + your name for it), found once from a best lap and then matched on
-   every ride, so "Pine hairpin" is the same turn every time. Each part of the lap (finish -> Turn 1 ->
-   Turn 2 ... -> finish) is compared with the BEST time anyone-of-your-laps did through that part this
-   session, and the tip compares your average lap with that best lap at the turn. */
+   every ride, so "Pine hairpin" is the same turn every time. Each turn's piece of the lap is compared with
+   your 3 quickest times through it, and with 8+ laps every lap is used to work out what makes you quicker. */
 let rideTab='ride',turnAdd=false;
 $('rideTab').onclick=e=>{const b=e.target.closest('button');if(!b)return;rideTab=b.dataset.t;showRideTab(true);window.scrollTo(0,0);};
 function startSession(){return!!cur&&(cur.R.starts||[]).length>=2&&!(cur.laps&&cur.laps.length);}
@@ -1425,54 +1463,140 @@ function trackTurns(){
   const t=cur.track,F=cur.R.fixes,best=cur.laps&&cur.laps.best;if(!t||!best)return[];
   if(!Array.isArray(t.turns)){t.turns=lapCorners(F,best).map(c=>{const f=F[best.i0+c.k];return{la:+f.lat.toFixed(6),lo:+f.lon.toFixed(6),name:''};});sortTurns(t,F,best);saveTracks().catch(()=>{});}
   return t.turns;}
-// one lap at each turn: closest pass (for split times), slowest point near it, where braking started, lean
-function lapAtTurns(F,l,turns){
-  const out=[];let last=l.i0;
-  for(const tu of turns){const[x,y]=turnXY(tu);
-    let j=-1,bd=1e9;for(let i=last;i<=l.i1;i++){const d=Math.hypot(F[i].x-x,F[i].y-y);if(d<bd){bd=d;j=i;}if(j>=0&&d>bd+60)break;}   // first pass only
-    if(j<0||bd>25){out.push(null);continue;}
+// ---- how the lap is split up
+// Each turn owns the piece of lap from just before you brake for it to just before you brake for the next one, so the
+// drive out counts for the turn it came from. The best lap says where the turns are and which way it goes through them.
+function turnGeo(F,ref,turns){
+  const at=(i,m)=>{let j=i;if(m<0)while(j>ref.i0&&F[i].d-F[j].d<-m)j--;else while(j<ref.i1&&F[j].d-F[i].d<m)j++;return j;};
+  const dir=(a,b)=>{const x=F[b].x-F[a].x,y=F[b].y-F[a].y,n=Math.hypot(x,y)||1;return[x/n,y/n];};
+  const T=turns.map(tu=>{const[x,y]=turnXY(tu),i=nearestOnLap(F,ref,x,y,ref.i0).i,[ux,uy]=dir(at(i,-5),at(i,5)),a=dir(at(i,-22),at(i,-8)),b=dir(at(i,8),at(i,22));
+    return{x,y,i,ux,uy,side:a[0]*b[1]-a[1]*b[0]>=0?1:-1};});                      // side 1 = left turn: inside is on the left
+  const G=[];for(let k=0;k+1<T.length;k++){const a=T[k].i,b=T[k+1].i,D=F[b].d-F[a].d;let p=a;for(let i=a;i<=b;i++)if(F[i].kmh>F[p].kmh)p=i;
+    const d=Math.max(.35*D,Math.min(.8*D,F[p].d-F[a].d-10));let i=a;while(i<b&&F[i].d-F[a].d<d)i++;const[ux,uy]=dir(at(i,-5),at(i,5));G.push({x:F[i].x,y:F[i].y,ux,uy});}
+  return{T,G};}
+// when (and where across the track) a lap passes a spot: worked out between two fixes, so it's not rounded to 0.1 s
+function passAt(F,l,g,from){let j=-1,bd=1e9;for(let i=from;i<=l.i1;i++){const d=Math.hypot(F[i].x-g.x,F[i].y-g.y);if(d<bd){bd=d;j=i;}if(j>=0&&d>bd+60)break;}   // first pass only
+  if(j<0||bd>25)return null;
+  const al=i=>(F[i].x-g.x)*g.ux+(F[i].y-g.y)*g.uy;let a=j,b=j+1;if(al(j)>0){a=j-1;b=j;}
+  if(a<l.i0||b>l.i1)return{i:j,t:F[j].t,x:F[j].x,y:F[j].y};
+  const p=al(a),q=al(b),u=q>p?Math.max(0,Math.min(1,-p/(q-p))):0;
+  return{i:j,t:F[a].t+u*(F[b].t-F[a].t),x:F[a].x+u*(F[b].x-F[a].x),y:F[a].y+u*(F[b].y-F[a].y)};}
+// GPS slowly wanders a metre or two over a session. How far is this whole lap shifted against the best one?
+// (Taken off before comparing lines, or the wander would look like a different line.)
+function lapShift(F,l,ref){if(l===ref)return[0,0];let a=0,b=0,c=0,p=0,q=0;const n=l.i1-l.i0,N=ref.i1-ref.i0;
+  for(let i=ref.i0+3;i<ref.i1-3;i+=6){const nx=-(F[i+3].y-F[i-3].y),ny=F[i+3].x-F[i-3].x,m=Math.hypot(nx,ny);if(m<1)continue;const X=nx/m,Y=ny/m;
+    const mid=l.i0+(i-ref.i0)/N*n,w=Math.max(25,n*.08);let bd=1e9,bj=-1;for(let j=Math.max(l.i0,Math.floor(mid-w));j<=Math.min(l.i1,mid+w);j++){const d=Math.hypot(F[j].x-F[i].x,F[j].y-F[i].y);if(d<bd){bd=d;bj=j;}}
+    if(bj<0||bd>8)continue;const e=(F[bj].x-F[i].x)*X+(F[bj].y-F[i].y)*Y;if(Math.abs(e)>4)continue;a+=X*X;b+=X*Y;c+=Y*Y;p+=X*e;q+=Y*e;}
+  const det=a*c-b*b;return det>1?[(c*p-b*q)/det,(a*q-b*p)/det]:[0,0];}
+// one lap at each turn: time for its piece, slowest speed, where braking started, drive out, lean, and the line taken
+function lapAtTurns(F,l,geo,ref){
+  const out=[],sh=lapShift(F,l,ref);let last=l.i0,tIn=l.t0;
+  for(let k=0;k<geo.T.length;k++){const g=geo.T[k],P=passAt(F,l,g,last);
+    const E=k<geo.G.length?passAt(F,l,geo.G[k],P?P.i:last):null,tOut=k<geo.G.length?(E?E.t:null):l.t1;
+    if(!P){out.push(null);tIn=tOut;if(E)last=E.i;continue;}
+    const x=g.x,y=g.y,j=P.i;
     let a=j,b=j;while(a>last&&Math.hypot(F[a-1].x-x,F[a-1].y-y)<30)a--;while(b<l.i1&&Math.hypot(F[b+1].x-x,F[b+1].y-y)<30)b++;
     let m=a;for(let i=a;i<=b;i++)if(F[i].kmh<F[m].kmh)m=i;
     let pk=m;for(let i=m;i>last;i--)if(F[i].kmh>F[pk].kmh)pk=i;
-    // where braking starts: the bike sensor feels it a moment before the GPS speed drops (held 0.3 s, so a bump doesn't count)
-    let bp=pk;if(F[m].lgi!=null)for(let i=Math.max(last,pk-5);i<m;i++){if(F[i].lgi>-0.3)continue;let s=0,c=0;for(let q=i;q<=Math.min(m,i+3);q++){s+=F[q].lgi;c++;}if(s/c<=-0.25){bp=i;break;}}
+    let bp=pk;for(let i=pk;i<m;i++)if(F[i].kmh>=F[pk].kmh-1.5)bp=i;else if(F[i].kmh<F[pk].kmh-4)break;   // the last moment still at full speed
+    // the bike sensor feels braking a moment before the GPS speed drops (held 0.3 s, so a bump doesn't count)
+    if(F[m].lgi!=null)for(let i=Math.max(last,pk-5);i<m;i++){if(F[i].lgi>-0.3)continue;let s=0,c=0;for(let q=i;q<=Math.min(m,i+3);q++){s+=F[q].lgi;c++;}if(s/c<=-0.25){bp=i;break;}}
     let lean=0;for(let i=a;i<=b;i++)if(Math.abs(F[i].lean||0)>Math.abs(lean))lean=F[i].lean||0;
     let ex=m;while(ex<l.i1&&F[ex].d-F[m].d<20)ex++;   // 20 m after the slowest point: how well you drove out
-    out.push({i:j,m,bp,t:F[j].t-F[l.i0].t,v:F[m].kmh,brakeM:Math.max(0,F[m].d-F[bp].d),brakeV:F[pk].kmh,exitV:F[ex].d-F[m].d>=15?F[ex].kmh:null,lean});last=j;}
+    out.push({i:j,m,bp,z:tOut!==null&&tIn!==null?tOut-tIn:null,v:F[m].kmh,brakeM:Math.max(0,F[m].d-F[bp].d),brakeV:F[pk].kmh,exitV:F[ex].d-F[m].d>=15?F[ex].kmh:null,lean,
+      off:((P.x-sh[0]-x)*-g.uy+(P.y-sh[1]-y)*g.ux)*g.side});   // metres towards the inside of the turn, against the best lap
+    tIn=tOut;last=E?E.i:j;}
   return out;}
 function insightData(){
-  const F=cur.R.fixes,L=cur.laps,best=L.best,ok=L.filter(l=>!l.del&&!l.bad),turns=trackTurns();
-  const rows=ok.map(l=>({l,c:lapAtTurns(F,l,turns)}));
-  const sec=rows.map(r=>{const ts=[0,...r.c.map(x=>x?x.t:null),r.l.time],o=[];for(let k=1;k<ts.length;k++)o.push(ts[k]!==null&&ts[k-1]!==null?ts[k]-ts[k-1]:null);return o;});
-  const ns=turns.length+1,bestS=[],bestRow=[],avgS=[];
-  for(let k=0;k<ns;k++){let b=null,br=null;const v=[];sec.forEach((s,j)=>{if(s[k]===null)return;v.push(s[k]);if(b===null||s[k]<b){b=s[k];br=rows[j];}});bestS.push(b);bestRow.push(br);avgS.push(mean(v));}
-  const theo=bestS.every(x=>x!==null)?bestS.reduce((a,b)=>a+b,0):null;
-  // lap to lap spread through each part, and how much slower it got late in the moto
-  // (fade needs 6+ laps - with fewer, one bad lap looks like fading)
-  const spread=[],fade=[],fk=3;
-  for(let k=0;k<ns;k++){const v=sec.map(s=>s[k]).filter(x=>x!==null);spread.push(v.length>=4?sdev(v):0);
-    fade.push(v.length>=6?mean(v.slice(-fk))-mean(v.slice(0,fk)):0);}
+  if(cur.D&&cur.D.laps===cur.laps&&cur.track&&cur.D.turns===cur.track.turns&&cur.D.nT===cur.D.turns.length)return cur.D;                 // worked out once per ride
+  const F=cur.R.fixes,L=cur.laps,best=L.best,ok=L.filter(l=>!l.del&&!l.bad),turns=trackTurns(),geo=turnGeo(F,best,turns),ns=turns.length;
+  const rows=ok.map(l=>({l,c:lapAtTurns(F,l,geo,best)})),sec=rows.map(r=>r.c.map(x=>x?x.z:null));
+  // "good" = the average of your 3 quickest times through each piece (2 with under 6 laps). One single best can be a fluke.
+  const nq=ok.length>=6?3:2,goodS=[],good=[],bestRow=[],avgS=[],spread=[],fade=[],fk=3;
+  for(let k=0;k<ns;k++){const v=rows.map((r,j)=>({r,x:sec[j][k]})).filter(o=>o.x!==null),s=v.slice().sort((a,b)=>a.x-b.x).slice(0,nq),t=v.map(o=>o.x);
+    good.push(s.map(o=>o.r));goodS.push(s.length?mean(s.map(o=>o.x)):null);bestRow.push(s.length?s[0].r:null);avgS.push(mean(t));
+    spread.push(t.length>=4?sdev(t):0);fade.push(fadeOf(t));}
+  // a goal you could really do: every turn as good as your usual good ones - not every single best in one lap
+  const goal=ns&&goodS.every(x=>x!==null)?goodS.reduce((a,b)=>a+b,0):null;
   const ss=spread.filter(x=>x>0).sort((a,b)=>a-b),spreadMed=ss.length?ss[ss.length>>1]:0;   // a turn is "all over the place" against your other turns
-  return{F,best,ok,turns,rows,sec,bestS,bestRow,avgS,theo,spread,spreadMed,fade,fk};}
-// tip for the part of the lap that ends at turn k (the last part = last turn to the line)
+  const D={laps:cur.laps,nT:turns.length,F,best,ok,turns,rows,sec,goodS,good,bestRow,avgS,goal,spread,spreadMed,fade,fk};
+  D.why=turns.map((_,k)=>turnWhy(k,D));D.lines=turns.map((_,k)=>turnLines(k,D));
+  return cur.D=D;}
+// ---- what really makes this rider quicker? Looks at every lap, not one best lap.
+// For each turn: do the laps with more corner speed / harder drive out / later braking take less time? A link has to be
+// strong enough that luck is unlikely (about 1 in 100), after taking off any drift over the session (tiring, track changing).
+const tCrit=df=>2.6+6.5/df;
+// slower at the end than at the start? The middle one of each 3 (one odd lap doesn't count), and only if the laps really trend that way
+const mid=a=>{const s=a.slice().sort((x,y)=>x-y);return s.length?s[s.length>>1]:0;};
+function fadeOf(t){if(t.length<6)return 0;const d=mid(t.slice(-3))-mid(t.slice(0,3)),r=rankCorr(t.map((_,i)=>i),t);return Math.abs(r)>=.5&&r*d>0?d:0;}
+function detrend(a){const n=a.length,mx=(n-1)/2,my=mean(a);let p=0,q=0;a.forEach((y,i)=>{p+=(i-mx)*(y-my);q+=(i-mx)*(i-mx);});return a.map((y,i)=>y-p/q*(i-mx));}
+function rankCorr(a,b){const R=v=>{const s=v.map((x,i)=>[x,i]).sort((p,q)=>p[0]-q[0]),r=[];s.forEach((p,i)=>{r[p[1]]=i;});return r;},x=R(a),y=R(b),n=a.length,m=(n-1)/2;let s=0,t=0;for(let i=0;i<n;i++){s+=(x[i]-m)*(y[i]-m);t+=(x[i]-m)*(x[i]-m);}return s/t;}
+const strong=(r,n)=>Math.abs(r)*Math.sqrt((n-2)/Math.max(1e-6,1-r*r))>=tCrit(n-2);
+function turnWhy(k,D){
+  const pt=D.rows.map(r=>r.c[k]).filter(x=>x&&x.z!==null&&x.exitV!==null),n=pt.length;if(n<8)return null;
+  const T=detrend(pt.map(x=>x.z)),th=Math.max(3,Math.round(n/3)),res=[];let brakeNo=false;
+  for(const f of['v','exitV','brakeM','brakeV']){const X=detrend(pt.map(x=>x[f])),r=rankCorr(X,T),o=X.map((x,i)=>i).sort((a,b)=>X[a]-X[b]),lo=o.slice(0,th),hi=o.slice(-th);
+    const g=mid(lo.map(i=>T[i]))-mid(hi.map(i=>T[i])),a=mid(lo.map(i=>X[i])),b=mid(hi.map(i=>X[i]));     // g > 0: more of it is quicker (middle lap of each group: one odd lap can't decide it)
+    if(f==='brakeM'&&n>=10&&b-a>=5&&Math.abs(r)<.3)brakeNo=true;
+    if(!strong(r,n)||Math.abs(g)<.1||(f==='brakeM'?b-a<3:b-a<1.5)||((f==='exitV'||f==='brakeV')&&g<0))continue;
+    res.push({f,gain:Math.abs(g),up:g>0,fast:g>0?b:a,slow:g>0?a:b,n});}
+  res.sort((a,b)=>(a.f==='brakeV')-(b.f==='brakeV')||b.gain-a.gain);
+  return{top:res[0]||null,all:res,brakeNo,n};}
+// ---- two lines through a turn? Split the laps into an inside and an outside group and time them.
+function turnLines(k,D){
+  const pt=D.rows.map(r=>r.c[k]).filter(x=>x&&x.z!==null),n=pt.length;if(n<8)return null;
+  const T=detrend(pt.map(x=>x.z)),s=pt.map((x,i)=>({o:x.off,t:T[i]})).sort((a,b)=>a.o-b.o);let B=null;
+  for(let c=3;c<=n-3;c++){const a=s.slice(0,c),b=s.slice(c),d=mean(b.map(x=>x.o))-mean(a.map(x=>x.o)),w=Math.sqrt((sdev(a.map(x=>x.o))**2*(c-1)+sdev(b.map(x=>x.o))**2*(n-c-1))/(n-2))+.15;if(!B||d/w>B.q)B={q:d/w,d,a,b};}
+  if(!B||B.d<2.5||B.q<3)return null;                             // one line with some wobble, not two lines
+  const ta=B.a.map(x=>x.t),tb=B.b.map(x=>x.t),dt=mean(ta)-mean(tb),se=Math.sqrt(sdev(ta)**2/ta.length+sdev(tb)**2/tb.length)||1e-6;
+  const sure=Math.abs(dt)>=.12&&Math.abs(dt)/se>=tCrit(n-2);
+  return{quick:dt>0?'inside':'outside',dt:Math.abs(dt),sure,nIn:tb.length,nOut:ta.length,apart:B.d};}
+function lineText(L){return L&&L.sure?'The '+L.quick+' line is '+L.dt.toFixed(2)+' s quicker for you ('+(L.quick==='inside'?L.nIn+' laps against '+L.nOut:L.nOut+' laps against '+L.nIn)+').':'';}
+function whyText(w){if(!w)return'';const g=w.gain.toFixed(2)+' s',f=w.fast.toFixed(0),s=w.slow.toFixed(0);
+  if(w.f==='v')return w.up?'You\'re '+g+' quicker on laps where you carry '+f+' km/h through it instead of '+s+'.':'Slow in, fast out works here: '+g+' quicker when you slow to '+f+' km/h instead of '+s+'.';
+  if(w.f==='exitV')return'The drive out is what counts: '+g+' quicker when you\'re doing '+f+' km/h 20 m out instead of '+s+'.';
+  if(w.f==='brakeM')return w.up?'Braking earlier is quicker for you here: '+g+' quicker from '+f+' m out instead of '+s+' m.':'Braking later works here: '+g+' quicker from '+f+' m out instead of '+s+' m.';
+  return'You\'re '+g+' quicker on laps where you arrive at '+f+' km/h instead of '+s+'.';}
+// what to say about turn k: proof from all the laps if there is any, otherwise what your quickest times did differently
 function turnTip(k,D){
-  const avgAt=(q,f)=>{const v=D.rows.map(r=>r.c[q]).filter(x=>x&&x[f]!==null&&x[f]!==undefined).map(x=>x[f]);return v.length?mean(v):null;};
-  const br=D.bestRow[k],tips=[],last=k>=D.turns.length;
-  // driving out of the turn before (that's in this part of the lap)
-  const pq=k-1,pb=pq>=0&&br&&br.c[pq],pa=pq>=0?avgAt(pq,'exitV'):null;
-  if(pb&&pb.exitV!==null&&pa!==null&&pb.exitV-pa>=3)tips.push('drive out of '+D.turns[pq].name+' harder - '+(pb.exitV-pa).toFixed(0)+' km/h faster 20 m out');
-  if(!last){const b=br&&br.c[k];
-    if(b&&D.rows.some(r=>r.c[k])){const dm=avgAt(k,'brakeM')-b.brakeM,dv=b.v-avgAt(k,'v'),de=b.brakeV-avgAt(k,'brakeV');
-      if(de>=3)tips.push('arrive '+de.toFixed(0)+' km/h faster');
-      if(dm>=3)tips.push('brake '+Math.round(dm)+' m later');
-      if(dv>=2)tips.push('carry '+dv.toFixed(0)+' km/h more through it');}}
-  const t=last?'Last turn to the finish':D.turns[k].name;
-  let s=tips.length?tips.slice(0,2).join(', ').replace(/^./,c=>c.toUpperCase())+' - like your best time through here'+(br?' (lap '+br.l.n+')':'')+'.':
-    'Same speeds as your best time through here'+(br?' (lap '+br.l.n+')':'')+' - it\'s the line.';
-  const extra=[];   // one flag at most: fading beats inconsistency
+  const W=D.why[k],q=D.good[k].map(r=>r.c[k]).filter(Boolean),all=D.rows.map(r=>r.c[k]).filter(Boolean),av=(v,f)=>{const a=v.map(x=>x[f]).filter(x=>x!==null&&x!==undefined);return a.length?mean(a):null;};
+  let s=W&&W.top?whyText(W.top):'',proof=!!s;
+  if(!s){const d=f=>{const a=av(q,f),b=av(all,f);return a===null||b===null?0:a-b;},tips=[];
+    if(d('exitV')>=3)tips.push('drive out '+d('exitV').toFixed(0)+' km/h faster');
+    if(d('v')>=2)tips.push('carry '+d('v').toFixed(0)+' km/h more through it');
+    if(d('brakeM')<=-3&&!(W&&W.brakeNo))tips.push('brake '+Math.round(-d('brakeM'))+' m later');
+    if(d('brakeV')>=3)tips.push('arrive '+d('brakeV').toFixed(0)+' km/h faster');
+    s=tips.length?tips.slice(0,2).join(', ').replace(/^./,c=>c.toUpperCase())+' - like your '+q.length+' quickest times here.':'Your speeds match your quickest times here, so try a different line.';}
+  const lt=lineText(D.lines[k]);if(lt)s=proof?s+' '+lt:lt;
+  const extra=[];   // one flag at most
   if(D.fade[k]>=0.3)extra.push(D.fade[k].toFixed(2)+' s slower in your last '+D.fk+' laps than your first '+D.fk+'.');
+  else if(W&&W.brakeNo&&!(W.top&&W.top.f==='brakeM'))extra.push('Braking later hasn\'t made you quicker here.');
   else if(D.spread[k]>=0.3&&D.spread[k]>=1.5*D.spreadMed)extra.push('Changes a lot lap to lap (±'+D.spread[k].toFixed(2)+' s) - pick one line and stick to it.');
-  return{t,s,extra};}
+  return{t:D.turns[k].name,s,extra,proof:proof||!!lt};}
+// The one thing to work on, at the top of the ride (Insights has the rest): the turn that costs the most on average,
+// unless tiring or being all over the place costs more. Too close to GPS error: then it says so.
+function workOn(){
+  if(!cur||cur.live||cur.e.rec||cur.mode!==0||!cur.laps||!cur.laps.best)return null;
+  const D=insightData(),n=D.ok.length;if(n<3||!D.turns.length)return null;
+  const loss={};let k=-1;D.avgS.forEach((a,j)=>{if(a===null||D.goodS[j]===null)return;const x=a-D.goodS[j];loss[D.turns[j].name]=+x.toFixed(2);if(k<0||x>D.avgS[k]-D.goodS[k])k=j;});
+  if(k<0)return null;
+  const T=D.ok.map(l=>l.time),x=D.avgS[k]-D.goodS[k],fd=fadeOf(T),tip=turnTip(k,D),wob=n>=6?sdev(detrend(T)):0;
+  const note=n<8?'Early guess from '+n+' laps - 8 or more gives a surer answer.':'';
+  if(fd>=1&&fd>x)return{t:'Keeping your pace',x:fd,s:'Your last 3 laps were '+fd.toFixed(1)+' s slower than your first 3. Try starting a bit easier and breathing on the straights.',fade:true,loss};
+  if(!tip.proof&&wob>=.04*mean(T)&&wob>x)return{t:'Doing the same lap twice',x:wob,pm:true,s:'Your laps go up and down by about '+wob.toFixed(1)+' s, most at '+D.turns[D.spread.indexOf(Math.max(...D.spread))].name+'. Pick one line you can hit every lap - speed comes after that.',fade:true,loss};
+  if(x<(tip.proof?.15:.25))return{none:true,loss};                      // without proof from the laps it has to be clearly more than GPS error
+  return{t:tip.t,k:tip.t,x,s:tip.s,note,loss};}
+const rideTs=e=>{const s=e.sum||{},d=rideDate(s.date,s.t0);return d?d.getTime():0;};
+function renderWork(){const W=$('workCard');let w=null;try{w=workOn();}catch(x){}
+  W.hidden=!w;if(!w)return;
+  // last session here: did the thing you were told to work on get better?
+  const now=rideTs(cur.e),old=RIDES.filter(r=>r!==cur.e&&r.meta&&r.meta.work&&r.meta.track===cur.track.name&&rideTs(r)<now).sort((a,b)=>rideTs(b)-rideTs(a))[0];
+  let p='';if(old){const o=old.meta.work,v=w.loss[o.k];if(v!==undefined){const d=o.x-v;
+    p=`<span class="p${d>-0.1?'':' w'}">Last time: ${esc(o.t)}, ${o.x.toFixed(2)} s a lap. Now ${v.toFixed(2)} s${d>=0.1?' - better':d<=-0.1?' - still there':' - about the same'}.</span>`;}}
+  W.innerHTML='<span class="lbl"><i style="font-style:normal">What to work on</i><i style="font-style:normal">&#8250;</i></span>'+(w.none?'<b>Nothing stands out</b><span class="s">Every part of your lap is close to your best. Now it\'s about going faster everywhere.</span>':`<b>${esc(w.t)} · ${w.pm?'±':''}${w.x.toFixed(w.fade?1:2)} s${w.fade?'':' a lap'}</b><span class="s">${esc(w.s)}</span>${w.note?`<span class="s" style="margin-top:4px;font-size:13px">${esc(w.note)}</span>`:''}`)+p;
+  const m=cur.e.meta,nw=w.none||w.fade?null:{t:w.t,k:w.k,x:+w.x.toFixed(2)};
+  if(JSON.stringify(m.work||null)!==JSON.stringify(nw)){if(nw)m.work=nw;else delete m.work;saveMeta(cur.no,true);}}
+$('workCard').onclick=()=>{rideTab='ana';showRideTab(true);window.scrollTo(0,0);};
 function startLine(x){return x.jump?'jump start':(x.react>=0?x.react.toFixed(2)+' s reaction · ':'')+(x.dist||60)+' m in '+(x.tDist?x.tDist.toFixed(2)+' s':'–');}
 function renderInsights(){
   const P=$('anaPane');if(!cur){P.innerHTML='';return;}
@@ -1481,15 +1605,16 @@ function renderInsights(){
   if(startSession()){renderStartSession(P,S0);return;}
   const D=insightData();
   // one compact line: what's left to find, and this moto's start
-  const top=[];if(D.theo&&D.best.time-D.theo>0.005)top.push(`<span>Best possible <b>${fmtLap(D.theo)}</b> · <b class="yellow">${(D.best.time-D.theo).toFixed(2)} s</b> to find</span>`);
+  const top=[];if(D.goal&&D.ok.length>=3)top.push(D.best.time-D.goal>=.05?`<span>Realistic goal <b>${fmtLap(D.goal)}</b> · <b class="yellow">${(D.best.time-D.goal).toFixed(2)} s</b> under your best</span>`:'<span>Your best lap is about as good as today gets</span>');
   if(S0.length===1)top.push(`<span>Start <b>${esc(startLine(S0[0]))}</b></span>`);
   if(top.length)out.push(`<div class="anaTop">${top.join('')}</div>`);
   if(D.ok.length>=3&&D.turns.length){
-    const loss=D.avgS.map((a,k)=>a!==null&&D.bestS[k]!==null?{k,x:a-D.bestS[k]}:null).filter(o=>o&&o.x>0.02).sort((a,b)=>b.x-a.x).slice(0,3);
+    const loss=D.avgS.map((a,k)=>a!==null&&D.goodS[k]!==null?{k,x:a-D.goodS[k]}:null).filter(o=>o&&o.x>=0.15).sort((a,b)=>b.x-a.x).slice(0,3);
     if(loss.length)card('Where you lose time',loss.map((o,j)=>{const t=turnTip(o.k,D);return`<div class="anaRow tap" data-turn="${o.k}"><div class="n">${j+1}</div><div class="tx"><b>${esc(t.t)}</b><span>${esc(t.s)}</span>${t.extra.map(x=>`<span class="anaFlag">${esc(x)}</span>`).join('')}</div><div class="v">${o.x.toFixed(2)} s</div></div>`;}).join('')+
-      '<p class="note" style="margin:8px 0 0">Average time lost per lap against your best through that part. Tap one to see it on the map.</p>');}
+      '<p class="note" style="margin:8px 0 0">Average time lost per lap against your '+D.good[0].length+' quickest times through that turn, drive out included. Tap one to see it on the map.</p>');}
+  {const two=D.lines.map((x,k)=>x?{x,k}:null).filter(Boolean);if(two.length)card('Your lines',two.map(({x,k})=>`<div class="anaRow tap" data-turn="${k}"><div class="tx"><b>${esc(D.turns[k].name)}</b><span>${x.sure?(x.quick==='inside'?'Inside':'Outside')+' is quicker':'No clear difference'} · ${x.nIn} inside, ${x.nOut} outside</span></div><div class="v">${x.sure?x.dt.toFixed(2)+' s':'–'}</div></div>`).join('')+'<p class="note" style="margin:8px 0 0">Turns where you used two lines, about 3 m or more apart.</p>');}
   const L=cur.laps,times=D.ok.map(l=>l.time),mn=Math.min(...times),mx=Math.max(...L.map(l=>l.time)),lo=mn-1,hi=Math.max(mn+2,Math.min(mx,mn*1.25));
-  let fade='';if(D.ok.length>=6){const fk=D.fk,dd=mean(D.ok.slice(-fk).map(l=>l.time))-mean(D.ok.slice(0,fk).map(l=>l.time));
+  let fade='';if(D.ok.length>=6){const fk=D.fk,dd=fadeOf(D.ok.map(l=>l.time));
     let wk=-1;D.fade.forEach((f,k)=>{if(f>=0.15&&(wk<0||f>D.fade[wk]))wk=k;});
     const where=dd>=0.3&&wk>=0?' - most at '+esc(wk<D.turns.length?D.turns[wk].name:'the last turn')+' (+'+D.fade[wk].toFixed(2)+' s)':'';
     fade=`<p style="margin:10px 0 0"><b>${Math.abs(dd)<0.3?'Steady all moto':dd>0?'Faded '+dd.toFixed(1)+' s':'Got '+(-dd).toFixed(1)+' s faster'}</b>${where} <span class="note">· last ${fk} laps against the first ${fk}${dd>1?' - usually fitness or arm pump':''}</span></p>`;}
@@ -1497,10 +1622,10 @@ function renderInsights(){
   card('Lap by lap',`<div class="lapBars">${L.map((l,j)=>{const g=gaps[j],best=l===L.best;return`<i data-lap="${l.n}" class="${l.del?'del':l.bad?'red':best?'purple':''}" style="height:${best?3:Math.max(4,Math.min(100,g/gmax*100))}%">${L.length<=10?'<em>'+(best?'best':'+'+g.toFixed(2))+'</em>':''}</i>`;}).join('')}</div>
     <div class="lapAxis"><span>Lap 1</span><span>time behind your best · shorter = closer</span><span>Lap ${L.length}</span></div>${fade}`);
   // turns: best through it this session vs your average
-  const tr=D.turns.map((tu,k)=>{const b=D.bestRow[k]&&D.bestRow[k].c[k],v=D.rows.map(r=>r.c[k]).filter(Boolean),lost=D.avgS[k]!==null&&D.bestS[k]!==null?D.avgS[k]-D.bestS[k]:null;
+  const tr=D.turns.map((tu,k)=>{const q=D.good[k].map(r=>r.c[k]).filter(Boolean),b=q.length?{v:mean(q.map(x=>x.v)),brakeM:mean(q.map(x=>x.brakeM))}:null,v=D.rows.map(r=>r.c[k]).filter(Boolean),lost=D.avgS[k]!==null&&D.goodS[k]!==null?D.avgS[k]-D.goodS[k]:null;
     return`<tr><td>${esc(tu.name)}</td><td>${b?b.v.toFixed(0):'–'}</td><td>${v.length?mean(v.map(x=>x.v)).toFixed(0):'–'}</td><td>${v.length?Math.round(mean(v.map(x=>x.brakeM)))+(b?' <span class="note">('+Math.round(b.brakeM)+')</span>':''):'–'}</td><td>${lost!==null?lost.toFixed(2):'–'}</td></tr>`;}).join('');
-  card('Turns',`<div class="anaTblWrap"><table class="anaTbl"><thead><tr><th>Turn</th><th>Best km/h</th><th>Avg km/h</th><th>Brake m</th><th>Lost s</th></tr></thead><tbody>${tr||'<tr><td colspan="5" class="note">No turns yet</td></tr>'}</tbody></table></div>
-    <p class="note" style="margin:8px 0 0">Slowest speed through each turn: your best this session against your average. Brake m = how far before the turn you start braking on average (your best time through there in brackets).</p>`);
+  card('Turns',`<div class="anaTblWrap"><table class="anaTbl"><thead><tr><th>Turn</th><th>Good km/h</th><th>Avg km/h</th><th>Brake m</th><th>Lost s</th></tr></thead><tbody>${tr||'<tr><td colspan="5" class="note">No turns yet</td></tr>'}</tbody></table></div>
+    <p class="note" style="margin:8px 0 0">Slowest speed through each turn: your quickest times against your average. Brake m = how far before the turn you start braking on average (your quickest times in brackets).</p>`);
   const JS=jumpSpots();
   if(JS.length){const all=JS.flatMap(s=>s.js),top=all.reduce((m,j)=>!m||j.air>m.air?j:m,null);
     card('Jumps',`<div class="anaTblWrap"><table class="anaTbl"><thead><tr><th>Jump</th><th>Times</th><th>Best air</th><th>Avg air</th><th>Longest</th></tr></thead><tbody>${JS.map((s,k)=>{const b=s.js.reduce((m,j)=>!m||j.air>m.air?j:m,null);
@@ -1609,10 +1734,50 @@ $('renameBtn').onclick=()=>{const inp=$('rideTitleIn'),on=inp.hidden;
   else{const v=inp.value.trim().replace(/["\\<>&]/g,'');if(v)cur.e.meta.name=v;else delete cur.e.meta.name;inp.hidden=true;$('rideTitle').hidden=false;$('renameBtn').textContent='Rename';saveMeta(cur.no);renderRide();}};
 $('rideTitleIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('renameBtn').click();}};
 function openTrackPage(t){if(!t.id){t.id=Date.now().toString(36);LS.set('mxTracks',JSON.stringify(TR));}trOpen=t.id;show('tracks');window.scrollTo(0,0);}
-function renderRideMenu(){if(!cur)return;$('rmMode').textContent=cur.mode===0?'Make this an adventure ride':'Make this a track ride';
+function renderRideMenu(){if(!cur)return;$('rmTrim').textContent=cur.e.meta.trim?'Change trim':'Trim ride';$('rmTrim').hidden=!!cur.e.rec;$('rmMode').textContent=cur.mode===0?'Make this an adventure ride':'Make this a track ride';
   const hasNote=!!(cur.e.meta.notes&&cur.e.meta.notes.text);$('rmNote').textContent=hasNote?'Edit note':'Add a note';if(!noteOpen)$('rideNote').hidden=!hasNote||!!cur.e.rec;
   $('moreBtn').hidden=!!cur.live;}
 let noteOpen=false;
+/* ---------- trim a ride ---------- */
+function endTrim(){trimming=null;document.body.classList.remove('trimming');$('trimPanel').hidden=true;}
+// Drove off with it still recording? The last stop of 2 min+ that is followed by going 1 km+ outside everywhere
+// ridden before it. Only offered as a button, never done by itself.
+function driveHome(R,A){const F=R.fixes;
+  for(let k=A.stops.length-1;k>=0;k--){const s=A.stops[k];if(F[s.i1].t-F[s.i0].t<120||F[s.i0].t<120)continue;
+    let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(let i=0;i<=s.i0;i++){const f=F[i];x0=Math.min(x0,f.x);x1=Math.max(x1,f.x);y0=Math.min(y0,f.y);y1=Math.max(y1,f.y);}
+    const f=F[F.length-1],out=Math.hypot(Math.max(x0-f.x,0,f.x-x1),Math.max(y0-f.y,0,f.y-y1));
+    return out>1000?F[s.i0].t:null;}
+  return null;}
+function drawTrim(i){const T=trimming,tot=cur.A.dur;$('tmA').textContent=fmtDur(T.a);$('tmB').textContent=fmtDur(T.b);$('tmInA').value=Math.round(T.a);$('tmInB').value=Math.round(T.b);
+  $('tmNote').textContent='Keeps '+fmtDur(T.b-T.a)+' of '+fmtDur(tot)+'. Nothing is deleted - you can put it back any time.';
+  if(i!==undefined)setScrub(i,true);TL.draw();}
+function setTrim(end,t){const T=trimming,F=cur.R.fixes,tot=cur.A.dur;
+  if(end==='a')T.a=Math.max(0,Math.min(t,T.b-20));else T.b=Math.min(tot,Math.max(t,T.a+20));
+  const want=end==='a'?T.a:T.b;let i=F.findIndex(f=>f.t>=want);if(i<0)i=F.length-1;drawTrim(i);}
+$('rmTrim').onclick=async()=>{$('rideMenu').hidden=true;if(!cur||cur.live||cur.e.rec)return;
+  const no=cur.no,e=cur.e,lapUtc=n=>{const l=cur.laps&&cur.laps.find(x=>x.n===n);return l?cur.R.fixes[l.i0].utc:null;};
+  const keepL={del:(e.meta.del||[]).map(lapUtc),keep:(e.meta.keep||[]).map(lapUtc)};      // lap numbers change when the start is cut: remember them by GPS time
+  try{const R=parseBytes(await getRideBytes(no,e.size)),A=analyse(R);if(!cur||cur.no!==no)return;
+    if(A.dur<40){toast('Too short to trim');return;}
+    setup=null;$('setupPanel').hidden=true;cur=Object.assign({},cur,{R,A,laps:null,track:null,vs:null});
+    const t=e.meta.trim;trimming={a:t?t.a:0,b:t?Math.min(t.b,A.dur):A.dur,laps:keepL};document.body.classList.add('trimming');$('trimPanel').hidden=false;
+    $('tmInA').max=$('tmInB').max=Math.ceil(A.dur);$('tmUndo').hidden=!t;
+    const dh=driveHome(R,A);$('tmDrive').hidden=dh===null;if(dh!==null){$('tmDrive').textContent='Cut the drive home (from '+fmtDur(dh)+')';$('tmDrive').onclick=()=>setTrim('b',dh);}
+    scrub=0;MAP.resize();TL.resize();TL.reset();fitRange();drawTrim();}catch(x){toast('Could not open the whole ride: '+x.message);}};
+$('tmInA').oninput=()=>setTrim('a',+$('tmInA').value);$('tmInB').oninput=()=>setTrim('b',+$('tmInB').value);
+$('trimPanel').addEventListener('click',ev=>{const b=ev.target.closest('[data-n]');if(!b||!trimming)return;const w=b.dataset.n[0];setTrim(w,trimming[w]+ +b.dataset.n.slice(1));});
+async function saveTrim(range){const no=cur.no,e=cur.e,m=e.meta,L0=trimming.laps;
+  if(range&&range.a<1&&range.b>cur.A.dur-1)range=null;                                   // both ends at the ends = not trimmed
+  if(range)m.trim={a:+range.a.toFixed(1),b:+range.b.toFixed(1)};else delete m.trim;
+  try{const R=trimRide(parseBytes(await getRideBytes(no,e.size)),m),A=analyse(R),t=nearestTrack(R),L=t?computeLaps(R,A,t,[]):[];
+    if(m.trim)m.trim.sum={dist:Math.round(A.dist),moving:Math.round(A.moving),dur:Math.round(A.dur),vmax:+A.vmax.toFixed(1)};
+    for(const k of['del','keep']){const v=L0[k].map(u=>{const l=L.find(x=>R.fixes[x.i0].utc===u);return l?l.n:null;}).filter(Boolean);if(v.length)m[k]=v;else delete m[k];}
+  }catch(x){}
+  delete m.work;saveMeta(no);toast(range?'Ride trimmed':'Whole ride is back');await openRide(no,rideFrom);}
+$('tmSave').onclick=()=>saveTrim({a:trimming.a,b:trimming.b});
+$('tmUndo').onclick=()=>saveTrim(null);
+$('tmCancel').onclick=()=>openRide(cur.no,rideFrom);
+
 $('rmNote').onclick=()=>{$('rideMenu').hidden=true;noteOpen=true;const t=$('rideNote');t.hidden=false;noteGrow();t.focus();};
 $('rideNote').addEventListener('blur',()=>{noteOpen=false;if(cur){clearTimeout(noteT);const m=cur.e.meta,v=$('rideNote').value.trim().slice(0,400),old=(m.notes&&m.notes.text)||'';if(v!==old){if(v)(m.notes||(m.notes={})).text=v;else delete m.notes;saveMeta(cur.no);}}renderRideMenu();});
 $('moreBtn').onclick=()=>{$('rideMenu').hidden=!$('rideMenu').hidden;};
@@ -1725,9 +1890,10 @@ async function loadRides(){
   old.forEach(r=>{r.meta=r.meta||{};});RIDES=old;
   if(BLE.ok){try{const unit=await BLE.json('rides','',{wait:15000});unit.forEach(r=>{r.meta=r.meta||{};});RIDES=await mergeRides(unit,old);cacheRides();}catch(x){}}
   RIDES.forEach(r=>{r.meta=r.meta||{};});
+  if(cur){const ne=entry(cur.no);if(ne&&ne!==cur.e){if(cur.e.meta&&t0Of(ne)===t0Of(cur.e)&&cur.e.dirty){ne.meta=cur.e.meta;ne.dirty=1;}cur.e=ne;}}   // the open ride follows the new list, or edits to it would go nowhere
   if(BLE.ok)await dropTiny();
   renderRides();
-  if(BLE.ok)syncRides();}
+  if(BLE.ok){await sendDirty();syncRides();}}
 // The unit deletes its oldest rides once the phone has them, so a ride missing from the unit's list
 // stays in History if this phone holds all of it.
 async function mergeRides(unit,old){
@@ -1735,7 +1901,7 @@ async function mergeRides(unit,old){
   for(const o of old){
     if(o.rec)continue;
     const same=out.find(u=>u.n===o.n&&t0Of(u)===t0Of(o));
-    if(same){if(!same.meta&&o.meta)same.meta=o.meta;continue;}
+    if(same){if(o.dirty&&o.meta){same.meta=o.meta;same.dirty=1;}else if(!Object.keys(same.meta||{}).length&&o.meta)same.meta=o.meta;continue;}   // changed while the unit was off: the phone's version wins
     const twin=t0Of(o)&&out.find(u=>t0Of(u)===t0Of(o));if(twin){if(o.meta&&Object.keys(o.meta).length&&!(twin.meta&&Object.keys(twin.meta).length))twin.meta=o.meta;continue;}   // imported copy of a ride the unit still has
     const key=o.key||pre+o.n,have=await DB.get(key);
     if(!have||!have.buf||have.buf.length<o.size)continue;       // not all on the phone: nothing to keep
@@ -1763,10 +1929,12 @@ async function copyQuietly(r){
   return buf;}
 async function syncRides(){
   if(syncing||BLE.quiet)return;syncing=true;
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});}catch(x){}   // ask the browser not to clear the rides
   try{for(const r of RIDES.slice()){
     if(!BLE.ok)break;
-    if(r.phone||r.rec||r.synced||!r.sum||!r.sum.closed)continue;
-    try{const b=await copyQuietly(r);if(b.length>=r.size){await BLE.text('synced',String(r.n));r.synced=true;cacheRides();}}catch(x){}
+    if(r.phone||r.rec||r.synced||!r.size)continue;   // a ride cut short by the power switch counts too: it won't grow any more
+    try{const b=await copyQuietly(r),kept=await DB.get(keyOf(r.n));   // read it back: phone storage can be full, and 'synced' lets the unit delete its copy
+      if(b.length>=r.size&&kept&&kept.buf&&kept.buf.length>=r.size){await BLE.text('synced',String(r.n));r.synced=true;cacheRides();}}catch(x){}
   }}finally{syncing=false;}
 }
 // Rides under 20 s (a button bump, a quick power blip) get deleted from the unit and the phone by themselves.
@@ -1779,7 +1947,7 @@ async function dropTiny(){
 }
 function renderRides(){
   const fav=RIDES.filter(r=>r.meta.fav),list=fav.concat(RIDES.filter(r=>!r.meta.fav));
-  $('ridesList').innerHTML=list.length?list.map(e=>{const s=e.sum||{},m=e.meta,mode=m.mode!==undefined?m.mode:s.mode;
+  $('ridesList').innerHTML=list.length?list.map(e=>{const s=sumOf(e),m=e.meta,mode=m.mode!==undefined?m.mode:s.mode;
     const right=mode===0?(m.best?fmtLap(m.best):''):(s.dist!==undefined?fmtDist(s.dist):'');
     return`<div class="rideItem" data-n="${e.n}"><span class="star${m.fav?' on':''}" style="font-size:18px">${m.fav?'&#9733;':'&#9734;'}</span><div class="main"><div class="t">${esc(rideName(e))}${e.rec?'<span class="tag rec">REC</span>':''}${e.phone?'<span class="tag">phone</span>':''}<span class="tag">${mode===0?'TRACK':'ADV'}</span></div><div class="sub">${esc(rideSub(e))}</div></div><div class="r ${mode===0?'purple':''}">${right}</div></div>`;}).join(''):'<div class="empty">No rides yet. Go for a ride and they will show up here.</div>';
   const ph=RIDES.filter(r=>r.phone).length,un=RIDES.length-ph;
@@ -1912,7 +2080,7 @@ async function scanTrackRides(){
     for(const e of todo){
       const have=await DB.get(keyOf(e.n));if(!have||!have.buf||have.buf.length<e.size)continue;   // only rides fully on the phone
       e.meta.scanned=1;changed=1;
-      let R;try{const b=have.buf;R=parseRide(b.buffer.slice(b.byteOffset,b.byteOffset+b.length));}catch(x){continue;}
+      let R;try{R=trimRide(parseBytes(have.buf),e.meta);}catch(x){continue;}
       if(!R.fixes.length)continue;const t=nearestTrack(R);if(!t)continue;
       const A=analyse(R),L=computeLaps(R,A,t,e.meta.del||[],e.meta.keep||[]);if(!L.length)continue;
       e.meta.track=t.name;e.meta.laps=L.filter(l=>!l.del).length;if(L.best)e.meta.best=+L.best.time.toFixed(2);
@@ -1979,7 +2147,7 @@ let trStartT=null;
 $('trStart').oninput=()=>{const t=TR.tracks.find(x=>x.id===trOpen);if(!t)return;const v=+$('trStart').value;$('trStartV').textContent=v;t.startM=v;
   clearTimeout(trStartT);trStartT=setTimeout(()=>{saveTracks().then(()=>toast('Starts here now time to '+v+' m')).catch(()=>toast('Saved on this phone - the unit gets it when it connects'));},900);};
 $('trRides').onclick=e=>{const it=e.target.closest('.rideItem');if(!it)return;rideFrom='tracks';openRide(+it.dataset.n,'history');};
-function metaQuiet(list,fn){list.forEach(e=>{fn(e.meta);if(!e.phone&&BLE.ok)BLE.upload('meta',e.n,enc.encode(JSON.stringify(e.meta))).catch(()=>{});});cacheRides();}
+function metaQuiet(list,fn){list.forEach(e=>{fn(e.meta);if(!e.phone)e.dirty=1;});cacheRides();sendDirty();}
 $('trRename').onclick=async()=>{const inp=$('trName'),t=TR.tracks.find(x=>x.id===trOpen);if(!t)return;
   if(inp.readOnly){inp.readOnly=false;$('trRename').textContent='Save';inp.focus();inp.select();return;}
   const v=inp.value.trim().replace(/["\\<>&]/g,'');inp.readOnly=true;$('trRename').textContent='Rename';inp.blur();
@@ -2053,7 +2221,7 @@ function renderSettings(live){
     ['Fix',g.fix?(g.q===2?'DGPS (corrections in use)':'GPS')+' · '+g.sats+' sats · HDOP '+g.hdop.toFixed(1)+' · '+g.rate+'/s':'No fix yet'],
     ['Recording',S.ride.stopped?'Stopped: '+S.ride.stopped:S.ride.active?'Ride '+S.ride.n+(S.ride.paused?' (paused)':'')+' · '+S.ride.fixes+' fixes':S.ride.armed?'On - starts at the first GPS fix':'Off - hold the button 1 s or tap Start recording'],
     ['Storage',(S.flash.free/1048576).toFixed(1)+' MB free of '+(S.flash.total/1048576).toFixed(1)+' MB · '+rideLeft(S)],
-    ['Battery',!S.has.battery?'Not fitted yet (power bank)':S.batt<0?'No cell - running from USB'+(S.battMv?' ('+(S.battMv/1000).toFixed(2)+' V)':''):S.batt+'% · '+(S.battMv/1000).toFixed(2)+' V'+(S.batt<15?' · low, charge soon':'')],
+    ['Battery',!S.has.battery?'Not fitted':S.batt<0?'No reading - on USB, or battery sensing not wired'+(S.battMv?' ('+(S.battMv/1000).toFixed(2)+' V)':''):S.batt+'% · '+(S.battMv/1000).toFixed(2)+' V'+(S.batt<15?' · low, charge soon':'')],
     ['IMU',S.imu?(S.imu.ok?S.imu.chip+' · logging '+S.imu.rate+' samples/s':(S.has.imu?'Not found - check the wiring (optional)':'Switched off')):'-'],
     ['Fitted',['ledbar','sideleds','imu','sd'].filter(k=>S.has[k]).join(', ')||'GPS only (test rig)'],
     ['Firmware','v'+S.fw+' · boot '+S.boot+' · up '+fmtDur(S.up)+' · last start: '+S.reset],['Unit',S.unit+' · Bluetooth packet '+(S.mtu-3)+' bytes']];
@@ -2069,7 +2237,6 @@ $('gwIn').oninput=()=>{LS.set('mxGateW',$('gwIn').value);$('gwV').textContent=$(
 $('stHead').onclick=()=>{const shut=$('stCard').classList.toggle('stShut');LS.set('mxStOpen',shut?'0':'1');};
 if(LS.get('mxStOpen','0')==='1')$('stCard').classList.remove('stShut');
 $('oldDel').onclick=async()=>{try{S=await BLE.json('delold','',{wait:20000});renderSettings(true);toast('Old test files deleted');}catch(x){toast(x.message);}};
-$('reportBtn').onclick=async()=>{try{toast('Getting the report…');const t=await BLE.text('report','',{wait:20000});saveFile('mx_report_boot'+(S?S.boot:'')+'.txt',t);}catch(x){toast('Could not get the report: '+x.message);}};
 // CSV: one row per GPS fix (10 a second) with the worked-out values next to the raw ones.
 const CSV_HEAD='ride,time_s,utc,lat,lon,speed_kmh,heading_deg,elevation_m,sats,hdop,fix_type,distance_m,lap,lean_deg,brake_drive_g,load_g\n';
 function csvRows(no,R,A,laps){
@@ -2118,12 +2285,12 @@ $('csvAllBtn').onclick=async()=>{
   const list=RIDES.slice().reverse();if(!list.length){toast('No rides');return;}
   const b=$('csvAllBtn'),msg=$('csvAllMsg');b.disabled=true;let txt=CSV_HEAD,n=0;
   for(const e of list){msg.textContent='Ride '+(++n)+' of '+list.length+'…';
-    try{const bytes=await getRideBytes(e.n,e.size),R=parseRide(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length)),A=analyse(R);
+    try{const bytes=await getRideBytes(e.n,e.size),R=trimRide(parseBytes(bytes),e.meta),A=analyse(R);
       let laps=null;const t=nearestTrack(R);if(t)laps=computeLaps(R,A,t,(e.meta&&e.meta.del)||[],(e.meta&&e.meta.keep)||[]);
       txt+=csvRows(e.n,R,A,laps);}catch(x){msg.textContent='Skipped ride '+e.n+' ('+x.message+')';}}
   saveFile('all_rides.csv',txt,'text/csv');msg.textContent='Done - '+list.length+' rides';b.disabled=false;};
 $('rCsv').onclick=()=>{$('rideMenu').hidden=true;exportCsv();};
-// ---------- Ride file for Claude: notes on top (lines starting with #), then every GPS point as CSV ----------
+// ---------- Review file: notes on top (lines starting with #), then every GPS point as CSV ----------
 // Corners come from the best lap: dips in speed of 8 km/h or more. Every other lap is lined up against it by
 // distance from the finish line, so each corner and sector can be compared lap by lap.
 function lapCorners(F,ref){
@@ -2213,6 +2380,8 @@ function rideNotes(no,R,A,laps,track,e){
 }
 function exportCsv(){if(!cur){toast('Open a ride first');return;}
   saveFile('ride_'+String(Math.abs(cur.no)).padStart(4,'0')+'.csv',rideNotes(cur.no,cur.R,cur.A,cur.mode===0?cur.laps:null,cur.track,cur.e)+CSV_HEAD+csvRows(cur.no,cur.R,cur.A,cur.laps),'text/csv');}
+let fwRideArm=0;
+function hasText(b,t){const n=enc.encode(t);outer:for(let i=b.indexOf(n[0]);i>=0&&i<=b.length-n.length;i=b.indexOf(n[0],i+1)){for(let k=1;k<n.length;k++)if(b[i+k]!==n[k])continue outer;return true;}return false;}
 $('fwGo').onclick=async()=>{
   const f=$('fwFile').files[0];if(!f){$('fwMsg').textContent='Choose the .bin file first.';return;}
   if(!BLE.ok){$('fwMsg').textContent='Connect to the unit first.';return;}
@@ -2220,7 +2389,10 @@ $('fwGo').onclick=async()=>{
   // Check it's the right file before sending anything. The Arduino IDE's "Export compiled binary" makes two:
   // the .ino.bin is the one to use; the .merged.bin has the bootloader in front and won't install over the air.
   if(bytes.length>0x8002&&bytes[0x8000]===0xAA&&bytes[0x8001]===0x50||bytes.length>3000000){$('fwMsg').textContent='That\'s the "merged" file. Pick the one ending in .ino.bin (not .merged.bin).';return;}
-  if(bytes[0]!==0xE9||bytes.length<0x40||dv.getUint32(0x20,true)!==0xABCD5432){$('fwMsg').textContent='That isn\'t a firmware file for the unit. Pick the .bin file (e.g. ridetracker_fw_v3.0.bin).';return;}
+  if(bytes[0]!==0xE9||bytes.length<0x40||dv.getUint32(0x20,true)!==0xABCD5432){$('fwMsg').textContent='That isn\'t a firmware file for the unit. Pick the .bin file (e.g. ridetracker_fw_v….bin).';return;}
+  if(!hasText(bytes,'Power-up: MX Logger')){$('fwMsg').textContent='That firmware isn\'t for the bike unit (is it the base station\'s?). Pick ridetracker_fw_v….bin.';return;}
+  if(S&&S.batt>=0&&S.batt<20){$('fwMsg').textContent='Battery is at '+S.batt+'% - charge it first, so it can\'t die half way.';return;}
+  if(S&&S.ride.active&&fwRideArm<Date.now()-6000){fwRideArm=Date.now();$('fwMsg').textContent='A ride is recording - this ends it. Tap Update again to carry on.';return;}
   const fwVer=dec.decode(bytes.subarray(0x30,0x50)).replace(/\0.*$/s,'');
   $('fwGo').disabled=true;$('fwMsg').textContent='Sending… keep this page open and the screen on';
   let lock=null;try{lock=await navigator.wakeLock.request('screen');}catch(x){}
@@ -2243,7 +2415,10 @@ async function startData(){
   await refreshState();
   if(RACE.on)return;
   if(BLE.ok){try{if(LS.get('mxTrPending','0')==='1')await saveTracks();
-    else{const t=await BLE.json('tracks','',{wait:10000});if(t&&Array.isArray(t.tracks)){TR=t;LS.set('mxTracks',JSON.stringify(TR));}}}catch(x){}}
+    else{const t=await BLE.json('tracks','',{wait:10000});if(t&&Array.isArray(t.tracks)){
+      // a new or wiped unit has no tracks: keep the phone's and send them over, instead of losing them
+      const extra=TR.tracks.filter(x=>!t.tracks.some(u=>u.id===x.id||u.name===x.name));
+      TR=t;if(extra.length){TR.tracks=TR.tracks.concat(extra);await saveTracks();}else LS.set('mxTracks',JSON.stringify(TR));}}}catch(x){}}
   await loadRides();
   if(view==='live'||!cur)show('live');      // Live first: the ride being recorded, building up as you ride
 }
