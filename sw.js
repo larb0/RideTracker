@@ -1,8 +1,16 @@
 // Keeps the MX page working with no signal: the page itself, and every map tile you've already looked at.
-const APP = 'rt-app-v89', TILES = 'mx-tiles-v1', MAX_TILES = 4000;
+const APP = 'rt-app-v90', TILES = 'mx-tiles-v1', LIBS = 'rt-libs-v1', MAX_TILES = 4000;
 const SHELL = ['./', './index.html', './manifest.json', './icon.svg'];
 
-self.addEventListener('install', e => { e.waitUntil(caches.open(APP).then(c => c.addAll(SHELL))); self.skipWaiting(); });
+const LIB_URLS = ['https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'];
+self.addEventListener('install', e => {
+  e.waitUntil(Promise.all([
+    caches.open(APP).then(c => c.addAll(SHELL)),
+    // the race map library, fetched now so race mode works at the track even the first time (no signal needed)
+    caches.open(LIBS).then(c => Promise.all(LIB_URLS.map(u => c.match(u).then(h => h || fetch(new Request(u, { mode: 'no-cors' })).then(r => c.put(u, r)))))).catch(() => {})
+  ]));
+  self.skipWaiting();
+});
 self.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); });
 
 self.addEventListener('fetch', e => {
@@ -15,6 +23,17 @@ self.addEventListener('fetch', e => {
       if (hit) return hit;
       const r = await fetch(e.request);
       if (r.ok || r.type === 'opaque') { c.put(e.request, r.clone()); trim(c); }
+      return r;
+    }));
+    return;
+  }
+  // The race map library (Leaflet) and the font: kept after the first load, so race mode works with no signal.
+  if (/cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com/.test(u.hostname)) {
+    e.respondWith(caches.open(LIBS).then(async c => {
+      const hit = await c.match(e.request);
+      if (hit) return hit;
+      const r = await fetch(e.request);
+      if (r.ok || r.type === 'opaque') c.put(e.request, r.clone());
       return r;
     }));
     return;

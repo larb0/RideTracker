@@ -748,7 +748,7 @@ function analyse(R){
   if(!n)return A;
   A.lat0=F[0].lat;A.lon0=F[0].lon;A.kx=111320*Math.cos(A.lat0*Math.PI/180);
   let d=0,mov=0;
-  for(let i=0;i<n;i++){const f=F[i];f.x=(f.lon-A.lon0)*A.kx;f.y=(f.lat-A.lat0)*A.ky;f.mx=mercX(f.lon);f.my=mercY(f.lat);f.brk=i?(f.t-F[i-1].t>2||f.seg!==F[i-1].seg):false;}
+  for(let i=0;i<n;i++){const f=F[i];f.x=(f.lon-A.lon0)*A.kx;f.y=(f.lat-A.lat0)*A.ky;f.mx=mercX(f.lon);f.my=mercY(f.lat);f.brk=i?(f.t-F[i-1].t>2||f.seg!==F[i-1].seg||Math.hypot(f.x-F[i-1].x,f.y-F[i-1].y)>Math.max(15,60*(f.t-F[i-1].t))):false;}   // a step faster than 60 m/s = a GPS jump: never crosses a line or adds distance (same rule as the unit)
   // Really moving? Sitting still (worst indoors) the GPS speed wobbles up to ~7 km/h and the position wanders.
   // Real riding covers ground: moving = at least 3 m between 1.5 s before and 1.5 s after (no gap in between).
   let j0=0,j1=0,lastBrk=0;
