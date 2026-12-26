@@ -25,7 +25,7 @@ header{position:sticky;top:0;z-index:5;background:rgba(11,12,14,.92);-webkit-bac
 .batt b i{position:absolute;left:1px;top:1px;bottom:1px;border-radius:1px;background:var(--fg)}
 .batt.lo b i{background:var(--yellow)}.batt.cr b i{background:var(--red)}.batt.cr span{color:var(--red)}
 .pill i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--muted)}
-.pill.g i{background:var(--green)}.pill.y i{background:var(--yellow)}.pill.r i{background:var(--red)}
+.pill.rec i{background:var(--red);animation:bk 1s steps(1) infinite}.pill.g i{background:var(--green)}.pill.y i{background:var(--yellow)}.pill.r i{background:var(--red)}
 nav{display:flex;margin-top:8px}
 nav button{flex:1;background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:10px 0 11px;font-weight:600;font-size:14px}
 nav button.on{color:var(--fg);border-bottom-color:var(--fg)}
@@ -95,7 +95,12 @@ main{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-rig
 #ptChev{font-style:normal;color:var(--muted);transition:transform .15s}.ptShut #ptChev{transform:rotate(-90deg)}.ptShut .grid{display:none}
 .modeBox{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}.modeBox .seg{border:0;margin:0;background:none}
 #moreBtn{padding:9px 12px;font-size:18px;line-height:1}.modeBox .seg{display:none}
-.workCard{display:block;width:100%;text-align:left;font:inherit;color:var(--fg)}.workCard .lbl{display:flex;justify-content:space-between}.workCard b{display:block;font-size:17px;margin:4px 0 2px}.workCard span.s{display:block;color:var(--muted);font-size:14px;line-height:1.4}.workCard span.p{display:block;font-size:14px;margin-top:6px;color:var(--green)}.workCard span.p.w{color:var(--yellow)}
+.workCard{position:relative;padding:0}.workCard button{font:inherit;color:var(--fg);background:none;border:0;text-align:left;cursor:pointer}.workCard .go{display:block;width:100%;padding:14px 56px 14px 18px}.workCard .go b{display:block;font-size:17px;margin-top:3px}.workCard .fold{position:absolute;right:4px;top:2px;width:46px;height:44px;text-align:center;color:var(--muted)}.workCard .fold i{display:inline-block;font-style:normal;transition:transform .15s}.workCard.shut .fold i{transform:rotate(-90deg)}.workCard.shut .go b{display:none}
+.workTx b{display:block;font-size:17px;margin:0 0 2px}.workTx span{display:block;color:var(--muted);font-size:14px;line-height:1.4}.workTx span.p{margin-top:6px;color:var(--green)}.workTx span.p.w{color:var(--yellow)}
+.ledStrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#050806;border:1px solid var(--line);border-radius:18px;padding:16px 6px 12px;text-align:center}.ledStrip i{display:block;width:22px;height:22px;border-radius:7px;margin:0 auto 8px;background:var(--c,#1c241f);box-shadow:0 0 14px var(--c,transparent)}
+.ledStrip b{display:block;font-size:13px}.ledStrip span{display:block;font-size:12px;color:var(--muted)}.ledStrip i.slow{animation:ledB 1s steps(1) infinite}.ledStrip i.fast{animation:ledB .4s steps(1) infinite}.ledStrip i.blip{animation:ledP 2s steps(1) infinite}.ledStrip i.both{animation:ledBB 2s steps(1) infinite}.ledStrip i.glow{animation:ledG 3s ease-in-out infinite}
+@keyframes ledB{50%{background:#1c241f;box-shadow:none}}@keyframes ledP{15%{background:#1c241f;box-shadow:none}}@keyframes ledBB{0%{background:#2f7bff;box-shadow:0 0 14px #2f7bff}15%{background:#1c241f;box-shadow:none}50%{background:#9000ff;box-shadow:0 0 14px #9000ff}65%,100%{background:#1c241f;box-shadow:none}}@keyframes ledG{0%,100%{opacity:.25}50%{opacity:.8}}
+.ledKey{display:grid;gap:6px;font-size:14px}.ledKey span{color:var(--muted)}
 .trimRow{display:flex;align-items:center;gap:8px;margin-bottom:6px}.trimRow span{flex:1}.trimRow b{font-variant-numeric:tabular-nums}#trimPanel input[type=range]{width:100%}
 body.trimming :is(#rideTab,#summary,#workCard,#lapNav,#vsRow,#gapWrap,#ptBox,#lapsCard,.tlBar,.modeBox,#rideNote,#renameBtn,#moreBtn,#favBtn,#marksBtn){display:none!important}
 .rideMenu{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:-4px 0 12px;overflow:hidden}.rideMenu button{background:none;border:0;border-top:1px solid var(--line);color:var(--fg);text-align:left;padding:13px 16px;font:inherit;font-size:15px}.rideMenu button:first-child{border-top:0}.rideMenu button[hidden]{display:none}.rideMenu button.danger{color:var(--red)}
@@ -146,7 +151,7 @@ tr.selA td:first-child{box-shadow:inset 3px 0 0 #f3f4f6}tr.selB td:first-child{b
 .setRow>div:first-child,.setRow>label{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
 .setRow b{font-size:15px;font-weight:700}.setRow .note{margin:0;font-size:12px}
 .setRow .seg{flex:none;width:auto;margin:0}.setRow .seg button{padding:8px 12px}
-.setRow input[type=text]{flex:0 1 150px;min-width:0;margin:0}
+.setRow input[type=text]{flex:0 1 170px;min-width:0;margin:0;background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px}#stBody .setRow{margin-bottom:12px}
 .trAttr{position:absolute;right:8px;bottom:6px;font-size:10px;color:#fff;opacity:.75;text-shadow:0 0 3px #000}
 .trMap.big{margin:12px 0;height:min(62vw,300px);background:var(--panel2);border-radius:14px;display:flex;align-items:center;justify-content:center}
 #trName{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:16px;font-weight:650}#trName[readonly]{background:none;border-color:transparent;padding-left:0}
@@ -345,7 +350,7 @@ body.island main{padding-bottom:190px}#toast{bottom:calc(92px + env(safe-area-in
     <div id="ridePane">
     <div class="modeBox"><div class="seg" id="modeSeg"><button data-m="0">Track</button><button data-m="1">Adventure</button></div>
       <div id="trackBanner" class="tbRow" hidden><div id="trackBannerText"></div><button id="trackBannerBtn" class="btn"></button></div></div>
-    <button id="workCard" class="card workCard" hidden></button>
+    <div id="workCard" class="card workCard" hidden></div>
     <div id="summary" class="card summary"></div>
     <div class="mapWrap">
       <canvas id="map"></canvas>
@@ -403,25 +408,23 @@ body.island main{padding-bottom:190px}#toast{bottom:calc(92px + env(safe-area-in
     <p><b>Finish:</b> hold it 4 s, let go when all red. Ends itself after 15 min parked.</p>
     <p style="margin:0"><b>Marker:</b> tap while recording.</p></div>
   <div class="card help"><h3>Lights</h3>
-    <div class="lights">
-      <div><i style="background:var(--green)"></i><div><b>Battery</b><span>Green · yellow under 50% · red under 20%</span></div></div>
-      <div><i style="background:var(--green)"></i><div><b>GPS</b><span>Green strong · orange weak · red none</span></div></div>
-      <div><i class="blink" style="background:#f3f4f6"></i><div><b>Recording</b><span>Blinking = recording · glow = paused · red = problem</span></div></div>
-      <div><i style="background:linear-gradient(90deg,var(--blue) 50%,#9000ff 50%)"></i><div><b>Link</b><span>Blue = phone connected · purple = base station</span></div></div></div>
+    <div class="ledStrip" id="ledStrip"></div>
+    <p class="note" id="ledNote" style="margin:8px 0 12px;text-align:center"></p>
+    <div class="ledKey" id="ledKey"></div>
     <p style="margin:10px 0 0">Over the line all lights flash: <b class="purple">purple</b> best, <b class="green">green</b> faster, <b class="yellow">yellow</b> slower. Amber = you forgot to start.</p></div>
   <div class="card help"><h3>Tracks &amp; Insights</h3>
     <p>Ride 3 laps somewhere new and the track sets itself up. Red laps don't count - tap <b>Count it</b> if one was fine.</p>
     <p><b>What to work on</b> is the biggest thing slowing you down. Tap it for the rest.</p>
     <p style="margin:0"><b>Trim</b> off a drive home: open the ride, tap ⋯. On the map: yellow arcs = jumps, blue = wheelies.</p></div>
   <div class="card help"><h3>Timer &amp; starts</h3>
-    <p><b>Timer:</b> set it on the Live tab. Lights flash white when it's up.</p>
+    <p><b>Timer:</b> set minutes or laps on the Live tab. Lights flash white when it's up.</p>
     <p style="margin:0"><b>Start practice:</b> Live tab → <b>Practise a start</b>, sit still, go on green.</p></div>
   <div class="card help"><h3>Racing</h3>
     <p style="margin:0">Riders turn on Settings &gt; Live timing. Race control taps Connect, picks the base station, and runs practice, races and red flags from the phone.</p></div>
   <div class="card help"><h3>Not working?</h3>
     <p><b>Can't connect:</b> Chrome on Android, Bluefy on iPhone. Or switch the unit off and on.</p>
     <p style="margin:0"><b>No GPS:</b> needs open sky - give it a minute.</p></div>
-  <p class="note" style="text-align:center;margin:4px 0 20px">RideTracker v5.0</p>
+  <p class="note" style="text-align:center;margin:4px 0 20px">RideTracker v5.1</p>
 </section>
 <section id="v-tracks" hidden>
   <div id="trList"></div>
@@ -462,13 +465,12 @@ body.island main{padding-bottom:190px}#toast{bottom:calc(92px + env(safe-area-in
       <div class="seg" id="setMode"><button data-m="0">Track</button><button data-m="1">Adventure</button></div></div>
     <div class="setRow"><div><b>Live timing</b><span class="note" id="setRadioNote">For racing with a base station</span></div>
       <div class="seg" id="setRadio"><button data-r="0">Off</button><button data-r="1">On</button></div></div>
-    <div class="setRow"><label for="setName"><b>Unit name</b><span class="note">Empty = MX-…</span></label>
-      <input id="setName" type="text" maxlength="20" placeholder="MX-…"></div>
     <p class="note" style="margin:10px 0 0">Running races? Tap Connect and pick the base station (RT-Base) - the app becomes race control.</p>
   </div>
   <div class="card stShut" id="stCard">
-    <button class="lapsHead" id="stHead"><span class="lbl">Unit status</span><span id="stSum"></span><i id="stChev">&#9662;</i></button>
-    <div id="stBody" style="margin-top:12px"><div class="kv" id="dStatus"></div></div>
+    <button class="lapsHead" id="stHead"><span class="lbl">Unit</span><span id="stSum"></span><i id="stChev">&#9662;</i></button>
+    <div id="stBody" style="margin-top:12px"><div class="setRow" style="border-top:0;padding-top:0"><label for="setName"><b>Name</b></label>
+      <input id="setName" type="text" maxlength="20" placeholder="MX-…"></div><div class="kv" id="dStatus"></div></div>
   </div>
   <div class="card">
     <div id="details">
@@ -601,14 +603,14 @@ function battText(){if(!S||!S.has||!S.has.battery)return null;if(S.batt<0)return
 function renderBatt(){const el=$('batt'),b=BLE.ok?battText():null;el.hidden=!b;document.body.classList.toggle('hasBatt',!!b);if(!b)return;
   el.className='batt'+(b.pct>=0&&b.pct<10?' cr':b.pct>=0&&b.pct<20?' lo':'');el.querySelector('span').textContent=b.t;
   el.querySelector('i').style.width=b.pct<0?'0':Math.max(2,Math.round(b.pct/100*15))+'px';el.title=S.battMv?(S.battMv/1000).toFixed(2)+' V':'';}
-function connChanged(){renderBatt();
+function connChanged(){renderBatt();renderLeds();
   $('pill').classList.toggle('tap',!BLE.ok&&BLE.supported());
   if(!BLE.supported()){island(true);$('connTitle').textContent='This browser can\'t do Bluetooth';$('connSub').textContent='Android: open this page in Chrome. iPhone: open it in the free "Bluefy" browser app.';$('connBtn').hidden=true;return;}
   if(BLE.ok){island(!$('dlBarBox').hidden);$('connTitle').textContent='Downloading…';$('connSub').textContent='';$('connBtn').hidden=true;refreshState();return;}
   island(true);$('connBtn').hidden=false;
   $('connTitle').textContent=BLE.dev?'Unit out of range':'Not connected';
   $('connSub').textContent=BLE.dev?'Trying again… saved rides still open':'Switch the unit on, then tap Connect';
-  $('pill').className='pill r';$('pill').innerHTML='<i></i>'+(BLE.dev?'Reconnecting':'Not connected');
+  $('pill').className='pill r';$('pill')._h='';$('pill').innerHTML='<i></i>'+(BLE.dev?'Reconnecting':'Not connected');
 }
 $('pill').onclick=()=>{if(!BLE.ok&&BLE.supported()&&!$('connBtn').disabled)$('connBtn').click();};
 $('connBtn').onclick=async()=>{try{$('connBtn').disabled=true;await BLE.pick();await startData();}catch(e){if(e.name!=='NotFoundError')toast('Could not connect: '+e.message);}finally{$('connBtn').disabled=false;}};
@@ -1378,12 +1380,12 @@ function renderLive(){
   em.hidden=S.ride.active;
   if(!S.ride.active)timerClock=null;
   if(!S.ride.active){const last=RIDES.find(r=>!r.rec);
-    const T=S.timer||{},near=S.near||'';if(!near&&timerKind==='laps'&&!T.laps)timerKind='min';if(T.laps)timerKind='laps';
+    const T=S.timer||{},near=S.near||'';if(T.laps)timerKind='laps';
     const opts=timerKind==='laps'?[0,5,8,10,12,15]:[0,10,15,20,30],cur_=timerKind==='laps'?(T.laps||0):(T.set||0);
     const nr=S.notRec?'<div class="noRec"><b>You\'re riding but not recording</b><span>The lights are flashing amber.</span><div class="row"><button class="btn pri" id="nrStart">Start recording</button><button class="btn" id="nrOk">Ignore</button></div></div>':'';
-    em.innerHTML=nr+'<div class="timerPick"><span>Timer'+(near?' · at '+esc(near):'')+'</span>'+(near||T.laps?'<div class="seg mini" id="tmKind"><button data-k="min" class="'+(timerKind==='min'?'on':'')+'">Minutes</button><button data-k="laps" class="'+(timerKind==='laps'?'on':'')+'">Laps</button></div>':'')+
-      '<div class="seg" id="tmSeg">'+opts.map(m=>`<button data-t="${m}" class="${m===cur_?'on':''}">${m?m+(timerKind==='laps'?'':' min'):'Off'}</button>`).join('')+'</div></div>'+(armed?'Recording is on - the ride starts as soon as the GPS gets a fix.<br><button class="btn" id="stopBtn" style="margin-top:12px">Cancel</button>':
-      S.ride.stopped?'':'Hold the button on the unit for 1 second to start recording,<br>or<br><button class="btn pri" id="startBtn" style="margin-top:10px">Start recording</button>'+((S.mode===0||near)&&!(S.radio&&S.radio.sess==='race')?'<br><button class="btn" id="gateBtn2" style="margin-top:10px">Practise a start</button>':''))+
+    em.innerHTML=nr+'<div class="timerPick"><span>Timer'+(near?' · at '+esc(near):'')+'</span>'+('<div class="seg mini" id="tmKind"><button data-k="min" class="'+(timerKind==='min'?'on':'')+'">Minutes</button><button data-k="laps" class="'+(timerKind==='laps'?'on':'')+'">Laps</button></div>')+
+      '<div class="seg" id="tmSeg">'+opts.map(m=>`<button data-t="${m}" class="${m===cur_?'on':''}">${m?m+(timerKind==='laps'?'':' min'):'Off'}</button>`).join('')+'</div>'+(timerKind==='laps'&&!near?'<div class="note">Laps count at a saved track</div>':'')+'</div>'+(armed?'Recording is on - the ride starts as soon as the GPS gets a fix.<br><button class="btn" id="stopBtn" style="margin-top:12px">Cancel</button>':
+      S.ride.stopped?'':'Hold the unit\'s button for 1 second, or<br><button class="btn pri" id="startBtn" style="margin-top:10px">Start recording</button>'+((S.mode===0||near)&&!(S.radio&&S.radio.sess==='race')?'<br><button class="btn" id="gateBtn2" style="margin-top:10px">Practise a start</button>':''))+
       (last?'<br><button class="btn" id="lastBtn" style="margin-top:12px">Open last ride</button>':'');
     $('tmSeg').onclick=e=>{const b=e.target.closest('button');if(b)setTimer(+b.dataset.t);};
     const tk=$('tmKind');if(tk)tk.onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.k!==timerKind){timerKind=b.dataset.k;setTimer(0);}};
@@ -1435,7 +1437,7 @@ function recompute(){
   {const okL=cur.laps?cur.laps.filter(l=>!l.del&&!l.bad):[],av=okL.length?+(okL.reduce((x,l)=>x+l.time,0)/okL.length).toFixed(2):null;
     if(cur.mode===0&&!e.rec&&(e.meta.avg||null)!==av){if(av)e.meta.avg=av;else delete e.meta.avg;cacheRides();}}
   if(cur.mode===0&&((e.meta.best||null)!==best||(e.meta.track||null)!==tn||(e.meta.laps||0)!==nl)){if(best)e.meta.best=best;else delete e.meta.best;if(tn)e.meta.track=tn;else delete e.meta.track;if(nl)e.meta.laps=nl;else delete e.meta.laps;saveMeta(cur.no);}
-  renderRide();showRideTab();renderWork();
+  renderRide();renderWork();showRideTab();
 }
 /* ---------- Insights (second tab on a track session, or a start practice ride) ----------
    Turns are saved on the track (spot + your name for it), found once from a best lap and then matched on
@@ -1587,16 +1589,20 @@ function workOn(){
   if(x<(tip.proof?.15:.25))return{none:true,loss};                      // without proof from the laps it has to be clearly more than GPS error
   return{t:tip.t,k:tip.t,x,s:tip.s,note,loss};}
 const rideTs=e=>{const s=e.sum||{},d=rideDate(s.date,s.t0);return d?d.getTime():0;};
-function renderWork(){const W=$('workCard');let w=null;try{w=workOn();}catch(x){}
+function renderWork(){const W=$('workCard');if(cur)cur.work=null;let w=null;try{w=workOn();}catch(x){}
   W.hidden=!w;if(!w)return;
   // last session here: did the thing you were told to work on get better?
   const now=rideTs(cur.e),old=RIDES.filter(r=>r!==cur.e&&r.meta&&r.meta.work&&r.meta.track===cur.track.name&&rideTs(r)<now).sort((a,b)=>rideTs(b)-rideTs(a))[0];
   let p='';if(old){const o=old.meta.work,v=w.loss[o.k];if(v!==undefined){const d=o.x-v;
     p=`<span class="p${d>-0.1?'':' w'}">Last time: ${esc(o.t)}, ${o.x.toFixed(2)} s a lap. Now ${v.toFixed(2)} s${d>=0.1?' - better':d<=-0.1?' - still there':' - about the same'}.</span>`;}}
-  W.innerHTML='<span class="lbl"><i style="font-style:normal">What to work on</i><i style="font-style:normal">&#8250;</i></span>'+(w.none?'<b>Nothing stands out</b><span class="s">Every part of your lap is close to your best. Now it\'s about going faster everywhere.</span>':`<b>${esc(w.t)} · ${w.pm?'±':''}${w.x.toFixed(w.fade?1:2)} s${w.fade?'':' a lap'}</b><span class="s">${esc(w.s)}</span>${w.note?`<span class="s" style="margin-top:4px;font-size:13px">${esc(w.note)}</span>`:''}`)+p;
+  const head=w.none?'Nothing stands out':esc(w.t)+' · '+(w.pm?'±':'')+w.x.toFixed(w.fade?1:2)+' s'+(w.fade?'':' a lap');
+  cur.work={k:w.fade||w.none?null:w.k,html:'<div class="workTx"><b>'+head+'</b><span>'+(w.none?'Every part of your lap is close to your best. Now it\'s about going faster everywhere.':esc(w.s))+'</span>'+(w.note?'<span style="margin-top:4px;font-size:13px">'+esc(w.note)+'</span>':'')+p+'</div>'};
+  W.classList.toggle('shut',LS.get('mxWorkShut','0')==='1');
+  W.innerHTML='<button class="go"><span class="lbl">What to work on</span><b>'+head+'</b></button><button class="fold" aria-label="Fold or unfold"><i>&#9662;</i></button>';
   const m=cur.e.meta,nw=w.none||w.fade?null:{t:w.t,k:w.k,x:+w.x.toFixed(2)};
   if(JSON.stringify(m.work||null)!==JSON.stringify(nw)){if(nw)m.work=nw;else delete m.work;saveMeta(cur.no,true);}}
-$('workCard').onclick=()=>{rideTab='ana';showRideTab(true);window.scrollTo(0,0);};
+$('workCard').onclick=ev=>{if(ev.target.closest('.fold')){LS.set('mxWorkShut',$('workCard').classList.toggle('shut')?'1':'0');return;}
+  rideTab='ana';showRideTab(true);window.scrollTo(0,0);};
 function startLine(x){return x.jump?'jump start':(x.react>=0?x.react.toFixed(2)+' s reaction · ':'')+(x.dist||60)+' m in '+(x.tDist?x.tDist.toFixed(2)+' s':'–');}
 function renderInsights(){
   const P=$('anaPane');if(!cur){P.innerHTML='';return;}
@@ -1608,9 +1614,10 @@ function renderInsights(){
   const top=[];if(D.goal&&D.ok.length>=3)top.push(D.best.time-D.goal>=.05?`<span>Realistic goal <b>${fmtLap(D.goal)}</b> · <b class="yellow">${(D.best.time-D.goal).toFixed(2)} s</b> under your best</span>`:'<span>Your best lap is about as good as today gets</span>');
   if(S0.length===1)top.push(`<span>Start <b>${esc(startLine(S0[0]))}</b></span>`);
   if(top.length)out.push(`<div class="anaTop">${top.join('')}</div>`);
+  if(cur.work)card('What to work on',cur.work.html);
   if(D.ok.length>=3&&D.turns.length){
     const loss=D.avgS.map((a,k)=>a!==null&&D.goodS[k]!==null?{k,x:a-D.goodS[k]}:null).filter(o=>o&&o.x>=0.15).sort((a,b)=>b.x-a.x).slice(0,3);
-    if(loss.length)card('Where you lose time',loss.map((o,j)=>{const t=turnTip(o.k,D);return`<div class="anaRow tap" data-turn="${o.k}"><div class="n">${j+1}</div><div class="tx"><b>${esc(t.t)}</b><span>${esc(t.s)}</span>${t.extra.map(x=>`<span class="anaFlag">${esc(x)}</span>`).join('')}</div><div class="v">${o.x.toFixed(2)} s</div></div>`;}).join('')+
+    if(loss.length)card('Where you lose time',loss.map((o,j)=>{const t=turnTip(o.k,D);return`<div class="anaRow tap" data-turn="${o.k}"><div class="n">${j+1}</div><div class="tx"><b>${esc(t.t)}</b>${cur.work&&cur.work.k===t.t?'':`<span>${esc(t.s)}</span>`}${t.extra.map(x=>`<span class="anaFlag">${esc(x)}</span>`).join('')}</div><div class="v">${o.x.toFixed(2)} s</div></div>`;}).join('')+
       '<p class="note" style="margin:8px 0 0">Average time lost per lap against your '+D.good[0].length+' quickest times through that turn, drive out included. Tap one to see it on the map.</p>');}
   {const two=D.lines.map((x,k)=>x?{x,k}:null).filter(Boolean);if(two.length)card('Your lines',two.map(({x,k})=>`<div class="anaRow tap" data-turn="${k}"><div class="tx"><b>${esc(D.turns[k].name)}</b><span>${x.sure?(x.quick==='inside'?'Inside':'Outside')+' is quicker':'No clear difference'} · ${x.nIn} inside, ${x.nOut} outside</span></div><div class="v">${x.sure?x.dt.toFixed(2)+' s':'–'}</div></div>`).join('')+'<p class="note" style="margin:8px 0 0">Turns where you used two lines, about 3 m or more apart.</p>');}
   const L=cur.laps,times=D.ok.map(l=>l.time),mn=Math.min(...times),mx=Math.max(...L.map(l=>l.time)),lo=mn-1,hi=Math.max(mn+2,Math.min(mx,mn*1.25));
@@ -2166,10 +2173,30 @@ $('trDel').onclick=async()=>{const b=$('trDel'),t=TR.tracks.find(x=>x.id===trOpe
   TR.tracks=TR.tracks.filter(x=>x!==t);trOpen=null;
   try{await saveTracks();toast('Track deleted');}catch(x){toast('Deleted on this phone - the unit updates when it connects');}renderTracks();};
 
+/* ---------- the unit's lights, live (Help) ---------- */
+// The same rules as uiTick() in hw.h. The unit says which order its lights are in (S.leds, left to right);
+// firmware before 5.1 doesn't, and had recording third.
+const LEDS={B:['Battery','Green · yellow under 50% · red under 20%'],G:['GPS','Green strong · orange weak · red none'],L:['Link','Blue = phone connected · purple = base station'],R:['Recording','Blinking = recording · glow = paused · red = problem']};
+function ledNow(){const on=BLE.ok&&S&&S.gps;if(!on)return null;
+  const r=S.ride,q=S.gps.quality,b=S.has.battery?S.batt:-1,base=S.radio&&S.radio.base,Y='#ffaa00',G='#22e06a',X='#ff4040';
+  const o={B:b<0?['','','No reading']:[b<20?X:b<50?Y:G,b<10?'fast':'',b+'%'],G:[q===2?G:q===1?Y:X,'',q===2?'Strong':q===1?'Weak':'None'],
+    L:['#2f7bff',base?'both':'blip',base?'Phone + base':'Phone'],
+    R:r.stopped?[X,'fast','Problem']:r.active&&r.paused?['#fff','glow','Paused']:r.active?['#fff','slow','On']:r.armed?['#fff','fast','Waiting']:['','','Off']};
+  const st=S.start||{},all=S.timer&&S.timer.alert?['#fff','fast','Timer is up']:st.phase===1?[X,'','Wait for green']:st.phase===2?[G,'','Go']:S.notRec?['#ff7000','fast','You\'re riding but not recording']:null;   // these take over every light
+  if(all)for(const k in o){o[k][0]=all[0];o[k][1]=all[1];}
+  return{o,all:all?all[2]:''};}
+let ledBusy=false;
+setInterval(async()=>{if(view!=='help'||!BLE.ok||ledBusy||document.hidden)return;ledBusy=true;try{await refreshState();}finally{ledBusy=false;}},1000);   // Help open: check every second, so the lights keep up
+function renderLeds(){if(view!=='help')return;
+  const ord=(BLE.ok&&S&&/^[BGLR]{4}$/.test(S.leds||'')?S.leds:BLE.ok&&S&&S.fw&&!S.leds?'BGRL':'BGLR').split(''),n=ledNow();
+  const h=ord.map(k=>{const x=n?n.o[k]:['','','–'];return`<div><i class="${x[1]}"${x[0]?` style="--c:${x[0]}"`:''}></i><b>${LEDS[k][0]}</b><span>${x[2]}</span></div>`;}).join('');
+  if($('ledStrip')._h!==h){$('ledStrip')._h=h;$('ledStrip').innerHTML=h;$('ledKey').innerHTML=ord.map(k=>`<div><b>${LEDS[k][0]}:</b> <span>${LEDS[k][1]}</span></div>`).join('');}   // only when something changed, or the blinking would restart
+  $('ledNote').textContent=!n?'Connect to see your unit\'s lights here, live':n.all||'What your unit is showing now';}
+
 /* ---------- settings + status ---------- */
 // Top bar next to RideTracker: the track you're looking at or riding, otherwise the unit's name.
 function hdrName(){let n='';
-  if(cur&&(view==='ride'||view==='live')&&cur.mode===0&&cur.track)n=cur.track.name;
+  if(cur&&(view==='ride'||(view==='live'&&cur.live))&&cur.mode===0&&cur.track)n=cur.track.name;
   else if(view==='tracks'&&trOpen){const t=TR.tracks.find(x=>x.id===trOpen);if(t)n=t.name;}
   if(!n&&S&&S.lap&&S.lap.track&&S.ride&&S.ride.active)n=S.lap.track;
   if(!n&&S)n=S.unit||'';
@@ -2181,7 +2208,7 @@ function show(v){
   $('v-ride').hidden=!(v==='ride'||(v==='live'&&(liveOpening||(cur&&cur.live))));
   $('backBar').hidden=v!=='ride';if(v==='ride')$('backBtn').innerHTML='&#8249; '+(rideFrom==='tracks'?'Tracks':'History');
   if(!$('v-ride').hidden){MAP.resize();TL.resize();}
-  if(v==='history')loadRides();if(v==='settings')renderSettings();if(v==='tracks')renderTracks();
+  if(v==='history')loadRides();if(v==='settings')renderSettings();if(v==='help')renderLeds();if(v==='tracks')renderTracks();
   if(v==='live')liveTick();
   hdrName();
   window.scrollTo(0,0);
@@ -2205,9 +2232,11 @@ async function refreshState(){
   onState();
   hdrName();
   renderBatt();
-  const q=S.gps.quality,p=$('pill');p.className='pill '+(S.ride.stopped?'r':q===2?'g':q===1?'y':'r');
-  p.innerHTML='<i></i>'+(S.ride.stopped?'Not recording':S.ride.paused?'Paused':S.ride.armed&&!S.ride.active?'Starting…':!S.gps.alive?'No GPS found':q===2?'GPS ready':q===1?'GPS weak':'Finding GPS…')+(S.ride.active&&!S.ride.paused?' · REC':'');
+  const q=S.gps.quality,p=$('pill'),rec=S.ride.active&&!S.ride.paused&&q>0;p.className='pill '+(rec?'rec':S.ride.stopped?'r':q===2?'g':q===1?'y':'r');
+  const pt='<i></i>'+(S.ride.stopped?'Not recording':S.ride.paused?'Paused':!S.gps.alive?'No GPS found':!q?'Finding GPS…':rec?(q===1?'REC · GPS weak':'Recording'):S.ride.armed?'Starting…':q===2?'GPS ready':'GPS weak');
+  if(p._h!==pt){p._h=pt;p.innerHTML=pt;}
   if(view==='settings')renderSettings(true);
+  if(view==='help')renderLeds();
   if(view==='live')liveTick();
 }
 function renderSettings(live){
@@ -2217,14 +2246,11 @@ function renderSettings(live){
     $('setRadioNote').textContent=!R.want?'For racing with a base station':R.base?'On · base station heard'+(R.waiting?' · '+R.waiting+' lap'+(R.waiting>1?'s':'')+' still to send':''):'On · no base station heard yet';}}
   if(!live){$('setName').value=S.id&&S.unit===S.id?'':S.unit;$('setName').placeholder=S.id||'MX-…';}
   {const g=S.gps;$('stSum').textContent=[!g.alive?'No GPS':!g.fix?'No fix':g.sats+' sats',S.has.battery&&S.battMv?(S.battMv/1000).toFixed(2)+' V':null,rideLeft(S).replace(' of riding left',' left'),'v'+S.fw].filter(Boolean).join(' · ');}
-  const g=S.gps,kv=[['GPS',g.alive?g.kind+(g.baud?' · '+g.baud+' baud':''):'Nothing heard - check the wiring'],
-    ['Fix',g.fix?(g.q===2?'DGPS (corrections in use)':'GPS')+' · '+g.sats+' sats · HDOP '+g.hdop.toFixed(1)+' · '+g.rate+'/s':'No fix yet'],
-    ['Recording',S.ride.stopped?'Stopped: '+S.ride.stopped:S.ride.active?'Ride '+S.ride.n+(S.ride.paused?' (paused)':'')+' · '+S.ride.fixes+' fixes':S.ride.armed?'On - starts at the first GPS fix':'Off - hold the button 1 s or tap Start recording'],
+  const g=S.gps,kv=[['GPS',!g.alive?'Nothing heard - check the wiring':!g.fix?'Finding satellites…':g.sats+' satellites · '+(g.quality===2?'strong':'weak')+' · '+g.rate+' a second'],
     ['Storage',(S.flash.free/1048576).toFixed(1)+' MB free of '+(S.flash.total/1048576).toFixed(1)+' MB · '+rideLeft(S)],
-    ['Battery',!S.has.battery?'Not fitted':S.batt<0?'No reading - on USB, or battery sensing not wired'+(S.battMv?' ('+(S.battMv/1000).toFixed(2)+' V)':''):S.batt+'% · '+(S.battMv/1000).toFixed(2)+' V'+(S.batt<15?' · low, charge soon':'')],
+    ['Battery',S.batt<0?'No reading - on USB, or battery sensing not wired'+(S.battMv?' ('+(S.battMv/1000).toFixed(2)+' V)':''):S.batt+'% · '+(S.battMv/1000).toFixed(2)+' V'+(S.batt<15?' · low, charge soon':'')],
     ['IMU',S.imu?(S.imu.ok?S.imu.chip+' · logging '+S.imu.rate+' samples/s':(S.has.imu?'Not found - check the wiring (optional)':'Switched off')):'-'],
-    ['Fitted',['ledbar','sideleds','imu','sd'].filter(k=>S.has[k]).join(', ')||'GPS only (test rig)'],
-    ['Firmware','v'+S.fw+' · boot '+S.boot+' · up '+fmtDur(S.up)+' · last start: '+S.reset],['Unit',S.unit+' · Bluetooth packet '+(S.mtu-3)+' bytes']];
+    ['Firmware','v'+S.fw+' · boot '+S.boot+' · up '+fmtDur(S.up)+' · last start: '+S.reset]];
   $('dStatus').innerHTML=kv.map(([k,v])=>`<span>${k}</span><div>${esc(v)}</div>`).join('');
   $('oldBox').hidden=!S.old.count;if(S.old.count)$('oldMsg').textContent=S.old.count+' files from v1 testing, '+(S.old.bytes/1048576).toFixed(1)+' MB';
 }
