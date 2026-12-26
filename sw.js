@@ -1,5 +1,5 @@
 // Keeps the MX page working with no signal: the page itself, and every map tile you've already looked at.
-const APP = 'rt-app-v97', TILES = 'mx-tiles-v1', LIBS = 'rt-libs-v1', MAX_TILES = 4000;
+const APP = 'rt-app-v99', TILES = 'mx-tiles-v1', LIBS = 'rt-libs-v1', MAX_TILES = 4000;
 const SHELL = ['./', './index.html', './manifest.json', './icon.svg'];
 
 const LIB_URLS = ['https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'];

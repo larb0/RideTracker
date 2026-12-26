@@ -174,6 +174,9 @@ details>summary:after{content:" \25B8";color:var(--muted)}details[open]>summary:
 #conn .btn{flex:none;padding:11px 18px}
 body.island main{padding-bottom:96px}body.island #toast{bottom:calc(92px + env(safe-area-inset-bottom))}
 .pill.tap{cursor:pointer}
+/* needs the unit: greyed out and switched off while it isn't connected (see unitOff) */
+[data-unit]{transition:opacity .2s,filter .2s}[data-unit][inert]{opacity:.32;filter:grayscale(1)}
+.rideItem.away{opacity:.42;filter:grayscale(1)}
 .prog2{height:4px;background:var(--panel2);border-radius:2px;overflow:hidden;margin-top:6px}.prog2 i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
 #liveCard{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px}
 #liveCard .wide{grid-column:1/-1;display:flex;align-items:center;gap:10px}
@@ -408,12 +411,12 @@ body.island main{padding-bottom:190px}#toast{bottom:calc(92px + env(safe-area-in
     <p><b>Finish:</b> hold it 4 s, let go when all red. Ends itself after 15 min parked.</p>
     <p style="margin:0"><b>Marker:</b> tap while recording.</p></div>
   <div class="card help"><h3>Lights</h3>
-    <div class="ledStrip" id="ledStrip"></div>
+    <div class="ledStrip" id="ledStrip" data-unit></div>
     <p class="note" id="ledNote" style="margin:8px 0 12px;text-align:center"></p>
     <div class="ledKey" id="ledKey"></div>
     <p style="margin:10px 0 0">Over the line all lights flash: <b class="purple">purple</b> best, <b class="green">green</b> faster, <b class="yellow">yellow</b> slower. Amber = you forgot to start.</p></div>
   <div class="card help"><h3>Tracks &amp; Insights</h3>
-    <p>Ride 3 laps somewhere new and the track sets itself up. Red laps don't count - tap <b>Count it</b> if one was fine.</p>
+    <p>Ride 3 laps somewhere new and the track sets itself up. The unit counts laps after about 2, phone or not. Red laps don't count - tap <b>Count it</b> if one was fine.</p>
     <p><b>What to work on</b> is the biggest thing slowing you down. Tap it for the rest.</p>
     <p style="margin:0"><b>Trim</b> off a drive home: open the ride, tap ⋯. On the map: yellow arcs = jumps, blue = wheelies.</p></div>
   <div class="card help"><h3>Timer &amp; starts</h3>
@@ -424,7 +427,7 @@ body.island main{padding-bottom:190px}#toast{bottom:calc(92px + env(safe-area-in
   <div class="card help"><h3>Not working?</h3>
     <p><b>Can't connect:</b> Chrome on Android, Bluefy on iPhone. Or switch the unit off and on.</p>
     <p style="margin:0"><b>No GPS:</b> needs open sky - give it a minute.</p></div>
-  <p class="note" style="text-align:center;margin:4px 0 20px">RideTracker v5.1</p>
+  <p class="note" style="text-align:center;margin:4px 0 20px">RideTracker v5.3</p>
 </section>
 <section id="v-tracks" hidden>
   <div id="trList"></div>
@@ -461,15 +464,15 @@ body.island main{padding-bottom:190px}#toast{bottom:calc(92px + env(safe-area-in
 </section>
 <section id="v-settings" hidden>
   <div class="card setGroup">
-    <div class="setRow"><div><b>Riding mode</b><span class="note">For new rides · any ride can be switched later</span></div>
+    <div class="setRow" data-unit><div><b>Riding mode</b><span class="note">For new rides · any ride can be switched later</span></div>
       <div class="seg" id="setMode"><button data-m="0">Track</button><button data-m="1">Adventure</button></div></div>
-    <div class="setRow"><div><b>Live timing</b><span class="note" id="setRadioNote">For racing with a base station</span></div>
+    <div class="setRow" data-unit><div><b>Live timing</b><span class="note" id="setRadioNote">For racing with a base station</span></div>
       <div class="seg" id="setRadio"><button data-r="0">Off</button><button data-r="1">On</button></div></div>
     <p class="note" style="margin:10px 0 0">Running races? Tap Connect and pick the base station (RT-Base) - the app becomes race control.</p>
   </div>
   <div class="card stShut" id="stCard">
     <button class="lapsHead" id="stHead"><span class="lbl">Unit</span><span id="stSum"></span><i id="stChev">&#9662;</i></button>
-    <div id="stBody" style="margin-top:12px"><div class="setRow" style="border-top:0;padding-top:0"><label for="setName"><b>Name</b></label>
+    <div id="stBody" data-unit style="margin-top:12px"><div class="setRow" style="border-top:0;padding-top:0"><label for="setName"><b>Name</b></label>
       <input id="setName" type="text" maxlength="20" placeholder="MX-…"></div><div class="kv" id="dStatus"></div></div>
   </div>
   <div class="card">
@@ -478,10 +481,10 @@ body.island main{padding-bottom:190px}#toast{bottom:calc(92px + env(safe-area-in
         <div class="row" style="flex:none;gap:6px"><button class="btn pri" id="bakBtn">Back up</button><button class="btn" id="impBtn">Import</button><input type="file" id="impFile" accept=".rtbak" hidden></div></div>
       <div class="setRow"><div><b>All rides</b><span class="note" id="csvAllMsg">As a spreadsheet</span></div><button class="btn" id="csvAllBtn">Export CSV</button></div>
       <div class="setRow" style="display:block"><b>Firmware update</b>
-        <div class="row" style="margin-top:8px"><input type="file" id="fwFile" accept=".bin" style="flex:1;min-width:0"><button class="btn" id="fwGo">Update</button></div>
+        <div class="row" data-unit style="margin-top:8px"><input type="file" id="fwFile" accept=".bin" style="flex:1;min-width:0"><button class="btn" id="fwGo">Update</button></div>
         <span class="note" id="fwMsg"></span><div class="prog"><i id="fwBar"></i></div>
         <span class="note">Leave it on for 30 s after it restarts. A bad update rolls back by itself.</span></div>
-      <div id="oldBox" hidden><div class="setRow"><div><b>Old test files</b><span class="note" id="oldMsg"></span></div><button class="btn danger" id="oldDel">Delete</button></div></div>
+      <div id="oldBox" data-unit hidden><div class="setRow"><div><b>Old test files</b><span class="note" id="oldMsg"></span></div><button class="btn danger" id="oldDel">Delete</button></div></div>
     </div>
   </div>
 </section>
@@ -573,6 +576,7 @@ const DB={db:null,
   open(){return this.db||(this.db=new Promise((res,rej)=>{const r=indexedDB.open('mx',1);r.onupgradeneeded=()=>r.result.createObjectStore('rides');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}));},
   async get(k){try{const d=await this.open();return await new Promise(res=>{const q=d.transaction('rides').objectStore('rides').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null);});}catch(e){return null;}},
   async put(k,v){try{const d=await this.open();await new Promise(res=>{const t=d.transaction('rides','readwrite');t.objectStore('rides').put(v,k);t.oncomplete=res;t.onerror=res;});}catch(e){}},
+  async keys(){const d=await this.open();return new Promise((res,rej)=>{const q=d.transaction('rides').objectStore('rides').getAllKeys();q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);});},   // which rides are stored on this phone
   async del(k){try{const d=await this.open();await new Promise(res=>{const t=d.transaction('rides','readwrite');t.objectStore('rides').delete(k);t.oncomplete=res;t.onerror=res;});}catch(e){}}
 };
 // The log only ever grows, so a ride already on the phone only needs the new bytes from the unit.
@@ -603,7 +607,18 @@ function battText(){if(!S||!S.has||!S.has.battery)return null;if(S.batt<0)return
 function renderBatt(){const el=$('batt'),b=BLE.ok?battText():null;el.hidden=!b;document.body.classList.toggle('hasBatt',!!b);if(!b)return;
   el.className='batt'+(b.pct>=0&&b.pct<10?' cr':b.pct>=0&&b.pct<20?' lo':'');el.querySelector('span').textContent=b.t;
   el.querySelector('i').style.width=b.pct<0?'0':Math.max(2,Math.round(b.pct/100*15))+'px';el.title=S.battMv?(S.battMv/1000).toFixed(2)+' V':'';}
-function connChanged(){renderBatt();renderLeds();
+// Everything marked data-unit talks to the unit: grey and not tappable while it isn't connected. Tapping one says why.
+const isOff=()=>!BLE.ok;
+function unitOff(){const off=isOff();document.body.classList.toggle('off',off);document.querySelectorAll('[data-unit]').forEach(e=>{e.inert=off;});
+  if(off){$('stSum').textContent='Not connected';if(view==='live')renderLive();}
+  if(view==='history')markAway();}
+document.addEventListener('click',ev=>{if(!isOff()||ev.target.closest('button,a,input,label,.rideItem'))return;
+  for(const e of document.querySelectorAll('[data-unit]')){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();if(ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom){toast('Connect to the unit first');return;}}});
+// History: rides that are only on the unit can't be opened without it
+async function markAway(){let keys=null;if(isOff())try{keys=new Set(await DB.keys());}catch(x){}
+  const off=isOff();document.querySelectorAll('#ridesList .rideItem').forEach(d=>{const n=+d.dataset.n,e=entry(n),a=!!(off&&keys&&e&&!e.phone&&!keys.has(keyOf(n)));
+    if(d.classList.contains('away')===a)return;d.classList.toggle('away',a);const u=d.querySelector('.sub');if(a){u.dataset.was=u.textContent;u.textContent='Only on the unit - connect to open';}else if(u.dataset.was)u.textContent=u.dataset.was;});}
+function connChanged(){renderBatt();renderLeds();unitOff();
   $('pill').classList.toggle('tap',!BLE.ok&&BLE.supported());
   if(!BLE.supported()){island(true);$('connTitle').textContent='This browser can\'t do Bluetooth';$('connSub').textContent='Android: open this page in Chrome. iPhone: open it in the free "Bluefy" browser app.';$('connBtn').hidden=true;return;}
   if(BLE.ok){island(!$('dlBarBox').hidden);$('connTitle').textContent='Downloading…';$('connSub').textContent='';$('connBtn').hidden=true;refreshState();return;}
@@ -1340,7 +1355,13 @@ function renderLive(){
   const c=$('liveCard'),em=$('liveEmpty');
   if(!BLE.ok||!S){
     c.innerHTML='<div class="wide"><i class="dot"></i><div><div class="head">Unit not connected</div><div class="note">Rides already on this phone are in History.</div></div></div>';
-    em.hidden=true;lapClock=null;wake();return;}
+    lapClock=null;timerClock=null;wake();
+    if(cur&&cur.live){em.hidden=true;return;}                          // was watching a ride: keep its map on screen
+    const last=RIDES.find(r=>!r.rec),laps=timerKind==='laps';em.hidden=false;      // the same controls as when connected, greyed out
+    em.innerHTML='<div data-unit inert><div class="timerPick"><span>Timer</span><div class="seg mini"><button class="'+(laps?'':'on')+'">Minutes</button><button class="'+(laps?'on':'')+'">Laps</button></div><div class="seg">'+(laps?['Off','5','8','10','12','15']:['Off','10 min','15 min','20 min','30 min']).map((t,i)=>`<button class="${i?'':'on'}">${t}</button>`).join('')+'</div></div>Hold the unit\'s button for 1 second, or<br><button class="btn pri" style="margin-top:10px">Start recording</button><br><button class="btn" style="margin-top:10px">Practise a start</button></div>'+
+      (last?'<button class="btn" id="lastBtn" style="margin-top:12px">Open last ride</button>':'');
+    const lb=$('lastBtn');if(lb)lb.onclick=()=>openRide(last.n,'history');
+    return;}
   const g=S.gps,q=g.quality,rec=S.ride.active&&!S.ride.paused;
   const armed=S.ride.armed&&!S.ride.active;
   const head=S.ride.stopped?'Not recording':S.ride.paused?'Paused · tap the button to carry on':S.ride.active?'Recording · Ride '+S.ride.n:armed?'Recording on · waiting for GPS':!g.alive?'No GPS found':'Not recording';
@@ -1357,7 +1378,7 @@ function renderLive(){
          stat(li.last?fmtLap(li.last.time):'–','Last lap',li.last?li.last.col:'')+
          stat(li.gap===null?(li.last&&(li.last===li.best||li.last.col==='purple')?'Best':'–'):fmtGap(li.gap),'To best',li.gap===null?'purple':li.gap<=0?'green':'yellow')+
          (li.sec&&li.sec.length?'<div class="secRow">'+li.sec.map((c,k)=>`<i class="${c||'off'}">S${k+1}</i>`).join('')+'</div>':'')+'</div>';}
-    else if(cur&&cur.live&&cur.mode===0){lapClock=null;h+=`<div class="lapRow" style="grid-template-columns:1fr"><div class="note">${cur.track?'Out lap - timing starts at the finish line':'Track mode: after '+SUG_MIN_LAPS+' laps the finish line gets placed by itself'}</div></div>`;}
+    else if(cur&&cur.live&&cur.mode===0){lapClock=null;h+=`<div class="lapRow" style="grid-template-columns:1fr"><div class="note">${cur.track?'Out lap - timing starts at the finish line':(S.learn?'New track - laps start showing after about 2':'Track mode: after '+SUG_MIN_LAPS+' laps the finish line gets placed by itself')}</div></div>`;}
     else lapClock=null;
     h+=stat(dur,'Ride time')+stat(L?fmtDist(L.dist):'–','Distance')+stat(L?L.vmax.toFixed(0):'–','Top km/h');
     const tm=S.timer;
@@ -1384,7 +1405,7 @@ function renderLive(){
     const opts=timerKind==='laps'?[0,5,8,10,12,15]:[0,10,15,20,30],cur_=timerKind==='laps'?(T.laps||0):(T.set||0);
     const nr=S.notRec?'<div class="noRec"><b>You\'re riding but not recording</b><span>The lights are flashing amber.</span><div class="row"><button class="btn pri" id="nrStart">Start recording</button><button class="btn" id="nrOk">Ignore</button></div></div>':'';
     em.innerHTML=nr+'<div class="timerPick"><span>Timer'+(near?' · at '+esc(near):'')+'</span>'+('<div class="seg mini" id="tmKind"><button data-k="min" class="'+(timerKind==='min'?'on':'')+'">Minutes</button><button data-k="laps" class="'+(timerKind==='laps'?'on':'')+'">Laps</button></div>')+
-      '<div class="seg" id="tmSeg">'+opts.map(m=>`<button data-t="${m}" class="${m===cur_?'on':''}">${m?m+(timerKind==='laps'?'':' min'):'Off'}</button>`).join('')+'</div>'+(timerKind==='laps'&&!near?'<div class="note">Laps count at a saved track</div>':'')+'</div>'+(armed?'Recording is on - the ride starts as soon as the GPS gets a fix.<br><button class="btn" id="stopBtn" style="margin-top:12px">Cancel</button>':
+      '<div class="seg" id="tmSeg">'+opts.map(m=>`<button data-t="${m}" class="${m===cur_?'on':''}">${m?m+(timerKind==='laps'?'':' min'):'Off'}</button>`).join('')+'</div>'+(timerKind==='laps'&&!near?'<div class="note">'+(!S.learn?'Laps count at a saved track':S.mode===0?'New track? The unit finds the laps itself':'In Adventure mode, laps only count at a saved track')+'</div>':'')+'</div>'+(armed?'Recording is on - the ride starts as soon as the GPS gets a fix.<br><button class="btn" id="stopBtn" style="margin-top:12px">Cancel</button>':
       S.ride.stopped?'':'Hold the unit\'s button for 1 second, or<br><button class="btn pri" id="startBtn" style="margin-top:10px">Start recording</button>'+((S.mode===0||near)&&!(S.radio&&S.radio.sess==='race')?'<br><button class="btn" id="gateBtn2" style="margin-top:10px">Practise a start</button>':''))+
       (last?'<br><button class="btn" id="lastBtn" style="margin-top:12px">Open last ride</button>':'');
     $('tmSeg').onclick=e=>{const b=e.target.closest('button');if(b)setTimer(+b.dataset.t);};
@@ -1960,7 +1981,7 @@ function renderRides(){
   const ph=RIDES.filter(r=>r.phone).length,un=RIDES.length-ph;
   $('ridesNote').textContent=(un+' on the unit'+(ph?' · '+ph+' only on this phone':''))+(S?' · '+rideLeft(S).replace('≈ ',''):'')+
     '. Rides copy to this phone by themselves; when the unit runs low it deletes its oldest copied rides, and they stay here.';
-  renderBakNudge();
+  renderBakNudge();markAway();
 }
 // Rides live in this browser - clearing its data or changing phones loses them. Nudge for a backup now and then:
 // 5+ rides since the last one and 2+ weeks (or never backed up). "Later" waits a week.
@@ -1969,7 +1990,7 @@ function renderBakNudge(){const last=+LS.get('mxLastBak','0'),cnt=+LS.get('mxBak
   $('bakNudgeTx').textContent=(last?newR+' rides since your last backup ('+Math.round((now-last)/864e5)+' days ago).':'Your '+newR+' rides only live on this phone and the unit.')+' A backup file keeps them safe if the phone is lost or the browser is cleared.';}
 $('bakNow').onclick=()=>{show('settings');$('bakBtn').click();};
 $('bakLater').onclick=()=>{LS.set('mxBakSnooze',String(Date.now()+7*864e5));renderBakNudge();};
-$('ridesList').onclick=e=>{const it=e.target.closest('.rideItem');if(!it)return;const r=entry(+it.dataset.n);rideFrom='history';if(r&&r.rec&&BLE.ok)show('live');else openRide(+it.dataset.n,'history');};
+$('ridesList').onclick=e=>{const it=e.target.closest('.rideItem');if(!it)return;if(it.classList.contains('away')){toast('Only on the unit - connect to open it');return;}const r=entry(+it.dataset.n);rideFrom='history';if(r&&r.rec&&BLE.ok)show('live');else openRide(+it.dataset.n,'history');};
 $('backBtn').onclick=()=>show(rideFrom);
 
 
@@ -2240,12 +2261,13 @@ async function refreshState(){
   if(view==='live')liveTick();
 }
 function renderSettings(live){
+  if(isOff())$('stSum').textContent='Not connected';
   if(!S)return;
   document.querySelectorAll('#setMode button').forEach(b=>b.classList.toggle('on',+b.dataset.m===S.mode));
   {const R=S.radio;$('setRadio').closest('.setRow').hidden=!R;if(R){document.querySelectorAll('#setRadio button').forEach(b=>b.classList.toggle('on',+b.dataset.r===(R.want?1:0)));
     $('setRadioNote').textContent=!R.want?'For racing with a base station':R.base?'On · base station heard'+(R.waiting?' · '+R.waiting+' lap'+(R.waiting>1?'s':'')+' still to send':''):'On · no base station heard yet';}}
   if(!live){$('setName').value=S.id&&S.unit===S.id?'':S.unit;$('setName').placeholder=S.id||'MX-…';}
-  {const g=S.gps;$('stSum').textContent=[!g.alive?'No GPS':!g.fix?'No fix':g.sats+' sats',S.has.battery&&S.battMv?(S.battMv/1000).toFixed(2)+' V':null,rideLeft(S).replace(' of riding left',' left'),'v'+S.fw].filter(Boolean).join(' · ');}
+  if(!isOff()){const g=S.gps;$('stSum').textContent=[!g.alive?'No GPS':!g.fix?'No fix':g.sats+' sats',S.has.battery&&S.battMv?(S.battMv/1000).toFixed(2)+' V':null,rideLeft(S).replace(' of riding left',' left'),'v'+S.fw].filter(Boolean).join(' · ');}
   const g=S.gps,kv=[['GPS',!g.alive?'Nothing heard - check the wiring':!g.fix?'Finding satellites…':g.sats+' satellites · '+(g.quality===2?'strong':'weak')+' · '+g.rate+' a second'],
     ['Storage',(S.flash.free/1048576).toFixed(1)+' MB free of '+(S.flash.total/1048576).toFixed(1)+' MB · '+rideLeft(S)],
     ['Battery',S.batt<0?'No reading - on USB, or battery sensing not wired'+(S.battMv?' ('+(S.battMv/1000).toFixed(2)+' V)':''):S.batt+'% · '+(S.battMv/1000).toFixed(2)+' V'+(S.batt<15?' · low, charge soon':'')],
