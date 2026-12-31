@@ -94,7 +94,7 @@ main{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-rig
 #ptSum{flex:1;min-width:0;font-size:14px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}#ptSum i{font-style:normal;font-weight:500;color:var(--muted);font-size:12px;margin:0 8px 0 3px}
 #ptChev{font-style:normal;color:var(--muted);transition:transform .15s}.ptShut #ptChev{transform:rotate(-90deg)}.ptShut .grid{display:none}
 .modeBox{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}.modeBox .seg{border:0;margin:0;background:none}
-#moreBtn{padding:9px 12px;font-size:18px;line-height:1}.modeBox .seg{display:none}
+#moreBtn{padding:9px 12px;font-size:18px;line-height:1}#shareBtn{padding:9px 11px;line-height:0}.modeBox .seg{display:none}
 .workCard{position:relative;padding:0}.workCard button{font:inherit;color:var(--fg);background:none;border:0;text-align:left;cursor:pointer}.workCard .go{display:block;width:100%;padding:14px 56px 14px 18px}.workCard .go b{display:block;font-size:17px;margin-top:3px}.workCard .fold{position:absolute;right:4px;top:2px;width:46px;height:44px;text-align:center;color:var(--muted)}.workCard .fold i{display:inline-block;font-style:normal;transition:transform .15s}.workCard.shut .fold i{transform:rotate(-90deg)}.workCard.shut .go b{display:none}
 .workTx b{display:block;font-size:17px;margin:0 0 2px}.workTx span{display:block;color:var(--muted);font-size:14px;line-height:1.4}.workTx span.p{margin-top:6px;color:var(--green)}.workTx span.p.w{color:var(--yellow)}
 .ledStrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#050806;border:1px solid var(--line);border-radius:18px;padding:16px 6px 12px;text-align:center}.ledStrip i{display:block;width:22px;height:22px;border-radius:7px;margin:0 auto 8px;background:var(--c,#1c241f);box-shadow:0 0 14px var(--c,transparent)}
@@ -102,7 +102,7 @@ main{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-rig
 @keyframes ledB{50%{background:#1c241f;box-shadow:none}}@keyframes ledP{15%{background:#1c241f;box-shadow:none}}@keyframes ledBB{0%{background:#2f7bff;box-shadow:0 0 14px #2f7bff}15%{background:#1c241f;box-shadow:none}50%{background:#9000ff;box-shadow:0 0 14px #9000ff}65%,100%{background:#1c241f;box-shadow:none}}@keyframes ledG{0%,100%{opacity:.25}50%{opacity:.8}}
 .ledKey{display:grid;gap:6px;font-size:14px}.ledKey span{color:var(--muted)}
 .trimRow{display:flex;align-items:center;gap:8px;margin-bottom:6px}.trimRow span{flex:1}.trimRow b{font-variant-numeric:tabular-nums}#trimPanel input[type=range]{width:100%}
-body.trimming :is(#rideTab,#summary,#workCard,#lapNav,#vsRow,#gapWrap,#ptBox,#lapsCard,.tlBar,.modeBox,#rideNote,#renameBtn,#moreBtn,#favBtn,#marksBtn){display:none!important}
+body.trimming :is(#rideTab,#summary,#workCard,#lapNav,#vsRow,#gapWrap,#ptBox,#lapsCard,.tlBar,.modeBox,#rideNote,#renameBtn,#shareBtn,#vsCard,#moreBtn,#favBtn,#marksBtn){display:none!important}
 .rideMenu{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:-4px 0 12px;overflow:hidden}.rideMenu button{background:none;border:0;border-top:1px solid var(--line);color:var(--fg);text-align:left;padding:13px 16px;font:inherit;font-size:15px}.rideMenu button:first-child{border-top:0}.rideMenu button[hidden]{display:none}.rideMenu button.danger{color:var(--red)}
 .tbRow{display:flex;align-items:center;gap:10px;padding:4px 8px 8px 14px;font-size:13px;color:var(--muted)}.tbRow div{flex:1;min-width:0}.tbRow b{color:var(--fg);font-weight:650}
 .tbRow .btn{padding:6px 12px;font-size:13px}.tbRow .btn.pri{background:var(--accent);color:var(--onaccent)}
@@ -116,7 +116,9 @@ body.trimming :is(#rideTab,#summary,#workCard,#lapNav,#vsRow,#gapWrap,#ptBox,#la
 .attrib{position:absolute;right:6px;bottom:4px;font-size:9px;color:rgba(255,255,255,.75);text-shadow:0 0 3px #000}
 .lapNav{display:flex;align-items:center;gap:6px;margin-bottom:6px}.lapNav .btn{padding:5px 0;width:40px;font-size:20px;line-height:1}.lapNav .btn.txt{width:auto;padding:7px 11px;font-size:13px}
 #lpLbl{flex:1;min-width:0;text-align:center;font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#lpLbl small{font-weight:500;color:var(--muted)}
-.vsRow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;font-size:13px;color:var(--muted)}.vsRow button{min-width:38px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);font-weight:650}
+.vsRow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;font-size:13px;color:var(--muted)}.vsSec{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%}.vsSec>span{width:100%}.vsRow button b{font-weight:750}.vsRow button.on{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}.vsRow button:disabled{opacity:.5}
+#shareBox{position:fixed;inset:0;z-index:60;background:rgba(5,6,8,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px}#shareBox[hidden]{display:none}#shareBox img{max-width:100%;max-height:74vh;border-radius:14px}
+.vsRow button{min-width:38px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);font-weight:650}
 #timeline.lapmode{height:104px}
 #gapline{display:block;width:100%;height:56px;border-radius:12px;touch-action:none}
 .gapKey{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted);margin:3px 2px 6px}.gapKey .g{color:var(--green);font-weight:600}.gapKey .r{color:var(--red);font-weight:600}
@@ -322,6 +324,7 @@ body.island main{padding-bottom:190px}#toast{bottom:calc(92px + env(safe-area-in
 #v-race #rCtl .btn:not(.pri){background:rgba(0,0,0,.22);border-color:transparent;color:var(--onhero)}
 #v-race .hcard{border-radius:22px;-webkit-backdrop-filter:var(--glassBlur);backdrop-filter:var(--glassBlur)}
 </style></head><body>
+<div id="shareBox" hidden><img id="shareImg" alt="Ride highlights"><p class="note" id="shareNote" style="margin:0;text-align:center"></p><div class="row"><button class="btn pri" id="shareSave">Save picture</button><button class="btn" id="shareX">Close</button></div></div>
 <header>
   <div class="hrow"><div class="brand"><img src="icon.svg" alt="">RideTracker<span id="hdrName"></span></div><div class="hright"><div id="batt" class="batt" hidden><b><i></i></b><span></span></div><div id="pill" class="pill"><i></i>Connecting</div></div></div>
   <nav id="nav"><button data-v="help">Help</button><button data-v="tracks">Tracks</button><button data-v="live" class="on">Live</button><button data-v="history">History</button><button data-v="settings">Settings</button></nav>
@@ -341,11 +344,12 @@ body.island main{padding-bottom:190px}#toast{bottom:calc(92px + env(safe-area-in
     <div class="titleRow">
       <button id="favBtn" class="star" aria-label="Favourite">&#9734;</button>
       <div class="titleBox"><div id="rideTitle"></div><input id="rideTitleIn" maxlength="40" hidden><div id="rideSub" class="sub"></div></div>
-      <button id="renameBtn" class="btn">Rename</button>
+      <button id="renameBtn" class="btn pri" hidden>Save</button>
+      <button id="shareBtn" class="btn" aria-label="Share a picture of this ride"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
       <button id="moreBtn" class="btn" aria-label="More">&#8943;</button>
     </div>
     <div id="rideMenu" class="rideMenu" hidden>
-      <button id="rmNote">Add a note</button><button id="rmTrim">Trim ride</button><button id="rmMode"></button><button id="rCsv">Download review file</button><button id="delRideBtn" class="danger">Delete ride</button>
+      <button id="rmName">Rename</button><button id="rmNote">Add a note</button><button id="rmTrim">Trim ride</button><button id="rmMode"></button><button id="rCsv">Download review file</button><button id="delRideBtn" class="danger">Delete ride</button>
     </div>
     <textarea id="rideNote" rows="1" maxlength="400" placeholder="Add a note - tyre pressures, clickers, conditions…"></textarea>
     <div class="seg" id="rideTab"><button data-t="ride" class="on">Ride</button><button data-t="ana">Insights</button></div>
@@ -383,6 +387,7 @@ body.island main{padding-bottom:190px}#toast{bottom:calc(92px + env(safe-area-in
     <div class="lapNav" id="lapNav" hidden><button class="btn" id="lpPrev" aria-label="Previous lap">&lsaquo;</button><div id="lpLbl"></div><button class="btn txt" id="lpVs">Compare</button><button class="btn" id="lpNext" aria-label="Next lap">&rsaquo;</button></div>
     <div class="vsRow" id="vsRow" hidden></div>
     <canvas id="timeline"></canvas>
+    <div id="vsCard" class="card ana" hidden></div>
     <div id="gapWrap" hidden><canvas id="gapline"></canvas><div class="gapKey"><span>Gap to best lap</span><span><b class="g">below = gaining</b> · <b class="r">above = losing</b></span></div></div>
     <div class="tlBar"><span id="tlLbl">Whole ride</span><button class="btn txt" id="tlLap" hidden>This lap</button><button class="btn txt" id="tlAll" hidden>All</button><button class="btn" id="tlOut" aria-label="Zoom out">&minus;</button><button class="btn" id="tlIn" aria-label="Zoom in">+</button></div>
     <div id="ptBox" class="ptShut"><button class="lapsHead" id="ptHead"><span class="lbl">At this point</span><span id="ptSum"></span><i id="ptChev">&#9662;</i></button>
@@ -418,7 +423,9 @@ body.island main{padding-bottom:190px}#toast{bottom:calc(92px + env(safe-area-in
   <div class="card help"><h3>Tracks &amp; Insights</h3>
     <p>Ride 3 laps somewhere new and the track sets itself up. The unit counts laps after about 2, phone or not. Red laps don't count - tap <b>Count it</b> if one was fine.</p>
     <p><b>What to work on</b> is the biggest thing slowing you down. Tap it for the rest.</p>
-    <p style="margin:0"><b>Trim</b> off a drive home: open the ride, tap ⋯. On the map: yellow arcs = jumps, blue = wheelies.</p></div>
+    <p><b>Compare:</b> tap it under the map to race a lap against another one, from this ride or another day. Blue is the other lap.</p>
+    <p><b>Consistency</b> is out of 100: how close your laps are to each other.</p>
+    <p style="margin:0"><b>Trim</b> off a drive home: open the ride, tap ⋯. The arrow button shares a picture of your highlights. On the map: yellow arcs = jumps, blue = wheelies.</p></div>
   <div class="card help"><h3>Timer &amp; starts</h3>
     <p><b>Timer:</b> set minutes or laps on the Live tab. Lights flash white when it's up.</p>
     <p style="margin:0"><b>Start practice:</b> Live tab → <b>Practise a start</b>, sit still, go on green.</p></div>
@@ -427,7 +434,7 @@ body.island main{padding-bottom:190px}#toast{bottom:calc(92px + env(safe-area-in
   <div class="card help"><h3>Not working?</h3>
     <p><b>Can't connect:</b> Chrome on Android, Bluefy on iPhone. Or switch the unit off and on.</p>
     <p style="margin:0"><b>No GPS:</b> needs open sky - give it a minute.</p></div>
-  <p class="note" style="text-align:center;margin:4px 0 20px">RideTracker v5.3</p>
+  <p class="note" style="text-align:center;margin:4px 0 20px">RideTracker v5.5</p>
 </section>
 <section id="v-tracks" hidden>
   <div id="trList"></div>
@@ -972,10 +979,11 @@ MAP.onDraw=(ctx,W,H)=>{
     if(f.brk||!have){lx=x;ly=y;have=true;continue;}
     if(Math.abs(x-lx)+Math.abs(y-ly)<1.5)continue;
     if((lx<-50&&x<-50)||(lx>W+50&&x>W+50)||(ly<-50&&y<-50)||(ly>H+50&&y>H+50)){lx=x;ly=y;continue;}
-    const path=cl.length?(cl[0]&&i>=cl[0].i0&&i<=cl[0].i1?plain:cl[1]&&i>=cl[1].i0&&i<=cl[1].i1?blue:null)
+    const path=cl.length?(cl[0]&&i>=cl[0].i0&&i<=cl[0].i1?plain:cl[1]&&!cl[1].F&&i>=cl[1].i0&&i<=cl[1].i1?blue:null)
       :(lap&&(i<lap.i0||i>lap.i1))?(mapMarks===2&&!setup?null:dim):traceColour==='speed'?bright[Math.min(5,Math.floor(f.kmh/vmax*6))]:plain;
     if(!path){lx=x;ly=y;continue;}
     under.moveTo(lx,ly);under.lineTo(x,y);path.moveTo(lx,ly);path.lineTo(x,y);lx=x;ly=y;}
+  if(cl[1]&&cl[1].F){const G=cl[1].F;for(let i=cl[1].i0;i<=cl[1].i1;i++){const x=(G[i].mx-MAP.v.cx)*sc+W/2,y=(G[i].my-MAP.v.cy)*sc+H/2;if(i===cl[1].i0){under.moveTo(x,y);blue.moveTo(x,y);}else{under.lineTo(x,y);blue.lineTo(x,y);}}}   // a lap from another day
   ctx.lineCap='round';ctx.lineJoin='round';
   ctx.strokeStyle='rgba(0,0,0,.55)';ctx.lineWidth=6;ctx.stroke(under);
   ctx.lineWidth=3;ctx.strokeStyle='rgba(255,255,255,.38)';ctx.stroke(dim);
@@ -1001,7 +1009,7 @@ MAP.onDraw=(ctx,W,H)=>{
       if(MAP.v.z>=16){const[x,y]=MAP.toS(F[(w.i0+w.i1)>>1].mx,F[(w.i0+w.i1)>>1].my);tag('wheelie '+w.dur.toFixed(1)+' s',x,y-10,'#5ce1e6');}}
     ctx.textAlign='start';}
   // where the scrub bar is
-  {const sl=shownLap(),vl=vsLap(),sf=F[scrub];if(sl&&vl&&sf){const t=vl.t0+(sf.t-sl.t0);if(t<=vl.t1){let i=vl.i0;while(i<vl.i1&&F[i].t<t)i++;const[x,y]=MAP.toS(F[i].mx,F[i].my);
+  {const sl=shownLap(),vl=vsLap(),sf=F[scrub];if(sl&&vl&&sf){const t=vl.t0+(sf.t-sl.t0);if(t<=vl.t1){const G=lapF(vl);let i=vl.i0;while(i<vl.i1&&G[i].t<t)i++;const[x,y]=MAP.toS(G[i].mx,G[i].my);
     ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--blue');ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#0b0c0e';ctx.stroke();}}}
   const s=F[scrub];if(s){const[x,y]=MAP.toS(s.mx,s.my);ctx.beginPath();ctx.arc(x,y,setup?5:8,0,7);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#0b0c0e';ctx.stroke();}
   // finish line
@@ -1054,7 +1062,7 @@ const TL=(()=>{
   function draw(){
     if(!W)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#141518';ctx.fillRect(0,0,W,H);
     if(!cur)return;const F=cur.R.fixes;if(!F.length)return;
-    const sl=shownLap(),key=cur.no+'/'+(sl?sl.n+'/'+(cur.vs||0):'all');
+    const sl=shownLap(),key=cur.no+'/'+(sl?sl.n+'/'+(cur.vsx?cur.vsx.no+'x':cur.vs||0):'all');
     if(zNo!==key){zNo=key;v1=null;label();}
     if(v1===null)v0=lo();
     const T0=v0,TS=span(),X=t=>(t-T0)/TS*W;
@@ -1100,7 +1108,7 @@ const TL=(()=>{
     const trk=cur.track;if(trk&&trk.sec){ctx.setLineDash([3,3]);ctx.strokeStyle='rgba(243,244,246,.35)';ctx.lineWidth=1;ctx.font='600 9px Inter,system-ui,sans-serif';ctx.fillStyle='rgba(243,244,246,.6)';
       trk.sec.forEach((g,k)=>{const i=firstCross(F,cur.A,{fin:g.slice(0,4),dir:g[4]},s.i0,s.i1);if(i<0)return;const x=X(F[i].t);ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();ctx.fillText('S'+(k+2),x+3,10);});
       ctx.setLineDash([]);}
-    const line=(l,off,col,w,fill)=>{let st=-1;ctx.beginPath();for(let i=l.i0;i<=l.i1;i++){const t=F[i].t+off;if(t<T0-1)continue;const x=X(t),y=Y(F[i].kmh);if(st<0){ctx.moveTo(x,y);st=x;}else ctx.lineTo(x,y);if(t>T0+TS+1)break;}
+    const line=(l,off,col,w,fill)=>{const F=lapF(l);let st=-1;ctx.beginPath();for(let i=l.i0;i<=l.i1;i++){const t=F[i].t+off;if(t<T0-1)continue;const x=X(t),y=Y(F[i].kmh);if(st<0){ctx.moveTo(x,y);st=x;}else ctx.lineTo(x,y);if(t>T0+TS+1)break;}
       if(st<0)return;if(fill){const ex=Math.min(W,X(Math.min(l.t1+off,T0+TS)));ctx.lineTo(ex,topH);ctx.lineTo(st,topH);ctx.closePath();ctx.globalAlpha=.22;ctx.fillStyle=fill;ctx.fill();ctx.globalAlpha=1;}
       else{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.stroke();}};
     const lc=s.del?'#6b6f78':s.col?css('--'+s.col):'#9aa0a6';
@@ -1109,7 +1117,7 @@ const TL=(()=>{
     line(s,0,'#f3f4f6',2,null);
     ctx.font='600 10px Inter,system-ui,sans-serif';ctx.fillStyle='rgba(243,244,246,.55)';ctx.textAlign='right';ctx.fillText(Math.round(vm)+' km/h',W-6,topH-6);ctx.textAlign='left';
     // the other lap's point at the same moment (ghost)
-    const sf=F[scrub];if(v&&sf){const t=v.t0+(sf.t-s.t0);if(t<=v.t1){let i=v.i0;while(i<v.i1&&F[i].t<t)i++;ctx.beginPath();ctx.arc(X(F[i].t+s.t0-v.t0),Y(F[i].kmh),4,0,7);ctx.fillStyle=css('--blue');ctx.fill();}}
+    const sf=F[scrub];if(v&&sf){const t=v.t0+(sf.t-s.t0);if(t<=v.t1){const G=lapF(v);let i=v.i0;while(i<v.i1&&G[i].t<t)i++;ctx.beginPath();ctx.arc(X(G[i].t+s.t0-v.t0),Y(G[i].kmh),4,0,7);ctx.fillStyle=css('--blue');ctx.fill();}}
     // gap along the bottom
     if(ref){ctx.fillStyle='rgba(255,255,255,.04)';ctx.fillRect(0,bTop,W,bH);
       const pts=[];let mx=0.3;for(let i=s.i0;i<=s.i1;i++){const g0=gapBetween(i,s,ref);if(g0===null)continue;const g=-g0;/* + = behind the other lap */const t=F[i].t;if(t<T0-1||t>T0+TS+1)continue;pts.push([X(t),g]);mx=Math.max(mx,Math.abs(g));}
@@ -1118,7 +1126,7 @@ const TL=(()=>{
       if(pts.length)for(const[col,up]of[[css('--red'),1],[css('--green'),0]]){ctx.save();ctx.beginPath();up?ctx.rect(0,bTop,W,mid-bTop):ctx.rect(0,mid,W,bTop+bH-mid);ctx.clip();
         ctx.beginPath();ctx.moveTo(pts[0][0],mid);for(const[x,g]of pts)ctx.lineTo(x,GY(g));ctx.lineTo(pts[pts.length-1][0],mid);ctx.closePath();ctx.globalAlpha=.3;ctx.fillStyle=col;ctx.fill();ctx.globalAlpha=1;
         ctx.beginPath();pts.forEach(([x,g],k)=>k?ctx.lineTo(x,GY(g)):ctx.moveTo(x,GY(g)));ctx.strokeStyle=col;ctx.lineWidth=1.6;ctx.stroke();ctx.restore();}
-      ctx.font='600 9px Inter,system-ui,sans-serif';ctx.fillStyle='rgba(243,244,246,.6)';ctx.fillText('gap vs '+(v?'lap '+v.n:'best')+' · ±'+mx.toFixed(1)+' s',5,bTop+10);}
+      ctx.font='600 9px Inter,system-ui,sans-serif';ctx.fillStyle='rgba(243,244,246,.6)';ctx.fillText('gap vs '+(v?v.ext?v.day:'lap '+v.n:'best')+' · ±'+mx.toFixed(1)+' s',5,bTop+10);}
     // stops, markers, scrub
     ctx.fillStyle='rgba(10,11,14,.55)';for(const st of cur.A.stops){if(st.i1<s.i0||st.i0>s.i1)continue;ctx.fillRect(X(F[st.i0].t),0,Math.max(1,X(F[st.i1].t)-X(F[st.i0].t)),topH);}
     ctx.fillStyle='#ff9f0a';for(const m of cur.R.markers){if(m.i<s.i0||m.i>s.i1)continue;const x=X(F[m.i].t);ctx.beginPath();ctx.moveTo(x-5,0);ctx.lineTo(x+5,0);ctx.lineTo(x,9);ctx.closePath();ctx.fill();}
@@ -1196,28 +1204,112 @@ function runningLap(){const L=cur.laps,cr=L&&L.cross,F=cur.R.fixes;if(!cr||!cr.l
   return{n:L.length+1,i0:a,i1:F.length-1,t0:cr[cr.length-1].t||F[a].t,t1:F[F.length-1].t,time:F[F.length-1].t-(cr[cr.length-1].t||F[a].t),dist:F[F.length-1].d-F[a].d,vmax:vm,col:'',running:true};}
 function shownLap(){if(!lapView())return null;const l=lapAt(scrub);if(l)return l;const r=runningLap();if(r&&scrub>=r.i0)return r;
   return cur.laps.find(x=>!x.del)||cur.laps[0];}
-function vsLap(){const s=shownLap();if(!s||!cur.vs||cur.vs===s.n)return null;return cur.laps.find(l=>l.n===cur.vs)||null;}
+const lapF=l=>l.F||cur.R.fixes;
+function vsLap(){const s=shownLap();if(s&&cur.vsx)return cur.vsx;if(!s||!cur.vs||cur.vs===s.n)return null;return cur.laps.find(l=>l.n===cur.vs)||null;}
 function lapList(){const L=cur.laps.filter(l=>!l.del),r=runningLap();if(r)L.push(r);return L;}
 function cmpLaps(){if(cmp.on)return cmp.sel.map(n=>cur.laps&&cur.laps.find(l=>l.n===n)).filter(Boolean);const s=shownLap(),v=vsLap();return s&&v?[s,v]:[];}
 function goLap(d){const L=lapList(),s=shownLap();if(!s)return;const k=L.findIndex(l=>l.n===s.n),nx=L[Math.max(0,Math.min(L.length-1,k+d))];if(!nx||nx===s)return;
   const F=cur.R.fixes,te=Math.min(F[scrub].t-s.t0,nx.time||0),t=nx.t0+Math.max(0,te);let i=nx.i0;while(i<nx.i1&&F[i].t<t)i++;   // same point in time into the next lap
   if(cur.vs===nx.n)cur.vs=null;setScrub(i,true);}
-function renderLapNav(){const on=lapView();$('lapNav').hidden=!on;if(!on){$('vsRow').hidden=true;cur&&(cur.vs=null);}
+function renderLapNav(){const on=lapView();$('lapNav').hidden=!on;if(!on){$('vsRow').hidden=$('vsCard').hidden=true;cur&&(cur.vs=cur.vsx=null);}
   const cv=$('timeline');if(cv.classList.contains('lapmode')!==on){cv.classList.toggle('lapmode',on);TL.resize();}
   if(!on)return;const s=shownLap(),v=vsLap(),best=cur.laps.best;
   const tag=s.running?'<small> · now</small>':s===best?'<small> · best</small>':s.bad?'<small> · '+s.flag+'</small>':best&&!s.del?'<small> · '+fmtGap(s.time-best.time)+'</small>':'';
-  $('lpLbl').innerHTML=v?'<i class="lapDot" style="background:#f3f4f6"></i>Lap '+s.n+' <small>vs</small> <i class="lapDot" style="background:var(--blue)"></i>Lap '+v.n:'Lap '+s.n+' · '+fmtLap(s.time)+tag;
+  $('lpLbl').innerHTML=v?'<i class="lapDot" style="background:#f3f4f6"></i>Lap '+s.n+' <small>vs</small> <i class="lapDot" style="background:var(--blue)"></i>'+(v.ext?esc(v.day):'Lap '+v.n):'Lap '+s.n+' · '+fmtLap(s.time)+tag;
   $('lpVs').textContent=v?'Stop':'Compare';$('lpVs').classList.toggle('pri',!!v);
-  const L=lapList(),k=L.findIndex(l=>l.n===s.n);$('lpPrev').disabled=k<=0;$('lpNext').disabled=k<0||k>=L.length-1;}
+  const L=lapList(),k=L.findIndex(l=>l.n===s.n);$('lpPrev').disabled=k<=0;$('lpNext').disabled=k<0||k>=L.length-1;renderVsCard(s,v);}
 $('lpPrev').onclick=()=>goLap(-1);$('lpNext').onclick=()=>goLap(1);
-$('lpVs').onclick=()=>{if(!cur)return;if(vsLap()){cur.vs=null;$('vsRow').hidden=true;renderLapNav();TL.draw();MAP.req();return;}
-  const r=$('vsRow');if(!r.hidden){r.hidden=true;return;}const s=shownLap();
-  r.innerHTML='Compare with lap '+cur.laps.filter(l=>!l.del&&l.n!==s.n).map(l=>`<button data-vs="${l.n}" style="${l===cur.laps.best?'border-color:var(--purple)':''}">${l.n}</button>`).join('');r.hidden=false;};
-$('vsRow').onclick=e=>{const b=e.target.closest('[data-vs]');if(!b)return;cur.vs=+b.dataset.vs;$('vsRow').hidden=true;renderLapNav();TL.reset();MAP.req();};
-function gapBetween(i,a,b){const F=cur.R.fixes;if(!a||!b||a.dist<=0||i<a.i0||i>a.i1)return null;
-  const target=F[b.i0].d+(F[i].d-F[a.i0].d)*b.dist/a.dist;let lo=b.i0,hi=b.i1;
-  while(lo<hi){const m=(lo+hi)>>1;if(F[m].d<target)lo=m+1;else hi=m;}
-  return(F[lo].t-b.t0)-(F[i].t-a.t0);}
+$('lpVs').onclick=()=>{if(!cur)return;if(vsLap()){cur.vs=cur.vsx=null;$('vsRow').hidden=true;renderLapNav();TL.reset();MAP.req();renderPoint();return;}
+  const r=$('vsRow');if(!r.hidden){r.hidden=true;return;}const s=shownLap(),own=cur.laps.filter(l=>!l.del&&l.n!==s.n),O=otherDays();
+  r.innerHTML=(own.length?'<div class="vsSec"><span>This ride</span>'+own.map(l=>`<button data-vs="${l.n}" style="${l===cur.laps.best?'border-color:var(--purple)':''}">${l.n}</button>`).join('')+'</div>':'')+
+    (O.length?'<div class="vsSec"><span>Best lap from another ride here</span>'+O.map(o=>`<button data-other="${o.no}" style="${o.top?'border-color:var(--purple)':''}"><b>${fmtLap(o.best)}</b> ${esc(o.day)}</button>`).join('')+'</div>':'<div class="vsSec"><span>Laps from other days show here once you\'ve ridden this track again.</span></div>');r.hidden=false;};
+$('vsRow').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const done=()=>{$('vsRow').hidden=true;renderLapNav();TL.reset();MAP.req();renderPoint();};
+  if(b.dataset.vs){cur.vs=+b.dataset.vs;cur.vsx=null;done();return;}
+  const c=cur,no=+b.dataset.other;b.disabled=true;
+  try{const o=await loadOther(no);if(cur!==c)return;if(!o.laps.best)throw new Error('No good lap in that ride');cur.vs=null;cur.vsx=o.lap;done();}
+  catch(x){toast(x.message);b.disabled=false;}};
+/* ---------- laps from other rides at the same track ----------
+   Another ride is opened in the background, its laps are timed over this track's finish line, and its points are put
+   in this ride's coordinates. After that one of its laps works like any other lap, except that it brings its own fixes (.F). */
+const OTHER=new Map();
+function dayName(e,clash){const d=rideDate((e.sum||{}).date,(e.sum||{}).t0),me=rideDate((cur.e.sum||{}).date,(cur.e.sum||{}).t0);if(!d)return'Ride '+e.n;
+  const same=me&&d.toDateString()===me.toDateString(),day=d.toLocaleDateString(undefined,{day:'numeric',month:'short'})+(me&&d.getFullYear()!==me.getFullYear()?' '+d.getFullYear():'');
+  return same?fmtClock(d):clash?day+' '+fmtClock(d):day;}
+// the quickest other ride first, then the newest ones
+function otherDays(max){if(!cur||!cur.track)return[];const L=trRides(cur.track).filter(r=>r.n!==cur.no&&!r.rec&&r.meta.best);if(!L.length)return[];
+  const ts=r=>{const d=rideDate((r.sum||{}).date,(r.sum||{}).t0);return d?+d:0;},top=L.reduce((m,r)=>r.meta.best<m.meta.best?r:m),rest=L.filter(r=>r!==top).sort((a,b)=>ts(b)-ts(a)||b.n-a.n).slice(0,(max||6)-1);
+  const S=[top,...rest],k=r=>new Date(ts(r)).toDateString();return S.map(r=>({no:r.n,best:r.meta.best,top:r===top,ts:ts(r),day:dayName(r,S.some(q=>q!==r&&k(q)===k(r)))}));}
+async function loadOther(no){
+  const C=cur,e=entry(no),t=C.track,A0=C.A;if(!e||!t)throw new Error('That ride isn\'t here any more');
+  const m=e.meta||{},key=JSON.stringify([no,e.size,m.trim,m.del,m.keep,t.fin,t.dir,A0.lat0,A0.lon0]);if(OTHER.has(key))return OTHER.get(key);
+  if(C.live||C.e.rec){const h=await DB.get(keyOf(no));if(!h||h.buf.length<e.size)throw new Error('That ride isn\'t on this phone yet');}   // don't tie up the unit while it's recording
+  const R=trimRide(parseBytes(await getRideBytes(no,e.size)),m);if(!R.fixes.length)throw new Error('That ride has no GPS in it');
+  const A=analyse(R),laps=computeLaps(R,A,t,m.del||[],m.keep||[]),F=R.fixes;
+  for(const f of F){f.x=(f.lon-A0.lon0)*A0.kx;f.y=(f.lat-A0.lat0)*A0.ky;}
+  // GPS can sit a metre or two to one side on another day. Left in, that shifts where each turn "starts" and moves
+  // a tenth or so from one turn to the next. Worked out from up to 6 laps, taken off for the turn times only (not the map).
+  {const b=C.laps.best,n=C.R.fixes.length,Q=laps.filter(l=>!l.del&&!l.bad).slice(0,6);if(b&&Q.length){const G=C.R.fixes.concat(F),sh=Q.map(l=>lapShift(G,Object.assign({},l,{i0:l.i0+n,i1:l.i1+n}),b)),dx=median(sh.map(a=>a[0])),dy=median(sh.map(a=>a[1]));
+    for(const f of F){f.x-=dx;f.y-=dy;}
+    // the offset moves the finish line too: when each lap would have crossed it without (only used to split the lap into turns)
+    const Z=computeLaps(R,Object.assign({},A,{lat0:A0.lat0,lon0:A0.lon0,kx:A0.kx,ky:A0.ky}),t,[]);
+    for(const l of laps){const z=Z.find(q=>Math.abs(q.t0-l.t0)<2&&Math.abs(q.t1-l.t1)<2);if(z){l.z0=z.t0;l.z1=z.t1;}}}}
+  const o={no,e,F,laps,ok:laps.filter(l=>!l.del&&!l.bad),day:(otherDays(99).find(x=>x.no===no)||{}).day||dayName(e)};
+  o.lap=laps.best?Object.assign({},laps.best,{F,ext:true,no,day:o.day}):null;
+  if(OTHER.size>=3)OTHER.delete(OTHER.keys().next().value);OTHER.set(key,o);return o;}
+// How laps go through this track's turns, for laps of this ride and of another one side by side. Same method as Insights:
+// both sets of points in one list, measured against this ride's best lap.
+function turnsFor(list){const F0=cur.R.fixes,best=cur.laps.best,turns=trackTurns();if(!best||!turns.length)return null;
+  const geo=turnGeo(F0,best,turns),X=new Map();
+  return{turns,rows:list.map(l=>{if(!l.F)return lapAtTurns(F0,l,geo,best);let F=X.get(l.F);if(!F)X.set(l.F,F=F0.concat(l.F));const n=F0.length;return lapAtTurns(F,Object.assign({},l,{i0:l.i0+n,i1:l.i1+n,t0:l.z0===undefined?l.t0:l.z0,t1:l.z1===undefined?l.t1:l.z1}),geo,best);})};}
+// Between two rides GPS can't split a lap into turns finer than this: 0.1-0.13 s showed up in tests where nothing had changed.
+const DAY_MIN=.15;
+const gapCls=(g,m)=>Math.abs(g)<(m||.05)?'':g<0?'green':'yellow';
+let vsKey='';
+function renderVsCard(s,v){const C=$('vsCard');if(!v||s.running||!cur.laps.best){C.hidden=true;vsKey='';return;}
+  const key=[cur.no,s.n,s.time,v.ext?'x'+v.no:v.n,(cur.track.turns||[]).length].join('/');C.hidden=false;if(key===vsKey)return;vsKey=key;
+  let T=null;try{T=turnsFor([s,v]);}catch(x){}
+  const d=s.time-v.time,who=v.ext?v.day:'lap '+v.n,R=T?T.turns.map((tu,k)=>{const a=T.rows[0][k],b=T.rows[1][k];return a&&b&&a.z!==null&&b.z!==null?{k,n:tu.name,g:a.z-b.z,a,b}:null;}).filter(Boolean):[];
+  const w=R.slice().sort((a,b)=>b.g-a.g),tm=v.ext?DAY_MIN:.1,lost=w[0]&&w[0].g>=tm?w[0]:null,won=w.length&&w[w.length-1].g<=-tm?w[w.length-1]:null;
+  C.innerHTML=`<h4>Lap ${s.n} against ${esc(who)}</h4><p style="margin:0 0 ${R.length?8:0}px"><b class="${gapCls(d)}">${Math.abs(d)<.005?'Same time':Math.abs(d).toFixed(2)+' s '+(d>0?'slower':'faster')}</b> <span class="note">· ${fmtLap(s.time)} against ${fmtLap(v.time)}${lost?' · lost most at '+esc(lost.n):''}${won?' · gained most at '+esc(won.n):''}</span></p>`+
+    (R.length?`<div class="anaTblWrap"><table class="anaTbl"><thead><tr><th>Turn</th><th>Gap s</th><th>Your km/h</th><th>${v.ext?'Then':'Lap '+v.n}</th></tr></thead><tbody>${R.map(r=>`<tr class="tap" data-m="${r.a.m}"><td>${esc(r.n)}</td><td class="${gapCls(r.g,v.ext?DAY_MIN:0)}">${fmtGap(r.g)}</td><td>${r.a.v.toFixed(0)}</td><td>${r.b.v.toFixed(0)}</td></tr>`).join('')}</tbody></table></div><p class="note" style="margin:8px 0 0">Each turn with the drive out of it. km/h = slowest point. Tap one to see it.</p>`:'');
+  C.querySelectorAll('tr[data-m]').forEach(r=>r.onclick=()=>{const i=+r.dataset.m;if(!(i>=0))return;$('map').scrollIntoView({block:'center'});setScrub(i,false);const f=cur.R.fixes[i];MAP.v.z=Math.max(MAP.v.z,19);MAP.centreOn(f.mx,f.my);});}
+// ---- consistency: how close your laps are to your normal (middle) lap. Every 1% of a lap you're usually off by costs
+// 20 points, so on a 1 minute lap: usually within 0.3 s = 90, 0.6 s = 80, 1.5 s = 50. Red and removed laps don't count.
+function consist(L){const t=(L||[]).filter(l=>!l.del&&!l.bad).map(l=>l.time);if(t.length<4)return null;
+  const m=median(t),off=mean(t.map(x=>Math.min(.08*m,Math.abs(x-m))));return{score:Math.round(Math.max(0,100-2000*off/m)),off,mid:m,n:t.length};}
+function median(a){const s=a.slice().sort((x,y)=>x-y),n=s.length;return n?n%2?s[n>>1]:(s[n/2-1]+s[n/2])/2:null;}
+// ---- Insights: this whole session against another one here (typical laps, not one lucky one)
+async function renderDayCard(box,no){
+  const C=cur,O=otherDays(5);if(!O.length){box.hidden=true;return;}
+  const meT=(d=>d?+d:0)(rideDate((C.e.sum||{}).date,(C.e.sum||{}).t0)),older=O.filter(o=>o.ts<meT).sort((a,b)=>b.ts-a.ts)[0];
+  if(!no)no=C.day&&O.some(o=>o.no===C.day)?C.day:(older||O[0]).no;C.day=no;
+  const head=`<h4>Against another ride here</h4><div class="vsRow" style="margin-bottom:10px">${O.slice().sort((a,b)=>b.ts-a.ts).map(o=>`<button data-day="${o.no}" class="${o.no===no?'on':''}">${esc(o.day)}</button>`).join('')}</div>`;
+  const put=h=>{box.innerHTML=head+h;box.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>renderDayCard(box,+b.dataset.day));};
+  put('<p class="note" style="margin:0">Loading that ride…</p>');
+  let o;try{o=await loadOther(no);}catch(x){if(cur===C&&C.day===no)put(`<p class="note" style="margin:0">${esc(x.message)}</p>`);return;}
+  if(cur!==C||C.day!==no||!box.isConnected)return;
+  const mine=C.laps.filter(l=>!l.del&&!l.bad);if(!o.ok.length){put('<p class="note" style="margin:0">No good laps in that ride.</p>');return;}
+  const ty=a=>median(a.map(l=>l.time)),a=ty(mine),b=ty(o.ok),ca=consist(C.laps),cb=consist(o.laps),g=a-b;
+  const row=(n,x,y,df,cls)=>`<tr><td>${n}</td><td>${x}</td><td>${y}</td><td class="${cls||''}">${df}</td></tr>`;
+  let tt='',say='';
+  if(mine.length>=3&&o.ok.length>=3){let T=null;try{T=turnsFor(mine.concat(o.ok.map(l=>Object.assign({},l,{F:o.F}))));}catch(x){}
+    if(T){const n=mine.length,z=(k,p,q,f)=>{const v=T.rows.slice(p,q).map(r=>r[k]).filter(x=>x&&x.z!==null).map(x=>x[f]);return v.length>=3?median(v):null;},
+        se=(k,p,q)=>{const v=T.rows.slice(p,q).map(r=>r[k]).filter(x=>x&&x.z!==null).map(x=>x.z);return 1.25*sdev(v)/Math.sqrt(v.length);};   // how far a middle value can be out by luck
+      const D=T.turns.map((tu,k)=>({n:tu.name,a:z(k,0,n,'z'),b:z(k,n,T.rows.length,'z'),va:z(k,0,n,'v'),vb:z(k,n,T.rows.length,'v'),k})).filter(x=>x.a!==null&&x.b!==null);D.forEach(x=>{x.g=x.a-x.b;x.sure=Math.abs(x.g)>=Math.max(DAY_MIN,2.5*Math.hypot(se(x.k,0,n),se(x.k,n,T.rows.length)));});
+      if(D.length){const s=D.slice().sort((p,q)=>p.g-q.g),up=s[0].g<0&&s[0].sure?s[0]:null,dn=s[s.length-1].g>0&&s[s.length-1].sure?s[s.length-1]:null;
+        say=(up?` Gained most at <b>${esc(up.n)}</b> (${(-up.g).toFixed(2)} s).`:'')+(dn?` Lost most at <b>${esc(dn.n)}</b> (${dn.g.toFixed(2)} s).`:'');
+        tt=`<div class="anaTblWrap" style="margin-top:10px"><table class="anaTbl"><thead><tr><th>Turn</th><th>Gap s</th><th>km/h now</th><th>Then</th></tr></thead><tbody>${D.map(x=>`<tr><td>${esc(x.n)}</td><td class="${x.sure?gapCls(x.g):''}">${fmtGap(x.g)}</td><td>${x.va.toFixed(0)}</td><td>${x.vb.toFixed(0)}</td></tr>`).join('')}</tbody></table></div>`;}}}
+  put(`<p style="margin:0 0 10px"><b class="${gapCls(g)}">${Math.abs(g)<.05?'Same pace':Math.abs(g).toFixed(2)+' s a lap '+(g<0?'faster':'slower')}</b> on a normal lap.${say}</p>
+    <div class="anaTblWrap"><table class="anaTbl"><thead><tr><th></th><th>This ride</th><th>${esc(o.day)}</th><th></th></tr></thead><tbody>
+    ${row('Best lap',fmtLap(C.laps.best.time),fmtLap(o.laps.best.time),fmtGap(C.laps.best.time-o.laps.best.time),gapCls(C.laps.best.time-o.laps.best.time))}
+    ${row('Normal lap',fmtLap(a),fmtLap(b),fmtGap(g),gapCls(g))}
+    ${ca&&cb?row('Consistency',ca.score,cb.score,(ca.score>=cb.score?'+':'−')+Math.abs(ca.score-cb.score),ca.score===cb.score?'':ca.score>cb.score?'green':'yellow'):''}
+    ${row('Laps',mine.length,o.ok.length,'')}</tbody></table></div>${tt}
+    <p class="note" style="margin:8px 0 0">Normal lap = your middle lap, so one great or bad lap doesn't swing it. The track itself changes between rides too. Turn gaps under 0.15 s aren't coloured: GPS isn't that exact from one ride to the next.</p>`);}
+function gapBetween(i,a,b){const F=cur.R.fixes,B=b&&lapF(b);if(!a||!b||a.dist<=0||i<a.i0||i>a.i1)return null;
+  const target=B[b.i0].d+(F[i].d-F[a.i0].d)*b.dist/a.dist;let lo=b.i0,hi=b.i1;
+  while(lo<hi){const m=(lo+hi)>>1;if(B[m].d<target)lo=m+1;else hi=m;}
+  return(B[lo].t-b.t0)-(F[i].t-a.t0);}
 function renderCmp(){       // lap compare is switched off for now (cmp.on stays false); also draws the laps header
   const L=cur.laps||[],ok=L.filter(l=>!l.del&&!l.bad),red=L.filter(l=>l.bad&&!l.del).length,open=LS.get('mxLapsOpen','1')==='1';
   $('lapsSum').textContent=L.length+' laps'+(L.best?' · best '+fmtLap(L.best.time):'')+(red?' · '+red+' red':'');
@@ -1438,7 +1530,7 @@ async function wake(){
 document.addEventListener('visibilitychange',wake);
 // Works out laps (track mode) and redraws everything. Called after any change.
 function recompute(){
-  const e=cur.e;cur.track=null;cur.laps=null;
+  const e=cur.e;cur.track=null;cur.laps=null;if(!cur.live)cur.vsx=null;     // the laps may be cut differently now
   // Forgot Track mode? If the rider never picked a mode for this ride and it has laps in it, switch it over.
   if(cur.mode===1&&e.meta.mode===undefined&&!e.meta.noAuto){const n=cur.R.fixes.length;let laps=false;
     const t=nearestTrack(cur.R);if(t&&computeLaps(cur.R,cur.A,t,[]).length>=SUG_MIN_LAPS)laps=true;
@@ -1648,7 +1740,8 @@ function renderInsights(){
     fade=`<p style="margin:10px 0 0"><b>${Math.abs(dd)<0.3?'Steady all moto':dd>0?'Faded '+dd.toFixed(1)+' s':'Got '+(-dd).toFixed(1)+' s faster'}</b>${where} <span class="note">· last ${fk} laps against the first ${fk}${dd>1?' - usually fitness or arm pump':''}</span></p>`;}
   const bt=L.best?L.best.time:mn,gaps=L.map(l=>l.time-bt),gmax=Math.max(0.5,...gaps.filter((g,j)=>!L[j].bad&&!L[j].del));
   card('Lap by lap',`<div class="lapBars">${L.map((l,j)=>{const g=gaps[j],best=l===L.best;return`<i data-lap="${l.n}" class="${l.del?'del':l.bad?'red':best?'purple':''}" style="height:${best?3:Math.max(4,Math.min(100,g/gmax*100))}%">${L.length<=10?'<em>'+(best?'best':'+'+g.toFixed(2))+'</em>':''}</i>`;}).join('')}</div>
-    <div class="lapAxis"><span>Lap 1</span><span>time behind your best · shorter = closer</span><span>Lap ${L.length}</span></div>${fade}`);
+    <div class="lapAxis"><span>Lap 1</span><span>time behind your best · shorter = closer</span><span>Lap ${L.length}</span></div>${fade}${(c=>c?`<p style="margin:10px 0 0"><b>Consistency ${c.score}</b> <span class="note">out of 100 · usually within ${c.off.toFixed(1)} s of your normal lap</span></p>`:'')(consist(L))}`);
+  if(otherDays(2).length)out.push('<div class="card ana" id="dayCard"></div>');
   // turns: best through it this session vs your average
   const tr=D.turns.map((tu,k)=>{const q=D.good[k].map(r=>r.c[k]).filter(Boolean),b=q.length?{v:mean(q.map(x=>x.v)),brakeM:mean(q.map(x=>x.brakeM))}:null,v=D.rows.map(r=>r.c[k]).filter(Boolean),lost=D.avgS[k]!==null&&D.goodS[k]!==null?D.avgS[k]-D.goodS[k]:null;
     return`<tr><td>${esc(tu.name)}</td><td>${b?b.v.toFixed(0):'–'}</td><td>${v.length?mean(v.map(x=>x.v)).toFixed(0):'–'}</td><td>${v.length?Math.round(mean(v.map(x=>x.brakeM)))+(b?' <span class="note">('+Math.round(b.brakeM)+')</span>':''):'–'}</td><td>${lost!==null?lost.toFixed(2):'–'}</td></tr>`;}).join('');
@@ -1661,6 +1754,7 @@ function renderInsights(){
       <p class="note" style="margin:8px 0 0">${all.length} jump${all.length>1?'s':''} this session · most air ${top.air.toFixed(2)} s on lap ${top.lap}. Air time comes from the bike sensor feeling weightless (rough); length is the GPS distance from take-off to landing. Tap one to see it on the map.</p>`);}
   if(S0.length>=2)card('Starts',startsTable(S0));
   P.innerHTML=out.join('');
+  if($('dayCard'))renderDayCard($('dayCard')).catch(()=>{});
   P.querySelectorAll('.anaRow.tap').forEach(r=>r.onclick=()=>showTurn(+r.dataset.turn,D));
   P.querySelectorAll('tr[data-ji]').forEach(r=>r.onclick=()=>{const i=+r.dataset.ji,f=cur.R.fixes[i];goRideTab();requestAnimationFrame(()=>{$('map').scrollIntoView({block:'center'});setScrub(i,false);MAP.v.z=Math.max(MAP.v.z,18);MAP.centreOn(f.mx,f.my);});});
   P.querySelectorAll('.lapBars i').forEach(b=>b.onclick=()=>{const l=cur.laps.find(x=>x.n===+b.dataset.lap);if(!l)return;goRideTab();setScrub(l.i0,false);MAP.fit(cur.R.fixes.slice(l.i0,l.i1+1));});
@@ -1716,6 +1810,7 @@ function renderRide(){
     h.push(stat(b?fmtLap(b.time):'–','Best lap','purple',true));
     h.push(stat(ok.length,'Laps'));
     h.push(stat(ok.length?fmtLap(ok.reduce((s,l)=>s+l.time,0)/ok.length):'–','Average'));
+    {const c=consist(L);if(c)h.push(stat(c.score,'Consistency'));}
     h.push(stat(Math.max(0,...L.filter(l=>!l.del).map(l=>l.vmax)).toFixed(0),'Top km/h'));
     const rg=rng(),F=cur.R.fixes;let mv=0;for(let i=rg.i0+1;i<=rg.i1;i++){const f=F[i],p=F[i-1];if(!f.brk&&f.mv&&p.mv&&f.kmh>=2&&p.kmh>=2)mv+=f.t-p.t;}
     h.push(stat(fmtDist(F[rg.i1].d-F[rg.i0].d),'Distance'));
@@ -1758,14 +1853,67 @@ async function lookupArea(no,f){   // names an adventure ride after where it sta
 }
 $('favBtn').onclick=()=>{cur.e.meta.fav=!cur.e.meta.fav;if(!cur.e.meta.fav)delete cur.e.meta.fav;saveMeta(cur.no);renderRide();};
 $('renameBtn').onclick=()=>{const inp=$('rideTitleIn'),on=inp.hidden;
-  if(on){inp.value=cur.e.meta.name||'';inp.hidden=false;$('rideTitle').hidden=true;$('renameBtn').textContent='Save';inp.focus();}
-  else{const v=inp.value.trim().replace(/["\\<>&]/g,'');if(v)cur.e.meta.name=v;else delete cur.e.meta.name;inp.hidden=true;$('rideTitle').hidden=false;$('renameBtn').textContent='Rename';saveMeta(cur.no);renderRide();}};
+  if(on){inp.value=cur.e.meta.name||'';inp.hidden=false;$('rideTitle').hidden=true;$('renameBtn').hidden=false;inp.focus();}
+  else{const v=inp.value.trim().replace(/["\\<>&]/g,'');if(v)cur.e.meta.name=v;else delete cur.e.meta.name;inp.hidden=true;$('rideTitle').hidden=false;$('renameBtn').hidden=true;saveMeta(cur.no);renderRide();}};
+$('rmName').onclick=()=>{$('rideMenu').hidden=true;if($('rideTitleIn').hidden)$('renameBtn').click();};
 $('rideTitleIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('renameBtn').click();}};
 function openTrackPage(t){if(!t.id){t.id=Date.now().toString(36);LS.set('mxTracks',JSON.stringify(TR));}trOpen=t.id;show('tracks');window.scrollTo(0,0);}
 function renderRideMenu(){if(!cur)return;$('rmTrim').textContent=cur.e.meta.trim?'Change trim':'Trim ride';$('rmTrim').hidden=!!cur.e.rec;$('rmMode').textContent=cur.mode===0?'Make this an adventure ride':'Make this a track ride';
   const hasNote=!!(cur.e.meta.notes&&cur.e.meta.notes.text);$('rmNote').textContent=hasNote?'Edit note':'Add a note';if(!noteOpen)$('rideNote').hidden=!hasNote||!!cur.e.rec;
-  $('moreBtn').hidden=!!cur.live;}
+  $('moreBtn').hidden=!!cur.live;$('shareBtn').hidden=!!cur.live||!!cur.e.rec;}
 let noteOpen=false;
+/* ---------- share: one picture with the ride's highlights ----------
+   Drawn here on the phone and handed to the phone's own share menu as a plain image: no link, no text, no location
+   (only the shape of the track, no map behind it). */
+function shareCanvas(){
+  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),m=cur.e.meta||{},A=cur.A,I=A.imu,F=cur.R.fixes,rg=rng();
+  const col={fg:'#f3f4f6',mu:'#8b8f97',pu:'#b06cff',gr:'#34d36b',ye:'#f5c84a',pn:'#141518',ln:'#26282d'},font=(w,s)=>x.font=w+' '+s+'px Inter,system-ui,sans-serif';
+  const fit=(t,w,s,max)=>{font(w,s);while(s>20&&x.measureText(t).width>max)font(w,--s);return s;},box=(X,Y,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h);x.fill();};
+  const txt=(t,X,Y,cl,al)=>{x.fillStyle=cl;x.textAlign=al||'left';x.fillText(t,X,Y);};
+  x.fillStyle='#0b0c0e';x.fillRect(0,0,W,H);x.textBaseline='alphabetic';
+  const P=64,L=cur.mode===0&&cur.laps?cur.laps:[],best=L.best,ok=L.filter(l=>!l.del&&!l.bad),d=rideDate(F[0].date,F[0].utc);
+  const name=m.name||(cur.mode===0?(cur.track?cur.track.name:'Track ride'):(m.area||'Adventure ride'));
+  fit(name,800,64,W-2*P);txt(name,P,118,col.fg);
+  font(500,30);txt(d?d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'',P,164,col.mu);
+  // the line: your best lap (or the whole ride), coloured by speed
+  const mt=200,mh=520;x.fillStyle=col.pn;box(P,mt,W-2*P,mh,32);
+  const i0=best?best.i0:rg.i0,i1=best?best.i1:rg.i1;let a=1,b=1,q=0,r=0,vm=1;for(let i=i0;i<=i1;i++){const f=F[i];a=Math.min(a,f.mx);q=Math.max(q,f.mx);b=Math.min(b,f.my);r=Math.max(r,f.my);vm=Math.max(vm,f.kmh);}
+  const pad=56,sc=Math.min((W-2*P-2*pad)/Math.max(1e-12,q-a),(mh-2*pad-20)/Math.max(1e-12,r-b)),ox=W/2-(a+q)/2*sc,oy=mt+mh/2-10-(b+r)/2*sc;
+  x.lineCap=x.lineJoin='round';
+  const go=(w,colr)=>{x.lineWidth=w;let px=null,py=0;for(let i=i0;i<=i1;i++){const f=F[i],X=f.mx*sc+ox,Y=f.my*sc+oy;if(px===null||f.brk){px=X;py=Y;continue;}if(Math.hypot(X-px,Y-py)<2)continue;x.beginPath();x.moveTo(px,py);x.lineTo(X,Y);x.strokeStyle=colr||SPEED_COLS[Math.min(5,Math.floor(f.kmh/vm*6))];x.stroke();px=X;py=Y;}
+    if(best&&px!==null){x.beginPath();x.moveTo(px,py);x.lineTo(F[i0].mx*sc+ox,F[i0].my*sc+oy);x.stroke();}};
+  go(20,'rgba(0,0,0,.55)');go(10);
+  {const lx=P+36,ly=mt+mh-34;font(600,22);txt('slow',lx,ly+7,col.mu);const w0=lx+x.measureText('slow').width+14;SPEED_COLS.forEach((k,i)=>{x.fillStyle=k;x.fillRect(w0+i*30,ly-6,30,10);});txt('fast',w0+194,ly+7,col.mu);}
+  if(best)(font(600,22),txt('Best lap line',W-P-36,mt+mh-27,col.mu,'right'));
+  // the big number
+  let y=mt+mh+124;
+  if(best){font(850,128);txt(fmtLap(best.time),P-4,y,col.pu);const w=x.measureText(fmtLap(best.time)).width;font(700,30);txt('BEST LAP',P+w+26,y-54,col.fg);
+    const o=trRides(cur.track||{}).filter(e=>e.n!==cur.no&&e.meta.best).map(e=>e.meta.best),bo=o.length?Math.min(...o):null;
+    if(bo!==null){const g=best.time-bo;font(600,30);txt(g<-.004?'New best here, by '+(-g).toFixed(2)+' s':g<.005?'Matched my best here':'+'+g.toFixed(2)+' s off my best here',P+w+26,y-12,g<.005?col.gr:col.mu);}}
+  else{const t=fmtDist(F[rg.i1].d-F[rg.i0].d);font(850,128);txt(t,P-4,y,col.fg);const w=x.measureText(t).width;font(700,30);txt('RIDDEN',P+w+26,y-54,col.fg);font(600,30);txt('in '+fmtDur(A.moving),P+w+26,y-12,col.mu);}
+  // the numbers worth showing: the first six this ride has
+  const S=[],add=(v,k)=>S.push([v,k]);
+  if(best){if(m.race&&m.race.pos)add('P'+m.race.pos+(m.race.of?' of '+m.race.of:''),'Race finish');add(ok.length,ok.length===1?'Lap':'Laps');add(fmtLap(mean(ok.map(l=>l.time))),'Average lap');const k=consist(L);if(k)add(k.score,'Consistency');add(Math.max(...ok.map(l=>l.vmax)).toFixed(0)+' km/h','Top speed');
+    if(I&&I.mostAir)add(I.mostAir.air.toFixed(2)+' s','Biggest air');add(fmtDist(F[rg.i1].d-F[rg.i0].d),'Ridden');if(I&&I.jumps.length)add(I.jumps.length,'Jumps');add(fmtDur(A.moving),'Riding time');}
+  else{add(A.vmax.toFixed(0)+' km/h','Top speed');if(A.moving>0)add((A.dist/A.moving*3.6).toFixed(0)+' km/h','Average');add(Math.round(A.climb)+' m','Climbed');if(I&&I.jumps.length){add(I.jumps.length,'Jumps');if(I.mostAir)add(I.mostAir.air.toFixed(2)+' s','Biggest air');}if(I&&I.longWh)add(I.longWh.dur.toFixed(1)+' s','Longest wheelie');add(fmtDur(A.dur),'Total time');}
+  const N=S.slice(0,6),gw=20,cw=(W-2*P-2*gw)/3,ch=138;y+=44;
+  N.forEach(([v,k],i)=>{const X=P+(i%3)*(cw+gw),Y=y+Math.floor(i/3)*(ch+gw);x.fillStyle=col.pn;box(X,Y,cw,ch,22);fit(String(v),800,46,cw-48);txt(String(v),X+24,Y+66,col.fg);font(500,25);txt(k,X+24,Y+106,col.mu);});
+  y+=Math.ceil(N.length/3)*(ch+gw)+14;
+  // every lap as a bar: shorter = closer to the best
+  const bh=H-70-y;if(ok.length>=3&&bh>50){const Lb=L.filter(l=>!l.del),n=Lb.length,g=Math.min(8,240/n),w=(W-2*P-(n-1)*g)/n,mx=Math.max(.5,...ok.map(l=>l.time-best.time));
+    Lb.forEach((l,i)=>{const h=l===best?8:Math.max(10,Math.min(1,(l.time-best.time)/mx)*(bh-6));x.fillStyle=l===best?col.pu:l.bad?'#3a3e48':'#5d6168';box(P+i*(w+g),y+bh-h,w,h,Math.min(6,w/2));});}
+  font(700,24);txt('RideTracker',W-P,H-26,col.mu,'right');if(ok.length>=3&&bh>50){font(500,22);txt('Every lap · shorter = closer to the best',P,H-26,col.mu);}
+  return c;}
+let shareURL=null;
+$('shareBtn').onclick=async()=>{if(!cur||!cur.R.fixes.length)return;$('rideMenu').hidden=true;
+  try{const c=shareCanvas(),b=await new Promise(r=>c.toBlob(r,'image/png'));if(!b)throw new Error('no picture');
+    const f=new File([b],'ride.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]}))try{await navigator.share({files:[f]});return;}catch(x){if(x&&x.name==='AbortError')return;}   // you closed the share menu
+    if(shareURL)URL.revokeObjectURL(shareURL);shareURL=URL.createObjectURL(b);                      // no share menu here: show it instead
+    $('shareImg').src=shareURL;$('shareNote').textContent='Hold the picture to save or share it.';$('shareBox').hidden=false;
+  }catch(x){toast('Could not make the picture: '+x.message);}};
+$('shareX').onclick=()=>{$('shareBox').hidden=true;};
+$('shareSave').onclick=()=>{const a=document.createElement('a');a.href=shareURL;a.download='ride.png';document.body.appendChild(a);a.click();a.remove();};
 /* ---------- trim a ride ---------- */
 function endTrim(){trimming=null;document.body.classList.remove('trimming');$('trimPanel').hidden=true;}
 // Drove off with it still recording? The last stop of 2 min+ that is followed by going 1 km+ outside everywhere
