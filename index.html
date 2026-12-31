@@ -284,6 +284,20 @@ main{padding-bottom:110px}
 #conn{bottom:calc(92px + env(safe-area-inset-bottom));background:rgba(30,42,34,.85);-webkit-backdrop-filter:var(--glassBlur);backdrop-filter:var(--glassBlur);border-radius:26px}
 body.island main{padding-bottom:190px}#toast{bottom:calc(92px + env(safe-area-inset-bottom))}body.island #toast{bottom:calc(170px + env(safe-area-inset-bottom))}
 #toast{background:var(--accent);color:var(--onaccent)}
+/* movement: short, only when something appears or you tap it. Nothing keeps running, and it's all off if the phone is set to reduce motion */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes inUp{from{opacity:0;translate:0 10px}}@keyframes inPop{from{opacity:0;scale:.96}}@keyframes inFade{from{opacity:0}}
+  main>section:not([hidden]):not(#v-race),#trDetail:not([hidden]),#ridePane:not([hidden]),#anaPane:not([hidden]){animation:inUp .2s ease-out}
+  #toast:not([hidden]),#conn:not([hidden]){animation:inUp .22s ease-out}
+  #rideMenu:not([hidden]),#shareBox:not([hidden]){animation:inPop .18s ease-out}
+  .foldBody,#stBody,#lapsBody:not([hidden]),#vsRow:not([hidden]),#vsCard:not([hidden]),#trNewBox:not([hidden]),#setupPanel:not([hidden]){animation:inFade .2s ease-out}
+  .btn,.seg button,.backBtn,.mapBtns button,#shareX,nav#nav button{transition:background-color .18s,color .18s,scale .12s}
+  .btn:active,.seg button:active,.backBtn:active,.mapBtns button:active,#shareX:active{scale:.95}
+  .rideItem{transition:scale .12s}.rideItem:active{scale:.985}
+  nav#nav.slide::before{transition:left .26s cubic-bezier(.3,1.2,.4,1),width .26s ease-out}
+}
+nav#nav.slide::before{content:"";position:absolute;top:6px;bottom:6px;left:var(--nx);width:var(--nw);border-radius:999px;background:var(--accent)}
+nav#nav.slide button{position:relative}nav#nav.slide button.on{background:none}
 /* cards: frosted glass */
 .card{background:var(--panel);border:1px solid var(--line);border-radius:26px;-webkit-backdrop-filter:var(--glassBlur);backdrop-filter:var(--glassBlur);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
 .banner{background:var(--panel);border-radius:22px}
@@ -422,6 +436,7 @@ body.island main{padding-bottom:190px}#toast{bottom:calc(92px + env(safe-area-in
     <p style="margin:10px 0 0">Over the line all lights flash: <b class="purple">purple</b> best, <b class="green">green</b> faster, <b class="yellow">yellow</b> slower. Amber = you forgot to start.</p></div>
   <div class="card help"><h3>Tracks &amp; Insights</h3>
     <p>Ride 3 laps somewhere new and the track sets itself up. The unit counts laps after about 2, phone or not. Red laps don't count - tap <b>Count it</b> if one was fine.</p>
+    <p><b>Changed the track?</b> Tracks &gt; your track &gt; <b>New layout</b>. The old one keeps its times.</p>
     <p><b>What to work on</b> is the biggest thing slowing you down. Tap it for the rest.</p>
     <p><b>Compare:</b> tap it under the map to race a lap against another one, from this ride or another day. Blue is the other lap.</p>
     <p><b>Consistency</b> is out of 100: how close your laps are to each other.</p>
@@ -434,7 +449,7 @@ body.island main{padding-bottom:190px}#toast{bottom:calc(92px + env(safe-area-in
   <div class="card help"><h3>Not working?</h3>
     <p><b>Can't connect:</b> Chrome on Android, Bluefy on iPhone. Or switch the unit off and on.</p>
     <p style="margin:0"><b>No GPS:</b> needs open sky - give it a minute.</p></div>
-  <p class="note" style="text-align:center;margin:4px 0 20px">RideTracker v5.5.2</p>
+  <p class="note" style="text-align:center;margin:4px 0 20px">RideTracker v5.6.1</p>
 </section>
 <section id="v-tracks" hidden>
   <div id="trList"></div>
@@ -444,8 +459,11 @@ body.island main{padding-bottom:190px}#toast{bottom:calc(92px + env(safe-area-in
       <div class="row" style="gap:8px;flex-wrap:nowrap"><input id="trName" type="text" maxlength="24" style="flex:1;min-width:0"><button class="btn" id="trRename">Rename</button></div>
       <div id="trMap" class="trMap big"></div>
       <div class="summary" id="trStats"></div>
-      <div class="row" style="margin-top:12px"><button class="btn" id="trEdit">Edit lines</button><button class="btn" id="trDel">Delete track</button></div>
-      <p class="note" style="margin:8px 0 0">Edit lines opens your latest session here so you can move the finish or sector lines on the map.</p>
+      <div class="row" style="margin-top:12px"><button class="btn" id="trEdit">Edit lines</button><button class="btn" id="trNew">New layout</button><button class="btn" id="trDel">Delete track</button></div>
+      <div id="trNewBox" hidden style="margin-top:12px"><p class="note" style="margin:0 0 8px">Changed the track? This one keeps its rides and best times, and the new layout starts fresh.</p>
+        <div class="field" style="margin:0"><label class="note">First ride on the new layout</label><select id="trNewFrom"></select></div>
+        <div class="row" style="margin-top:10px"><button class="btn pri" id="trNewGo">Start new layout</button><button class="btn" id="trNewNo">Cancel</button></div></div>
+      <p class="note" style="margin:8px 0 0" id="trEditNote">Edit lines opens your latest session here so you can move the finish or sector lines on the map.</p>
       <div class="field" style="margin:14px 0 0"><label class="note">Start practice distance: <b id="trStartV"></b> m <span class="note">(gate to about Turn 1)</span></label><input id="trStart" type="range" min="20" max="200" step="5"></div>
     </div>
     <div class="card stShut" id="trTurnCard"><button class="lapsHead" id="trTurnHead"><span class="lbl">Turns</span><span id="trTurnSum" class="stSumLike"></span><i class="chev">&#9662;</i></button>
@@ -822,12 +840,22 @@ function analyse(R){
   let s0=-1;for(let i=0;i<=n;i++){const slow=i<n&&(F[i].kmh<3||!F[i].mv)&&!(i&&F[i].brk);if(slow){if(s0<0)s0=i;}else{if(s0>=0&&F[i-1].t-F[s0].t>=10)A.stops.push({i0:s0,i1:i-1});s0=(i<n&&(F[i].kmh<3||!F[i].mv))?i:-1;}}
   return A;
 }
-function nearestTrack(R){
-  const F=R.fixes;if(!F.length)return null;let best=null,bd=1500;
-  const lat=F[Math.floor(F.length/2)].lat,lon=F[Math.floor(F.length/2)].lon,kx=111320*Math.cos(lat*Math.PI/180);
-  for(const t of TR.tracks){const ml=(t.fin[0]+t.fin[2])/2,mo=(t.fin[1]+t.fin[3])/2,dd=Math.hypot((ml-lat)*111320,(mo-lon)*kx);if(dd<bd){bd=dd;best=t;}}
+// Old layouts of a track live in TR.old, out of the unit's way: it only times the ones in TR.tracks. Each keeps the dates it
+// was ridden (spans), so a ride always goes with the layout it was ridden on. from = when the current layout started,
+// lay = it replaced an older one there, grp = layouts of the same track.
+const oldTr=()=>TR.old||(TR.old=[]),allTr=()=>TR.tracks.concat(oldTr()),trById=id=>allTr().find(x=>x.id===id);
+const finM=(t,lat,lon)=>Math.hypot(((t.fin[0]+t.fin[2])/2-lat)*111320,((t.fin[1]+t.fin[3])/2-lon)*111320*Math.cos(lat*Math.PI/180));
+function midOf(R){const f=R.fixes[Math.floor(R.fixes.length/2)];return[f.lat,f.lon];}
+function startOf(R){const f=R.fixes[0],d=rideDate(f.date,f.utc);return d?+d:Date.now();}
+function nearestTrack(R,m){
+  if(!R.fixes.length)return null;let best=null,bd=1500;const[lat,lon]=midOf(R),d=startOf(R);
+  const its=t=>(t.spans||[]).some(q=>d>=q[0]&&d<q[1])||(!oldTr().includes(t)&&!(t.from&&d<t.from&&(t.lay||(m&&m.noAuto))));   // noAuto: its track was deleted, so a newer one isn't its track
+  for(const t of allTr()){if(!its(t))continue;const dd=finM(t,lat,lon);if(dd<bd){bd=dd;best=t;}}
   return best;
 }
+// A track made from ride R: does it replace an older layout here?
+function layoutOf(t,R){const[lat,lon]=midOf(R),d=startOf(R),O=oldTr().filter(o=>finM(o,lat,lon)<1500),end=o=>Math.max(0,...(o.spans||[]).map(q=>q[1])),o=O.sort((a,b)=>end(b)-end(a))[0];
+  t.from=d;if(o){t.lay=1;t.grp=o.grp;if(d>=end(o))t.from=end(o);}return o;}
 // Lap timing: find where the trace crosses the finish line (right direction only) and interpolate the
 // crossing time between the two fixes either side. v3 puts this same maths on the unit.
 function computeLaps(R,A,trk,del,keep){keep=keep||[];
@@ -1533,15 +1561,15 @@ function recompute(){
   const e=cur.e;cur.track=null;cur.laps=null;if(!cur.live)cur.vsx=null;     // the laps may be cut differently now
   // Forgot Track mode? If the rider never picked a mode for this ride and it has laps in it, switch it over.
   if(cur.mode===1&&e.meta.mode===undefined&&!e.meta.noAuto){const n=cur.R.fixes.length;let laps=false;
-    const t=nearestTrack(cur.R);if(t&&computeLaps(cur.R,cur.A,t,[]).length>=SUG_MIN_LAPS)laps=true;
+    const t=nearestTrack(cur.R,e.meta);if(t&&computeLaps(cur.R,cur.A,t,[]).length>=SUG_MIN_LAPS)laps=true;
     else if(e.meta.loopN!==n&&(!e.rec||n-(cur.loopN||0)>=300)){cur.loopN=n;if(suggestLine(cur.R,cur.A))laps=true;else if(!e.rec){e.meta.loopN=n;saveMeta(cur.no);}}
     if(laps){cur.mode=0;e.meta.mode=0;saveMeta(cur.no);toast('Laps found - switched this ride to Track');}}
-  if(cur.mode===0){cur.track=nearestTrack(cur.R);if(cur.track)cur.laps=computeLaps(cur.R,cur.A,cur.track,e.meta.del||[],e.meta.keep||[]);
+  if(cur.mode===0){cur.track=nearestTrack(cur.R,e.meta);if(cur.track)cur.laps=computeLaps(cur.R,cur.A,cur.track,e.meta.del||[],e.meta.keep||[]);
     if(cur.track&&cur.laps.best&&!e.rec){const t=cur.track;let ch=0;if(!t.sec||t.sec.length!==2){t.sec=makeSectors(cur.R,cur.A,t,cur.laps.best);ch=1;}
       if(!t.line||t.line.length<3){const sec=t.sec;t.line=trackLine(t);t.sec=sec;ch=1;}if(ch)saveTracks().catch(()=>{});}}   // older tracks get sectors and an outline once
   if(cur.mode!==0||cur.track){cur.sug=null;delete cur.sugN;}
   else if(cur.sugN===undefined||cur.R.fixes.length-cur.sugN>=300){cur.sug=suggestLine(cur.R,cur.A);cur.sugN=cur.R.fixes.length;
-    if(cur.sug&&!e.meta.noAuto&&!setup){autoTrack(cur.sug);return;}}
+    if(cur.sug&&!e.meta.noAuto&&!setup&&!TR.tracks.some(t=>finM(t,...midOf(cur.R))<1500)){autoTrack(cur.sug);return;}}
   const best=cur.laps&&cur.laps.best?+cur.laps.best.time.toFixed(2):null,tn=cur.track?cur.track.name:null,nl=cur.laps?cur.laps.filter(l=>!l.del).length:0;   // every lap, red ones too (not ones you removed)
   {const S0=cur.R.starts||[],g=S0.filter(x=>!x.jump&&x.tDist>0),st=S0.length?{n:S0.length,best:g.length?Math.min(...g.map(x=>x.tDist)):null,dist:(S0[0].dist||60)}:null;
     if(!e.rec&&JSON.stringify(e.meta.starts||null)!==JSON.stringify(st)){if(st)e.meta.starts=st;else delete e.meta.starts;cacheRides();}
@@ -1968,7 +1996,7 @@ $('trimPanel').addEventListener('click',ev=>{const b=ev.target.closest('[data-n]
 async function saveTrim(range){const no=cur.no,e=cur.e,m=e.meta,L0=trimming.laps;
   if(range&&range.a<1&&range.b>cur.A.dur-1)range=null;                                   // both ends at the ends = not trimmed
   if(range)m.trim={a:+range.a.toFixed(1),b:+range.b.toFixed(1)};else delete m.trim;
-  try{const R=trimRide(parseBytes(await getRideBytes(no,e.size)),m),A=analyse(R),t=nearestTrack(R),L=t?computeLaps(R,A,t,[]):[];
+  try{const R=trimRide(parseBytes(await getRideBytes(no,e.size)),m),A=analyse(R),t=nearestTrack(R,m),L=t?computeLaps(R,A,t,[]):[];
     if(m.trim)m.trim.sum={dist:Math.round(A.dist),moving:Math.round(A.moving),dur:Math.round(A.dur),vmax:+A.vmax.toFixed(1)};
     for(const k of['del','keep']){const v=L0[k].map(u=>{const l=L.find(x=>R.fixes[x.i0].utc===u);return l?l.n:null;}).filter(Boolean);if(v.length)m[k]=v;else delete m[k];}
   }catch(x){}
@@ -2041,7 +2069,7 @@ $('suLen').oninput=()=>{
   renderSetup();MAP.req();};
 $('suCancel').onclick=()=>{setup=null;$('setupPanel').hidden=true;renderRide();TL.reset();fitRange();};
 // Saved on the phone first; if the unit isn't connected it gets sent next time it is.
-async function saveTracks(){LS.set('mxTracks',JSON.stringify(TR));LS.set('mxTrPending','1');await BLE.upload('tracks',0,enc.encode(JSON.stringify(TR)));LS.set('mxTrPending','0');}
+async function saveTracks(){LS.set('mxTracks',JSON.stringify(TR));LS.set('mxTrPending','1');await BLE.upload('tracks',0,enc.encode('{"old":'+JSON.stringify(oldTr()).replace(/"tracks"/g,'"\\u0074racks"')+',"tracks":'+JSON.stringify(TR.tracks)+'}')   /* this order: the unit takes everything after "tracks" as a track to time */);LS.set('mxTrPending','0');}
 // Keep the best lap's line with the track (used later for cut checks and live timing)
 // Sector lines: 2 lines on the best lap (a third and two thirds round), so 3 sectors (2 LEDs each on the bar). Each is
 // nudged along the track until it doesn't reach any other part of the track. Saved with the track so the
@@ -2055,11 +2083,12 @@ function trackLine(t){const laps=computeLaps(cur.R,cur.A,t,cur.e.meta.del||[]),l
   if(laps.best){const F=cur.R.fixes;let lx=1e9,ly=1e9;for(let i=laps.best.i0;i<=laps.best.i1;i++){const f=F[i];if(Math.hypot(f.x-lx,f.y-ly)>=3){line.push([+f.lat.toFixed(6),+f.lon.toFixed(6)]);lx=f.x;ly=f.y;}}}
   return line;}
 async function autoTrack(sg){
-  let k=TR.tracks.length+1;while(TR.tracks.some(x=>x.name==='Track '+k))k++;
-  const t={id:Date.now().toString(36),name:'Track '+k,fin:sg.g.fin,dir:sg.g.dir,minLap:20,line:[],auto:1};
+  let k=TR.tracks.length+1;while(allTr().some(x=>x.name==='Track '+k))k++;
+  const t={id:Date.now().toString(36),name:'Track '+k,fin:sg.g.fin,dir:sg.g.dir,minLap:20,line:[],auto:1},o=layoutOf(t,cur.R);
+  if(o&&!allTr().some(x=>x.name===o.base))t.name=o.base;if(o&&o.startM)t.startM=o.startM;
   t.line=trackLine(t);TR.tracks.push(t);
   try{await saveTracks();}catch(x){}
-  toast('New track found and saved as '+t.name+'. Tap Edit track to rename it or move the line.');
+  toast(o?'New layout saved as '+t.name+'. The old one is still in Tracks.':'New track found and saved as '+t.name+'. Tap Edit track to rename it or move the line.');
   recompute();
 }
 $('suSave').onclick=async()=>{
@@ -2070,15 +2099,16 @@ $('suSave').onclick=async()=>{
     const b=computeLaps(cur.R,cur.A,t,[]).best;
     if(b){const F=cur.R.fixes,pos=g=>{const i=firstCross(F,cur.A,{fin:g.slice(0,4),dir:g[4]},b.i0,b.i1);return i<0?1e12:i;};t.sec.sort((x,y)=>pos(x)-pos(y));}}
   t.line=trackLine(t);
-  if(!t.line.length){const old=TR.tracks.find(x=>x.id===t.id);if(old&&old.line)t.line=old.line;}
-  {const old=TR.tracks.find(x=>x.id===t.id);if(old){if(Array.isArray(old.turns))t.turns=old.turns;if(old.startM)t.startM=old.startM;}}   // keep your turn names and start distance
-  const k=TR.tracks.findIndex(x=>x.id===t.id);if(k>=0)TR.tracks[k]=t;else TR.tracks.push(t);
+  if(!t.line.length){const old=trById(t.id);if(old&&old.line)t.line=old.line;}
+  {const old=trById(t.id);if(old){if(Array.isArray(old.turns))t.turns=old.turns;for(const k of['startM','spans','from','lay','grp','base','oldName'])if(old[k]!==undefined)t[k]=old[k];}else layoutOf(t,cur.R);}   // keep your turn names and start distance
+  {const L=oldTr().some(x=>x.id===t.id)?TR.old:TR.tracks,k=L.findIndex(x=>x.id===t.id);if(k>=0)L[k]=t;else L.push(t);}
   try{await saveTracks();toast('Track saved');}catch(x){toast('Saved on this phone - goes to the unit when it connects');}
   setup=null;$('setupPanel').hidden=true;recompute();TL.reset();fitRange();
 };
 let delTrackArm=0;
 $('suDelete').onclick=async()=>{const b=$('suDelete');if(Date.now()-delTrackArm>4000){delTrackArm=Date.now();b.textContent='Tap again to delete';setTimeout(()=>{b.textContent='Delete track';},4000);return;}
-  TR.tracks=TR.tracks.filter(x=>x.id!==setup.id);cur.e.meta.noAuto=1;saveMeta(cur.no);
+  {const t=trById(setup.id);if(t)metaQuiet(trRides(t),m=>{delete m.track;delete m.best;m.noAuto=1;});}
+  TR.tracks=TR.tracks.filter(x=>x.id!==setup.id);TR.old=oldTr().filter(x=>x.id!==setup.id);cur.e.meta.noAuto=1;saveMeta(cur.no);
   try{await saveTracks();toast('Track deleted');}catch(x){toast('Deleted on this phone - the unit updates when it connects');}
   b.textContent='Delete track';setup=null;$('setupPanel').hidden=true;recompute();TL.reset();fitRange();};
 
@@ -2273,14 +2303,14 @@ function trInfo(t){const rs=trRides(t),bests=rs.map(r=>r.meta.best).filter(Boole
 // this phone (newest first), find the ones at each track, and fill in the outline, best lap and sessions.
 let trScanning=false;
 async function scanTrackRides(){
-  if(trScanning||!TR.tracks.length)return;trScanning=true;let changed=0,saveTr=0;
+  if(trScanning||!allTr().length)return;trScanning=true;let changed=0,saveTr=0;
   try{
     const todo=RIDES.filter(r=>r.meta&&!r.meta.track&&!r.meta.scanned&&!r.rec&&r.size>2000).sort((a,b)=>b.n-a.n).slice(0,25);
     for(const e of todo){
       const have=await DB.get(keyOf(e.n));if(!have||!have.buf||have.buf.length<e.size)continue;   // only rides fully on the phone
       e.meta.scanned=1;changed=1;
       let R;try{R=trimRide(parseBytes(have.buf),e.meta);}catch(x){continue;}
-      if(!R.fixes.length)continue;const t=nearestTrack(R);if(!t)continue;
+      if(!R.fixes.length)continue;const t=nearestTrack(R,e.meta);if(!t)continue;
       const A=analyse(R),L=computeLaps(R,A,t,e.meta.del||[],e.meta.keep||[]);if(!L.length)continue;
       e.meta.track=t.name;e.meta.laps=L.filter(l=>!l.del).length;if(L.best)e.meta.best=+L.best.time.toFixed(2);
       {const okL=L.filter(l=>!l.del&&!l.bad);if(okL.length)e.meta.avg=+(okL.reduce((x,l)=>x+l.time,0)/okL.length).toFixed(2);}
@@ -2298,10 +2328,10 @@ async function scanTrackRides(){
 }
 function renderTracks(noScan){if(!noScan)scanTrackRides();
   $('trDetail').hidden=!trOpen;$('trList').hidden=!!trOpen;$('trSetCard').hidden=!!trOpen;hdrName();
-  if(trOpen){const t=TR.tracks.find(x=>x.id===trOpen);if(!t){trOpen=null;return renderTracks();}renderTrack(t);return;}
-  const list=TR.tracks.map(t=>({t,i:trInfo(t)})).sort((a,b)=>(b.i.last||0)-(a.i.last||0));
-  $('trList').innerHTML=list.length?'<div class="card" style="padding-top:4px;padding-bottom:4px">'+list.map(({t,i})=>`<div class="rideItem" data-id="${esc(t.id||'')}" data-name="${esc(t.name)}"><div class="trThumb">${trSvg(t)}</div><div class="main"><div class="t">${esc(t.name)}</div><div class="note" style="margin:2px 0 0">${i.rs.length?i.rs.length+' session'+(i.rs.length>1?'s':'')+' · last '+fmtDay(i.last):'No sessions on this phone yet'}</div></div><div class="r">${i.best?fmtLap(i.best):''}</div></div>`).join('')+'</div>'
-    :'<div class="empty">No tracks yet. Ride 3 laps somewhere new on Track mode and one gets set up by itself.</div>';
+  if(trOpen){const t=trById(trOpen);if(!t){trOpen=null;return renderTracks();}renderTrack(t);return;}
+  const rows=L=>'<div class="card" style="padding-top:4px;padding-bottom:4px">'+L.map(t=>({t,i:trInfo(t)})).sort((a,b)=>(b.i.last||0)-(a.i.last||0)).map(({t,i})=>`<div class="rideItem" data-id="${esc(t.id||'')}" data-name="${esc(t.name)}"><div class="trThumb">${trSvg(t)}</div><div class="main"><div class="t">${esc(t.name)}</div><div class="note" style="margin:2px 0 0">${i.rs.length?i.rs.length+' session'+(i.rs.length>1?'s':'')+' · last '+fmtDay(i.last):'No sessions on this phone yet'}</div></div><div class="r">${i.best?fmtLap(i.best):''}</div></div>`).join('')+'</div>';
+  const O=oldTr(),wait=[...new Set(O.filter(o=>!TR.tracks.some(t=>t.grp===o.grp)).map(o=>o.grp))].map(g=>O.filter(o=>o.grp===g).pop().base);
+  $('trList').innerHTML=wait.map(n=>`<div class="card"><b>${esc(n)}: new layout</b><p class="note" style="margin:4px 0 0">Ride 3 laps, then open the ride here and it sets itself up.</p></div>`).join('')+(TR.tracks.length?rows(TR.tracks):wait.length?'':'<div class="empty">No tracks yet. Ride 3 laps somewhere new on Track mode and one gets set up by itself.</div>')+(O.length?'<div class="lbl" style="margin:16px 4px 8px">Old layouts</div>'+rows(O):'');
 }
 // Progress: one point per day - your best lap that day (purple) and your average lap (grey).
 function trProgress(rs){
@@ -2328,6 +2358,8 @@ function renderTrack(t){
   trSatMap(t);
   $('trStats').innerHTML=stat(i.best?fmtLap(i.best):'–','Best lap','purple')+stat(i.rs.length,'Sessions')+stat(i.last?i.last.toLocaleDateString(undefined,{day:'numeric',month:'short'}):'–','Last ridden');
   $('trEdit').disabled=!i.rs.length;
+  {const old=oldTr().includes(t);$('trNew').textContent=old?'Use this layout again':'New layout';$('trStart').parentNode.hidden=old;
+    $('trEditNote').textContent=old?'Old layout: your unit doesn\'t time this one any more.':'Edit lines opens your latest session here so you can move the finish or sector lines on the map.';}
   renderTrackTurns(t);
   if(document.activeElement!==$('trStart')){$('trStart').value=t.startM||60;$('trStartV').textContent=t.startM||60;}
   $('trProg').innerHTML=trProgress(i.rs);
@@ -2335,34 +2367,54 @@ function renderTrack(t){
     :'<p class="note" style="margin:6px 0 0">Sessions show here once a ride from this track has been opened.</p>';
 }
 // Older tracks may have no id: give them one so they can be opened here.
-$('trList').onclick=e=>{const it=e.target.closest('.rideItem');if(!it)return;let t=TR.tracks.find(x=>x.id&&x.id===it.dataset.id)||TR.tracks.find(x=>x.name===it.dataset.name);if(!t)return;
-  if(!t.id){t.id=Date.now().toString(36);LS.set('mxTracks',JSON.stringify(TR));}trOpen=t.id;renderTracks();window.scrollTo(0,0);};
-$('trBack').onclick=()=>{trOpen=null;trAdding=false;renderTracks();};
+$('trList').onclick=e=>{const it=e.target.closest('.rideItem');if(!it)return;let t=allTr().find(x=>x.id&&x.id===it.dataset.id)||allTr().find(x=>x.name===it.dataset.name);if(!t)return;
+  if(!t.id){t.id=Date.now().toString(36);LS.set('mxTracks',JSON.stringify(TR));}trOpen=t.id;$('trNewBox').hidden=true;renderTracks();window.scrollTo(0,0);};
+$('trBack').onclick=()=>{trOpen=null;$('trNewBox').hidden=true;trAdding=false;renderTracks();};
 $('trTurnHead').onclick=()=>$('trTurnCard').classList.toggle('stShut');
-$('trTurnAdd').onclick=()=>{const t=TR.tracks.find(x=>x.id===trOpen);if(!t)return;if(!(t.line&&t.line.length>2)){toast('This track has no outline yet');return;}trAdding=!trAdding;renderTrack(t);if(trAdding)$('trMap').scrollIntoView({block:'center',behavior:'smooth'});};
-{let arm=0;$('trTurnRedo').onclick=()=>{const t=TR.tracks.find(x=>x.id===trOpen);if(!t)return;const b=$('trTurnRedo');if(Date.now()-arm>3000){arm=Date.now();b.textContent='Tap again - names reset';return;}
+$('trTurnAdd').onclick=()=>{const t=trById(trOpen);if(!t)return;if(!(t.line&&t.line.length>2)){toast('This track has no outline yet');return;}trAdding=!trAdding;renderTrack(t);if(trAdding)$('trMap').scrollIntoView({block:'center',behavior:'smooth'});};
+{let arm=0;$('trTurnRedo').onclick=()=>{const t=trById(trOpen);if(!t)return;const b=$('trTurnRedo');if(Date.now()-arm>3000){arm=Date.now();b.textContent='Tap again - names reset';return;}
   arm=0;b.textContent='Find turns again';t.turns=turnsFromLine(t);sortTurnsByLine(t);saveTracks().catch(()=>{});renderTrack(t);toast(t.turns.length+' turns found');};}
 let trStartT=null;
-$('trStart').oninput=()=>{const t=TR.tracks.find(x=>x.id===trOpen);if(!t)return;const v=+$('trStart').value;$('trStartV').textContent=v;t.startM=v;
+$('trStart').oninput=()=>{const t=trById(trOpen);if(!t)return;const v=+$('trStart').value;$('trStartV').textContent=v;t.startM=v;
   clearTimeout(trStartT);trStartT=setTimeout(()=>{saveTracks().then(()=>toast('Starts here now time to '+v+' m')).catch(()=>toast('Saved on this phone - the unit gets it when it connects'));},900);};
 $('trRides').onclick=e=>{const it=e.target.closest('.rideItem');if(!it)return;rideFrom='tracks';openRide(+it.dataset.n,'history');};
 function metaQuiet(list,fn){list.forEach(e=>{fn(e.meta);if(!e.phone)e.dirty=1;});cacheRides();sendDirty();}
-$('trRename').onclick=async()=>{const inp=$('trName'),t=TR.tracks.find(x=>x.id===trOpen);if(!t)return;
+$('trRename').onclick=async()=>{const inp=$('trName'),t=trById(trOpen);if(!t)return;
   if(inp.readOnly){inp.readOnly=false;$('trRename').textContent='Save';inp.focus();inp.select();return;}
   const v=inp.value.trim().replace(/["\\<>&]/g,'');inp.readOnly=true;$('trRename').textContent='Rename';inp.blur();
   if(!v||v===t.name){renderTrack(t);return;}
-  if(TR.tracks.some(x=>x!==t&&x.name===v)){toast('Another track already has that name');renderTrack(t);return;}
+  if(allTr().some(x=>x!==t&&x.name===v)){toast('Another track already has that name');renderTrack(t);return;}
   const rs=trRides(t);t.name=v;metaQuiet(rs,m=>{m.track=v;});
   try{await saveTracks();toast('Renamed');}catch(x){toast('Renamed on this phone - goes to the unit when it connects');}renderTrack(t);};
 $('trName').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('trRename').click();}};
-$('trEdit').onclick=async()=>{const t=TR.tracks.find(x=>x.id===trOpen);if(!t)return;const r=trRides(t)[0];if(!r)return;
+$('trEdit').onclick=async()=>{const t=trById(trOpen);if(!t)return;const r=trRides(t)[0];if(!r)return;
   rideFrom='tracks';await openRide(r.n,'history');if(cur&&cur.no===r.n&&cur.track){startSetup();}else toast('Open a lap on the map to edit lines');};
+// The track was changed: put this layout away with its rides and times, and let the next one set itself up.
+function recNow(){if(BLE.ok&&S&&S.ride&&S.ride.active){toast('End the ride first');return true;}return false;}
+function retire(t,T){if(!t.id)t.id=Date.now().toString(36);const rs=trRides(t),was=t.name;t.grp=t.grp||t.id;t.base=was;
+  const d=new Date(T),dm=d.toLocaleDateString(undefined,{day:'numeric',month:'short'});let n=was+' (to '+dm+')',k=2;if(allTr().some(x=>x.name===n))n=was+' (to '+dm+' '+d.getFullYear()+')';while(allTr().some(x=>x.name===n))n=was+' ('+(k++)+')';
+  (t.spans=t.spans||[]).push([t.lay&&t.from||0,T]);delete t.from;delete t.lay;t.name=t.oldName=n;TR.tracks=TR.tracks.filter(x=>x!==t);oldTr().push(t);
+  metaQuiet(rs.filter(r=>rideTs(r)<T),m=>{m.track=n;});
+  metaQuiet(rs.filter(r=>rideTs(r)>=T),m=>{for(const q of['track','best','avg','laps','work','del','keep','scanned','noAuto','loopN'])delete m[q];});}   // ridden on the new one: worked out again
+function reuse(t){const x=TR.tracks.find(q=>q.grp&&q.grp===t.grp),now=Date.now();
+  if(x){retire(x,now);t.from=now;t.lay=1;}else{const q=(t.spans||[]).pop();if(q&&q[0]){t.from=q[0];t.lay=1;}}   // nothing came after it: as if it was never put away
+  const rs=trRides(t);TR.old=oldTr().filter(q=>q!==t);TR.tracks.push(t);
+  if(t.name===t.oldName&&!allTr().some(q=>q!==t&&q.name===t.base)){t.name=t.base;metaQuiet(rs,m=>{m.track=t.name;});}delete t.oldName;}
+$('trNew').onclick=async()=>{const t=trById(trOpen);if(!t||recNow())return;
+  if(oldTr().includes(t)){reuse(t);try{await saveTracks();toast(t.name+' is back in use');}catch(x){toast('Back in use - connect before you ride so the unit knows');}renderTracks();return;}
+  $('trNewFrom').innerHTML='<option value="0">My next ride</option>'+trRides(t).filter(r=>rideTs(r)).sort((a,b)=>rideTs(b)-rideTs(a)).slice(0,6).map(r=>{const d=new Date(rideTs(r));return`<option value="${r.n}">${esc(fmtDay(d)+' '+fmtClock(d)+(r.meta.name?' · '+r.meta.name:''))}</option>`;}).join('');
+  $('trNewBox').hidden=!$('trNewBox').hidden;};
+$('trNewNo').onclick=()=>{$('trNewBox').hidden=true;};
+$('trNewGo').onclick=async()=>{const t=trById(trOpen);if(!t||oldTr().includes(t)||recNow())return;const n=+$('trNewFrom').value,r=n?entry(n):null;
+  retire(t,r?rideTs(r)-60000:Date.now());$('trNewBox').hidden=true;trOpen=null;let sent=true;try{await saveTracks();}catch(x){sent=false;}
+  if(r){rideFrom='tracks';await openRide(r.n,'history');if(cur&&cur.no===r.n&&!cur.track)toast('Not enough laps in that ride to find the new layout - ride 3 laps and it sets itself up');}
+  else{renderTracks();toast(sent?'Ready. Ride 3 laps and the new layout sets itself up':'Saved. Connect to the unit before you ride, so it knows');}};
 let trDelArm=0;
-$('trDel').onclick=async()=>{const b=$('trDel'),t=TR.tracks.find(x=>x.id===trOpen);if(!t)return;
+$('trDel').onclick=async()=>{const b=$('trDel'),t=trById(trOpen);if(!t)return;
   if(Date.now()-trDelArm>4000){trDelArm=Date.now();b.textContent='Tap again to delete';setTimeout(()=>{b.textContent='Delete track';},4000);return;}
   trDelArm=0;b.textContent='Delete track';
   metaQuiet(trRides(t),m=>{delete m.track;delete m.best;m.noAuto=1;});   // stop its rides making the same track again by themselves
-  TR.tracks=TR.tracks.filter(x=>x!==t);trOpen=null;
+  TR.tracks=TR.tracks.filter(x=>x!==t);TR.old=oldTr().filter(x=>x!==t);trOpen=null;
   try{await saveTracks();toast('Track deleted');}catch(x){toast('Deleted on this phone - the unit updates when it connects');}renderTracks();};
 
 /* ---------- the unit's lights, live (Help) ---------- */
@@ -2389,13 +2441,13 @@ function renderLeds(){if(view!=='help')return;
 // Top bar next to RideTracker: the track you're looking at or riding, otherwise the unit's name.
 function hdrName(){let n='';
   if(cur&&(view==='ride'||(view==='live'&&cur.live))&&cur.mode===0&&cur.track)n=cur.track.name;
-  else if(view==='tracks'&&trOpen){const t=TR.tracks.find(x=>x.id===trOpen);if(t)n=t.name;}
+  else if(view==='tracks'&&trOpen){const t=trById(trOpen);if(t)n=t.name;}
   if(!n&&S&&S.lap&&S.lap.track&&S.ride&&S.ride.active)n=S.lap.track;
   if(!n&&S)n=S.unit||'';
   $('hdrName').textContent=n;}
 function show(v){
   view=v;const tab=v==='ride'?rideFrom:v;
-  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===tab));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===tab));navPill();
   $('v-live').hidden=v!=='live';$('v-rides').hidden=v!=='history';$('v-settings').hidden=v!=='settings';$('v-help').hidden=v!=='help';$('v-tracks').hidden=v!=='tracks';
   $('v-ride').hidden=!(v==='ride'||(v==='live'&&(liveOpening||(cur&&cur.live))));
   $('backBar').hidden=v!=='ride';if(v==='ride')$('backBtn').innerHTML='&#8249; '+(rideFrom==='tracks'?'Tracks':'History');
@@ -2405,6 +2457,9 @@ function show(v){
   hdrName();
   window.scrollTo(0,0);
 }
+// the green pill in the tab bar slides to the tab you're on
+function navPill(){const n=$('nav'),b=n.querySelector('.on');if(!b||!b.offsetWidth){n.classList.remove('slide');return;}n.style.setProperty('--nx',b.offsetLeft+'px');n.style.setProperty('--nw',b.offsetWidth+'px');n.classList.add('slide');}
+if(window.ResizeObserver){const o=new ResizeObserver(navPill);document.querySelectorAll('#nav button').forEach(b=>o.observe(b));}
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v==='tracks'&&view==='tracks')trOpen=null;show(b.dataset.v);};
 // Keep the phone's ride list in step with the unit: when a ride starts or ends (button, phone, power cut),
 // fetch the list again so the REC tag, sizes and summaries are right, and the finished ride gets copied over.
@@ -2492,7 +2547,7 @@ $('impFile').onchange=async()=>{
       if(r.id&&have.has(r.id)){had++;continue;}
       const key='imp/'+(r.id||Date.now()+'-'+added);await DB.put(key,{buf:bytes,size:bytes.length,id:r.id});
       RIDES.push({n:-Math.abs(Date.now()%1e9+added),size:bytes.length,sum:r.sum,meta:r.meta||{},key,phone:true,rec:false});added++;if(r.id)have.add(r.id);}
-    let tAdded=0;for(const t of (head.tracks&&head.tracks.tracks)||[])if(!TR.tracks.some(x=>x.id===t.id||x.name===t.name)){TR.tracks.push(t);tAdded++;}
+    let tAdded=0;for(const k of['tracks','old'])for(const t of (head.tracks&&head.tracks[k])||[])if(!allTr().some(x=>x.id===t.id||x.name===t.name)){(k==='old'?oldTr():TR.tracks).push(t);tAdded++;}
     if(tAdded)try{await saveTracks();}catch(x){}
     const ts=r=>{const d=r.sum?rideDate(r.sum.date,r.sum.t0):null;return d?d.getTime():0;};RIDES.sort((a,b)=>ts(b)-ts(a)||b.n-a.n);
     cacheRides();renderRides();
@@ -2505,7 +2560,7 @@ $('csvAllBtn').onclick=async()=>{
   const b=$('csvAllBtn'),msg=$('csvAllMsg');b.disabled=true;let txt=CSV_HEAD,n=0;
   for(const e of list){msg.textContent='Ride '+(++n)+' of '+list.length+'…';
     try{const bytes=await getRideBytes(e.n,e.size),R=trimRide(parseBytes(bytes),e.meta),A=analyse(R);
-      let laps=null;const t=nearestTrack(R);if(t)laps=computeLaps(R,A,t,(e.meta&&e.meta.del)||[],(e.meta&&e.meta.keep)||[]);
+      let laps=null;const t=nearestTrack(R,e.meta);if(t)laps=computeLaps(R,A,t,(e.meta&&e.meta.del)||[],(e.meta&&e.meta.keep)||[]);
       txt+=csvRows(e.n,R,A,laps);}catch(x){msg.textContent='Skipped ride '+e.n+' ('+x.message+')';}}
   saveFile('all_rides.csv',txt,'text/csv');msg.textContent='Done - '+list.length+' rides';b.disabled=false;};
 $('rCsv').onclick=()=>{$('rideMenu').hidden=true;exportCsv();};
@@ -2636,8 +2691,9 @@ async function startData(){
   if(BLE.ok){try{if(LS.get('mxTrPending','0')==='1')await saveTracks();
     else{const t=await BLE.json('tracks','',{wait:10000});if(t&&Array.isArray(t.tracks)){
       // a new or wiped unit has no tracks: keep the phone's and send them over, instead of losing them
-      const extra=TR.tracks.filter(x=>!t.tracks.some(u=>u.id===x.id||u.name===x.name));
-      TR=t;if(extra.length){TR.tracks=TR.tracks.concat(extra);await saveTracks();}else LS.set('mxTracks',JSON.stringify(TR));}}}catch(x){}}
+      const uo=Array.isArray(t.old)?t.old:[],extra=TR.tracks.filter(x=>!t.tracks.some(u=>u.id===x.id||u.name===x.name)&&!uo.some(u=>u.id===x.id));   // now an old layout: another phone changed it
+      const xo=oldTr().filter(x=>!uo.some(u=>u.id===x.id)&&!t.tracks.some(u=>u.id===x.id));t.old=uo.concat(xo);
+      TR=t;if(extra.length||xo.length){TR.tracks=TR.tracks.concat(extra);await saveTracks();}else LS.set('mxTracks',JSON.stringify(TR));}}}catch(x){}}
   await loadRides();
   if(view==='live'||!cur)show('live');      // Live first: the ride being recorded, building up as you ride
 }
