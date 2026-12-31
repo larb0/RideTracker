@@ -117,7 +117,7 @@ body.trimming :is(#rideTab,#summary,#workCard,#lapNav,#vsRow,#gapWrap,#ptBox,#la
 .lapNav{display:flex;align-items:center;gap:6px;margin-bottom:6px}.lapNav .btn{padding:5px 0;width:40px;font-size:20px;line-height:1}.lapNav .btn.txt{width:auto;padding:7px 11px;font-size:13px}
 #lpLbl{flex:1;min-width:0;text-align:center;font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#lpLbl small{font-weight:500;color:var(--muted)}
 .vsRow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;font-size:13px;color:var(--muted)}.vsSec{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%}.vsSec>span{width:100%}.vsRow button b{font-weight:750}.vsRow button.on{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}.vsRow button:disabled{opacity:.5}
-#shareBox{position:fixed;inset:0;z-index:60;background:rgba(5,6,8,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px}#shareBox[hidden]{display:none}#shareBox img{max-width:100%;max-height:74vh;border-radius:14px}
+#shareBox{position:fixed;inset:0;z-index:2000;background:#0b0c0e;display:flex;align-items:center;justify-content:center}#shareBox[hidden]{display:none}#shareImg{width:100%;height:100%;object-fit:contain;display:block}#shareX{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(36,38,43,.92);color:#f3f4f6;font-size:26px;line-height:1;padding:0}
 .vsRow button{min-width:38px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);font-weight:650}
 #timeline.lapmode{height:104px}
 #gapline{display:block;width:100%;height:56px;border-radius:12px;touch-action:none}
@@ -324,7 +324,7 @@ body.island main{padding-bottom:190px}#toast{bottom:calc(92px + env(safe-area-in
 #v-race #rCtl .btn:not(.pri){background:rgba(0,0,0,.22);border-color:transparent;color:var(--onhero)}
 #v-race .hcard{border-radius:22px;-webkit-backdrop-filter:var(--glassBlur);backdrop-filter:var(--glassBlur)}
 </style></head><body>
-<div id="shareBox" hidden><img id="shareImg" alt="Ride highlights"><p class="note" id="shareNote" style="margin:0;text-align:center"></p><div class="row"><button class="btn pri" id="shareSave">Save picture</button><button class="btn" id="shareX">Close</button></div></div>
+<div id="shareBox" hidden><img id="shareImg" alt="This session"><button id="shareX" aria-label="Close">&times;</button></div>
 <header>
   <div class="hrow"><div class="brand"><img src="icon.svg" alt="">RideTracker<span id="hdrName"></span></div><div class="hright"><div id="batt" class="batt" hidden><b><i></i></b><span></span></div><div id="pill" class="pill"><i></i>Connecting</div></div></div>
   <nav id="nav"><button data-v="help">Help</button><button data-v="tracks">Tracks</button><button data-v="live" class="on">Live</button><button data-v="history">History</button><button data-v="settings">Settings</button></nav>
@@ -345,7 +345,7 @@ body.island main{padding-bottom:190px}#toast{bottom:calc(92px + env(safe-area-in
       <button id="favBtn" class="star" aria-label="Favourite">&#9734;</button>
       <div class="titleBox"><div id="rideTitle"></div><input id="rideTitleIn" maxlength="40" hidden><div id="rideSub" class="sub"></div></div>
       <button id="renameBtn" class="btn pri" hidden>Save</button>
-      <button id="shareBtn" class="btn" aria-label="Share a picture of this ride"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
+      <button id="shareBtn" class="btn" aria-label="Show this session on one screen"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
       <button id="moreBtn" class="btn" aria-label="More">&#8943;</button>
     </div>
     <div id="rideMenu" class="rideMenu" hidden>
@@ -425,7 +425,7 @@ body.island main{padding-bottom:190px}#toast{bottom:calc(92px + env(safe-area-in
     <p><b>What to work on</b> is the biggest thing slowing you down. Tap it for the rest.</p>
     <p><b>Compare:</b> tap it under the map to race a lap against another one, from this ride or another day. Blue is the other lap.</p>
     <p><b>Consistency</b> is out of 100: how close your laps are to each other.</p>
-    <p style="margin:0"><b>Trim</b> off a drive home: open the ride, tap ⋯. The arrow button shares a picture of your highlights. On the map: yellow arcs = jumps, blue = wheelies.</p></div>
+    <p style="margin:0"><b>Trim</b> off a drive home: open the ride, tap ⋯. The arrow button shows the whole session on one screen to screenshot. Tap it to share. On the map: yellow arcs = jumps, blue = wheelies.</p></div>
   <div class="card help"><h3>Timer &amp; starts</h3>
     <p><b>Timer:</b> set minutes or laps on the Live tab. Lights flash white when it's up.</p>
     <p style="margin:0"><b>Start practice:</b> Live tab → <b>Practise a start</b>, sit still, go on green.</p></div>
@@ -434,7 +434,7 @@ body.island main{padding-bottom:190px}#toast{bottom:calc(92px + env(safe-area-in
   <div class="card help"><h3>Not working?</h3>
     <p><b>Can't connect:</b> Chrome on Android, Bluefy on iPhone. Or switch the unit off and on.</p>
     <p style="margin:0"><b>No GPS:</b> needs open sky - give it a minute.</p></div>
-  <p class="note" style="text-align:center;margin:4px 0 20px">RideTracker v5.5</p>
+  <p class="note" style="text-align:center;margin:4px 0 20px">RideTracker v5.5.1</p>
 </section>
 <section id="v-tracks" hidden>
   <div id="trList"></div>
@@ -1862,58 +1862,79 @@ function renderRideMenu(){if(!cur)return;$('rmTrim').textContent=cur.e.meta.trim
   const hasNote=!!(cur.e.meta.notes&&cur.e.meta.notes.text);$('rmNote').textContent=hasNote?'Edit note':'Add a note';if(!noteOpen)$('rideNote').hidden=!hasNote||!!cur.e.rec;
   $('moreBtn').hidden=!!cur.live;$('shareBtn').hidden=!!cur.live||!!cur.e.rec;}
 let noteOpen=false;
-/* ---------- share: one picture with the ride's highlights ----------
-   Drawn here on the phone and handed to the phone's own share menu as a plain image: no link, no text, no location
-   (only the shape of the track, no map behind it). */
-function shareCanvas(){
-  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),m=cur.e.meta||{},A=cur.A,I=A.imu,F=cur.R.fixes,rg=rng();
-  const col={fg:'#f3f4f6',mu:'#8b8f97',pu:'#b06cff',gr:'#34d36b',ye:'#f5c84a',pn:'#141518',ln:'#26282d'},font=(w,s)=>x.font=w+' '+s+'px Inter,system-ui,sans-serif';
-  const fit=(t,w,s,max)=>{font(w,s);while(s>20&&x.measureText(t).width>max)font(w,--s);return s;},box=(X,Y,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h);x.fill();};
+/* ---------- the session on one screen ----------
+   The arrow button fills the screen with a picture of this session: when it was, the laps over the satellite view and
+   the numbers. X goes back. Tapping the picture hands it to the phone's share menu as a plain image, no link or text. */
+const SAT=(z,x,y)=>`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`;
+// satellite tiles for a box on the picture (left/top = map position of its corner, sc = picture pixels per whole map)
+async function satTiles(left,top,sc,w,h){
+  const z=Math.max(1,Math.min(18,Math.round(Math.log2(sc/256)))),n=Math.pow(2,z),k=sc/n,x0=Math.floor(left*n),y0=Math.floor(top*n),x1=Math.floor((left+w/sc)*n),y1=Math.floor((top+h/sc)*n),out=[];
+  if((x1-x0+1)*(y1-y0+1)>60)return out;
+  const one=(x,y)=>new Promise(r=>{const i=new Image(),t=setTimeout(()=>r(),7000);i.crossOrigin='anonymous';i.onload=()=>{clearTimeout(t);out.push({i,x:(x/n-left)*sc,y:(y/n-top)*sc,k});r();};i.onerror=()=>{clearTimeout(t);r();};i.src=SAT(z,((x%n)+n)%n,y);});
+  const P=[];for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)P.push(one(x,y));await Promise.all(P);return out;}
+function sessionView(){
+  const L=cur.mode===0&&cur.laps?cur.laps:[],best=L.best,F=cur.R.fixes,rg=rng(),W=1080,H=Math.round(Math.max(1920,Math.min(2420,1080*innerHeight/Math.max(1,innerWidth)))),P=56,more=H-1920,up=Math.round(Math.min(110,more*.5)),mt=250+up,mh=Math.round((best?560:900)+(more-up)*.6),mw=W-2*P;   // as tall as this phone's screen
+  let a=1,b=1,q=0,r=0;for(let i=best?best.i0:rg.i0;i<=(best?best.i1:rg.i1);i++){const f=F[i];a=Math.min(a,f.mx);q=Math.max(q,f.mx);b=Math.min(b,f.my);r=Math.max(r,f.my);}
+  const pad=70,sc=Math.min((mw-2*pad)/Math.max(1e-9,q-a),(mh-2*pad)/Math.max(1e-9,r-b),256*Math.pow(2,20));
+  return{W,H,P,up,mt,mh,mw,sc,left:(a+q)/2-mw/2/sc,top:(b+r)/2-mh/2/sc,L,best,F,rg};}
+function sessionCanvas(V,tiles){
+  const{W,H,P,up,mt,mh,mw,sc,left,top,L,best,F,rg}=V,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),m=cur.e.meta||{},A=cur.A,I=A.imu;
+  const col={fg:'#f3f4f6',mu:'#8b8f97',pu:'#b06cff',gr:'#34d36b',pn:'#141518'},font=(w,s)=>x.font=w+' '+s+'px Inter,system-ui,sans-serif';
+  const fit=(t,w,s,max)=>{font(w,s);while(s>18&&x.measureText(t).width>max)font(w,--s);},rr=(X,Y,w,h,q)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,q):x.rect(X,Y,w,h);};
   const txt=(t,X,Y,cl,al)=>{x.fillStyle=cl;x.textAlign=al||'left';x.fillText(t,X,Y);};
-  x.fillStyle='#0b0c0e';x.fillRect(0,0,W,H);x.textBaseline='alphabetic';
-  const P=64,L=cur.mode===0&&cur.laps?cur.laps:[],best=L.best,ok=L.filter(l=>!l.del&&!l.bad),d=rideDate(F[0].date,F[0].utc);
-  const name=m.name||(cur.mode===0?(cur.track?cur.track.name:'Track ride'):(m.area||'Adventure ride'));
-  fit(name,800,64,W-2*P);txt(name,P,118,col.fg);
-  font(500,30);txt(d?d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'',P,164,col.mu);
-  // the line: your best lap (or the whole ride), coloured by speed
-  const mt=200,mh=520;x.fillStyle=col.pn;box(P,mt,W-2*P,mh,32);
-  const i0=best?best.i0:rg.i0,i1=best?best.i1:rg.i1;let a=1,b=1,q=0,r=0,vm=1;for(let i=i0;i<=i1;i++){const f=F[i];a=Math.min(a,f.mx);q=Math.max(q,f.mx);b=Math.min(b,f.my);r=Math.max(r,f.my);vm=Math.max(vm,f.kmh);}
-  const pad=56,sc=Math.min((W-2*P-2*pad)/Math.max(1e-12,q-a),(mh-2*pad-20)/Math.max(1e-12,r-b)),ox=W/2-(a+q)/2*sc,oy=mt+mh/2-10-(b+r)/2*sc;
-  x.lineCap=x.lineJoin='round';
-  const go=(w,colr)=>{x.lineWidth=w;let px=null,py=0;for(let i=i0;i<=i1;i++){const f=F[i],X=f.mx*sc+ox,Y=f.my*sc+oy;if(px===null||f.brk){px=X;py=Y;continue;}if(Math.hypot(X-px,Y-py)<2)continue;x.beginPath();x.moveTo(px,py);x.lineTo(X,Y);x.strokeStyle=colr||SPEED_COLS[Math.min(5,Math.floor(f.kmh/vm*6))];x.stroke();px=X;py=Y;}
-    if(best&&px!==null){x.beginPath();x.moveTo(px,py);x.lineTo(F[i0].mx*sc+ox,F[i0].my*sc+oy);x.stroke();}};
-  go(20,'rgba(0,0,0,.55)');go(10);
-  {const lx=P+36,ly=mt+mh-34;font(600,22);txt('slow',lx,ly+7,col.mu);const w0=lx+x.measureText('slow').width+14;SPEED_COLS.forEach((k,i)=>{x.fillStyle=k;x.fillRect(w0+i*30,ly-6,30,10);});txt('fast',w0+194,ly+7,col.mu);}
-  if(best)(font(600,22),txt('Best lap line',W-P-36,mt+mh-27,col.mu,'right'));
-  // the big number
-  let y=mt+mh+124;
-  if(best){font(850,128);txt(fmtLap(best.time),P-4,y,col.pu);const w=x.measureText(fmtLap(best.time)).width;font(700,30);txt('BEST LAP',P+w+26,y-54,col.fg);
+  x.fillStyle='#0b0c0e';x.fillRect(0,0,W,H);
+  const ok=L.filter(l=>!l.del&&!l.bad),d0=rideDate(F[rg.i0].date,F[rg.i0].utc),d1=d0?new Date(+d0+(F[rg.i1].t-F[rg.i0].t)*1000):null;
+  // when and where: this is a session, so the day and the time come first
+  const place=cur.mode===0?(cur.track?cur.track.name:'Track'):(m.area||'Adventure'),same=d0?RIDES.filter(e=>{const d=rideDate((e.sum||{}).date,(e.sum||{}).t0);return d&&d.toDateString()===d0.toDateString()&&(e.meta||{}).track===m.track;}).sort((p,q)=>p.n-q.n):[],nth=same.findIndex(e=>e.n===cur.no)+1;
+  const day=d0?d0.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}):'Session';
+  font(700,27);txt((place+(m.race&&m.race.pos?' · Race':best?' · Session'+(same.length>1&&nth?' '+nth:''):' · Ride')).toUpperCase(),P,84+up,col.mu);
+  const head=m.name||day;fit(head,800,70,W-2*P-(up<70?110:0));txt(head,P,158+up,col.fg);   // clear of the X
+  fit('x',600,36,W);txt((m.name?day+' · ':'')+(d0?fmtClock(d0)+' – '+fmtClock(d1):''),P,212+up,col.fg);
+  // the map
+  x.save();rr(P,mt,mw,mh,30);x.clip();x.fillStyle=col.pn;x.fillRect(P,mt,mw,mh);
+  for(const t of tiles||[])x.drawImage(t.i,P+t.x,mt+t.y,t.k+.7,t.k+.7);
+  if(tiles&&tiles.length){x.fillStyle='rgba(8,9,12,.22)';x.fillRect(P,mt,mw,mh);}
+  x.lineCap=x.lineJoin='round';const X=f=>(f.mx-left)*sc+P,Y=f=>(f.my-top)*sc+mt;
+  const draw=(i0,i1,w,colr,vm,close)=>{let px=null,py=0;x.lineWidth=w;const seg=(ax,ay,bx,by,k)=>{x.beginPath();x.moveTo(ax,ay);x.lineTo(bx,by);x.strokeStyle=k;x.stroke();};
+    if(colr){x.beginPath();x.strokeStyle=colr;}
+    for(let i=i0;i<=i1;i++){const f=F[i],u=X(f),v=Y(f);if(px===null||f.brk){px=u;py=v;if(colr)x.moveTo(u,v);continue;}if(Math.hypot(u-px,v-py)<2)continue;if(colr)x.lineTo(u,v);else seg(px,py,u,v,SPEED_COLS[Math.min(5,Math.floor(f.kmh/vm*6))]);px=u;py=v;}
+    if(close&&px!==null){if(colr)x.lineTo(X(F[i0]),Y(F[i0]));else seg(px,py,X(F[i0]),Y(F[i0]),SPEED_COLS[Math.min(5,Math.floor(F[i0].kmh/vm*6))]);}if(colr)x.stroke();};
+  let vm=1;if(best){for(let i=best.i0;i<=best.i1;i++)vm=Math.max(vm,F[i].kmh);for(const l of L)if(!l.del&&l!==best)draw(l.i0,l.i1,3,'rgba(255,255,255,.42)');}else vm=A.vmax||1;
+  const i0=best?best.i0:rg.i0,i1=best?best.i1:rg.i1;draw(i0,i1,15,'rgba(0,0,0,.6)',1,!!best);draw(i0,i1,8,null,vm,!!best);
+  x.shadowColor='rgba(0,0,0,.9)';x.shadowBlur=8;font(600,21);{const w0=P+26,yy=mt+mh-26;txt('slow',w0,yy,'#fff');const w1=w0+x.measureText('slow').width+12;SPEED_COLS.forEach((k,i)=>{x.fillStyle=k;x.fillRect(w1+i*24,yy-13,24,9);});txt('fast'+(best?' · best lap':''),w1+156,yy,'#fff');}
+  if(tiles&&tiles.length){font(500,17);txt('Imagery © Esri',W-P-22,mt+mh-26,'rgba(255,255,255,.85)','right');}
+  x.restore();
+  // best lap, against your best here on other rides
+  let y=mt+mh+128;
+  if(best){font(850,124);txt(fmtLap(best.time),P-4,y,col.pu);const w=x.measureText(fmtLap(best.time)).width+P+24;font(700,30);txt('Best lap · lap '+best.n,w,y-52,col.fg);
     const o=trRides(cur.track||{}).filter(e=>e.n!==cur.no&&e.meta.best).map(e=>e.meta.best),bo=o.length?Math.min(...o):null;
-    if(bo!==null){const g=best.time-bo;font(600,30);txt(g<-.004?'New best here, by '+(-g).toFixed(2)+' s':g<.005?'Matched my best here':'+'+g.toFixed(2)+' s off my best here',P+w+26,y-12,g<.005?col.gr:col.mu);}}
-  else{const t=fmtDist(F[rg.i1].d-F[rg.i0].d);font(850,128);txt(t,P-4,y,col.fg);const w=x.measureText(t).width;font(700,30);txt('RIDDEN',P+w+26,y-54,col.fg);font(600,30);txt('in '+fmtDur(A.moving),P+w+26,y-12,col.mu);}
-  // the numbers worth showing: the first six this ride has
-  const S=[],add=(v,k)=>S.push([v,k]);
+    if(bo!==null){const g=best.time-bo;font(600,28);txt(g<-.004?'New best here, by '+(-g).toFixed(2)+' s':g<.005?'Matched my best here':'+'+g.toFixed(2)+' s off my best here',w,y-10,g<.005?col.gr:col.mu);}}
+  else{const t=fmtDist(F[rg.i1].d-F[rg.i0].d);font(850,124);txt(t,P-4,y,col.fg);const w=x.measureText(t).width+P+24;font(700,30);txt('Ridden',w,y-52,col.fg);font(600,28);txt('in '+fmtDur(A.moving),w,y-10,col.mu);}
+  const S=[],add=(v,k)=>S.push([String(v),k]);
   if(best){if(m.race&&m.race.pos)add('P'+m.race.pos+(m.race.of?' of '+m.race.of:''),'Race finish');add(ok.length,ok.length===1?'Lap':'Laps');add(fmtLap(mean(ok.map(l=>l.time))),'Average lap');const k=consist(L);if(k)add(k.score,'Consistency');add(Math.max(...ok.map(l=>l.vmax)).toFixed(0)+' km/h','Top speed');
-    if(I&&I.mostAir)add(I.mostAir.air.toFixed(2)+' s','Biggest air');add(fmtDist(F[rg.i1].d-F[rg.i0].d),'Ridden');if(I&&I.jumps.length)add(I.jumps.length,'Jumps');add(fmtDur(A.moving),'Riding time');}
+    if(I&&I.mostAir)add(I.mostAir.air.toFixed(2)+' s','Biggest air');add(fmtDur(A.moving),'Riding time');add(fmtDist(F[rg.i1].d-F[rg.i0].d),'Ridden');}
   else{add(A.vmax.toFixed(0)+' km/h','Top speed');if(A.moving>0)add((A.dist/A.moving*3.6).toFixed(0)+' km/h','Average');add(Math.round(A.climb)+' m','Climbed');if(I&&I.jumps.length){add(I.jumps.length,'Jumps');if(I.mostAir)add(I.mostAir.air.toFixed(2)+' s','Biggest air');}if(I&&I.longWh)add(I.longWh.dur.toFixed(1)+' s','Longest wheelie');add(fmtDur(A.dur),'Total time');}
-  const N=S.slice(0,6),gw=20,cw=(W-2*P-2*gw)/3,ch=138;y+=44;
-  N.forEach(([v,k],i)=>{const X=P+(i%3)*(cw+gw),Y=y+Math.floor(i/3)*(ch+gw);x.fillStyle=col.pn;box(X,Y,cw,ch,22);fit(String(v),800,46,cw-48);txt(String(v),X+24,Y+66,col.fg);font(500,25);txt(k,X+24,Y+106,col.mu);});
-  y+=Math.ceil(N.length/3)*(ch+gw)+14;
-  // every lap as a bar: shorter = closer to the best
-  const bh=H-70-y;if(ok.length>=3&&bh>50){const Lb=L.filter(l=>!l.del),n=Lb.length,g=Math.min(8,240/n),w=(W-2*P-(n-1)*g)/n,mx=Math.max(.5,...ok.map(l=>l.time-best.time));
-    Lb.forEach((l,i)=>{const h=l===best?8:Math.max(10,Math.min(1,(l.time-best.time)/mx)*(bh-6));x.fillStyle=l===best?col.pu:l.bad?'#3a3e48':'#5d6168';box(P+i*(w+g),y+bh-h,w,h,Math.min(6,w/2));});}
-  font(700,24);txt('RideTracker',W-P,H-26,col.mu,'right');if(ok.length>=3&&bh>50){font(500,22);txt('Every lap · shorter = closer to the best',P,H-26,col.mu);}
+  const N=S.slice(0,6),gw=16,cw=(mw-2*gw)/3,ch=124;y+=36;
+  N.forEach(([v,k],i)=>{const u=P+(i%3)*(cw+gw),v0=y+Math.floor(i/3)*(ch+gw);x.fillStyle=col.pn;rr(u,v0,cw,ch,20);x.fill();fit(v,800,44,cw-44);txt(v,u+22,v0+60,col.fg);font(500,24);txt(k,u+22,v0+98,col.mu);});
+  y+=Math.ceil(N.length/3)*(ch+gw)+34;
+  // every lap of the session
+  const Q=L.filter(l=>!l.del);if(best&&Q.length){const room=H-64-y,nc=Q.length>16?3:2,most=Math.floor(room/40)*nc,show=Q.slice(0,Q.length>most?most-1:most),rows=Math.ceil(Math.min(Q.length,most)/nc),rh=Math.min(56,room/rows),fs=Math.min(30,rh*.62),w=(mw-(nc-1)*34)/nc;
+    show.forEach((l,i)=>{const u=P+Math.floor(i/rows)*(w+34),v=y+(i%rows)*rh+rh*.7,k=l===best?col.pu:l.bad?'#5d6168':col.fg;font(600,fs*.85);txt(l.n,u,v,col.mu);font(l===best?800:650,fs);txt(fmtLap(l.time),u+52,v,k);font(500,fs*.85);txt(l===best?'best':l.bad?l.flag:'+'+(l.time-best.time).toFixed(2),u+w,v,l===best?col.pu:col.mu,'right');});
+    if(Q.length>most){font(500,24);txt('+'+(Q.length-show.length)+' more',W-P,H-26,col.mu,'right');}}
+  font(700,22);txt('RideTracker',P,H-26,'#5d6168');
   return c;}
-let shareURL=null;
-$('shareBtn').onclick=async()=>{if(!cur||!cur.R.fixes.length)return;$('rideMenu').hidden=true;
-  try{const c=shareCanvas(),b=await new Promise(r=>c.toBlob(r,'image/png'));if(!b)throw new Error('no picture');
-    const f=new File([b],'ride.png',{type:'image/png'});
-    if(navigator.canShare&&navigator.canShare({files:[f]}))try{await navigator.share({files:[f]});return;}catch(x){if(x&&x.name==='AbortError')return;}   // you closed the share menu
-    if(shareURL)URL.revokeObjectURL(shareURL);shareURL=URL.createObjectURL(b);                      // no share menu here: show it instead
-    $('shareImg').src=shareURL;$('shareNote').textContent='Hold the picture to save or share it.';$('shareBox').hidden=false;
+let shareURL=null,shareFile=null,shareRun=0;
+const shareClose=()=>{shareRun++;$('shareBox').hidden=true;document.body.style.overflow='';};
+$('shareBtn').onclick=async()=>{if(!cur||!cur.R.fixes.length)return;$('rideMenu').hidden=true;const run=++shareRun,c0=cur;
+  const put=async c=>{const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.93));if(!b)throw new Error('no picture');if(run!==shareRun||cur!==c0)return;
+    if(shareURL)URL.revokeObjectURL(shareURL);shareURL=URL.createObjectURL(b);shareFile=new File([b],'session.jpg',{type:'image/jpeg'});$('shareImg').src=shareURL;$('shareBox').hidden=false;document.body.style.overflow='hidden';};
+  try{const V=sessionView();await put(sessionCanvas(V,null));                       // straight away, then again once the satellite pictures are in
+    const t=await satTiles(V.left,V.top,V.sc,V.mw,V.mh);if(run!==shareRun||cur!==c0)return;
+    if(t.length)await put(sessionCanvas(V,t));else toast('No satellite view without mobile data');
   }catch(x){toast('Could not make the picture: '+x.message);}};
-$('shareX').onclick=()=>{$('shareBox').hidden=true;};
-$('shareSave').onclick=()=>{const a=document.createElement('a');a.href=shareURL;a.download='ride.png';document.body.appendChild(a);a.click();a.remove();};
+$('shareX').onclick=shareClose;
+$('shareImg').onclick=async()=>{const f=shareFile;if(!f||!navigator.canShare||!navigator.canShare({files:[f]}))return;try{await navigator.share({files:[f]});}catch(x){}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('shareBox').hidden)shareClose();});
 /* ---------- trim a ride ---------- */
 function endTrim(){trimming=null;document.body.classList.remove('trimming');$('trimPanel').hidden=true;}
 // Drove off with it still recording? The last stop of 2 min+ that is followed by going 1 km+ outside everywhere

@@ -1,5 +1,5 @@
 // Keeps the MX page working with no signal: the page itself, and every map tile you've already looked at.
-const APP = 'rt-app-v100', TILES = 'mx-tiles-v1', LIBS = 'rt-libs-v1', MAX_TILES = 4000;
+const APP = 'rt-app-v101', TILES = 'mx-tiles-v1', LIBS = 'rt-libs-v1', MAX_TILES = 4000;
 const SHELL = ['./', './index.html', './manifest.json', './icon.svg'];
 
 const LIB_URLS = ['https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'];
@@ -19,9 +19,11 @@ self.addEventListener('fetch', e => {
   // Map tiles: from the phone if we have them, otherwise fetch and keep.
   if (/arcgisonline\.com|tile\.openstreetmap\.org/.test(u.hostname)) {
     e.respondWith(caches.open(TILES).then(async c => {
-      const hit = await c.match(e.request);
-      if (hit) return hit;
-      const r = await fetch(e.request);
+      // The session picture needs tiles it's allowed to copy ("cors"). Tiles saved by older versions aren't, so those are
+      // fetched once more. New ones are always saved in the copyable form, which works for the map too.
+      const hit = await c.match(e.request, { ignoreVary: true });
+      if (hit && !(hit.type === 'opaque' && e.request.mode === 'cors')) return hit;
+      const r = await fetch(new Request(e.request.url, { mode: 'cors', credentials: 'omit' })).catch(x => { if (e.request.mode === 'cors') throw x; return fetch(e.request); });
       if (r.ok || r.type === 'opaque') { c.put(e.request, r.clone()); trim(c); }
       return r;
     }));
