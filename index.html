@@ -434,7 +434,7 @@ body.island main{padding-bottom:190px}#toast{bottom:calc(92px + env(safe-area-in
   <div class="card help"><h3>Not working?</h3>
     <p><b>Can't connect:</b> Chrome on Android, Bluefy on iPhone. Or switch the unit off and on.</p>
     <p style="margin:0"><b>No GPS:</b> needs open sky - give it a minute.</p></div>
-  <p class="note" style="text-align:center;margin:4px 0 20px">RideTracker v5.5.1</p>
+  <p class="note" style="text-align:center;margin:4px 0 20px">RideTracker v5.5.2</p>
 </section>
 <section id="v-tracks" hidden>
   <div id="trList"></div>
@@ -1873,12 +1873,13 @@ async function satTiles(left,top,sc,w,h){
   const one=(x,y)=>new Promise(r=>{const i=new Image(),t=setTimeout(()=>r(),7000);i.crossOrigin='anonymous';i.onload=()=>{clearTimeout(t);out.push({i,x:(x/n-left)*sc,y:(y/n-top)*sc,k});r();};i.onerror=()=>{clearTimeout(t);r();};i.src=SAT(z,((x%n)+n)%n,y);});
   const P=[];for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)P.push(one(x,y));await Promise.all(P);return out;}
 function sessionView(){
-  const L=cur.mode===0&&cur.laps?cur.laps:[],best=L.best,F=cur.R.fixes,rg=rng(),W=1080,H=Math.round(Math.max(1920,Math.min(2420,1080*innerHeight/Math.max(1,innerWidth)))),P=56,more=H-1920,up=Math.round(Math.min(110,more*.5)),mt=250+up,mh=Math.round((best?560:900)+(more-up)*.6),mw=W-2*P;   // as tall as this phone's screen
+  const L=cur.mode===0&&cur.laps?cur.laps:[],best=L.best,F=cur.R.fixes,rg=rng(),W=1080,H=Math.round(Math.max(1920,Math.min(2420,1080*innerHeight/Math.max(1,innerWidth)))),P=56,more=H-1920,up=Math.round(Math.min(110,more*.5)),mt=250+up,mw=W-2*P,
+    nl=L.filter(l=>!l.del).length,nc=nl<=8?1:nl<=16?2:3,mh=best?Math.round(Math.max(560,Math.min(1080,H-mt-542-Math.ceil(nl/nc)*62))):Math.round(900+(more-up)*.6);   // few laps: the map gets the room   // as tall as this phone's screen
   let a=1,b=1,q=0,r=0;for(let i=best?best.i0:rg.i0;i<=(best?best.i1:rg.i1);i++){const f=F[i];a=Math.min(a,f.mx);q=Math.max(q,f.mx);b=Math.min(b,f.my);r=Math.max(r,f.my);}
   const pad=70,sc=Math.min((mw-2*pad)/Math.max(1e-9,q-a),(mh-2*pad)/Math.max(1e-9,r-b),256*Math.pow(2,20));
-  return{W,H,P,up,mt,mh,mw,sc,left:(a+q)/2-mw/2/sc,top:(b+r)/2-mh/2/sc,L,best,F,rg};}
+  return{W,H,P,up,nc,mt,mh,mw,sc,left:(a+q)/2-mw/2/sc,top:(b+r)/2-mh/2/sc,L,best,F,rg};}
 function sessionCanvas(V,tiles){
-  const{W,H,P,up,mt,mh,mw,sc,left,top,L,best,F,rg}=V,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),m=cur.e.meta||{},A=cur.A,I=A.imu;
+  const{W,H,P,up,nc,mt,mh,mw,sc,left,top,L,best,F,rg}=V,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),m=cur.e.meta||{},A=cur.A,I=A.imu;
   const col={fg:'#f3f4f6',mu:'#8b8f97',pu:'#b06cff',gr:'#34d36b',pn:'#141518'},font=(w,s)=>x.font=w+' '+s+'px Inter,system-ui,sans-serif';
   const fit=(t,w,s,max)=>{font(w,s);while(s>18&&x.measureText(t).width>max)font(w,--s);},rr=(X,Y,w,h,q)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,q):x.rect(X,Y,w,h);};
   const txt=(t,X,Y,cl,al)=>{x.fillStyle=cl;x.textAlign=al||'left';x.fillText(t,X,Y);};
@@ -1908,17 +1909,18 @@ function sessionCanvas(V,tiles){
   let y=mt+mh+128;
   if(best){font(850,124);txt(fmtLap(best.time),P-4,y,col.pu);const w=x.measureText(fmtLap(best.time)).width+P+24;font(700,30);txt('Best lap · lap '+best.n,w,y-52,col.fg);
     const o=trRides(cur.track||{}).filter(e=>e.n!==cur.no&&e.meta.best).map(e=>e.meta.best),bo=o.length?Math.min(...o):null;
-    if(bo!==null){const g=best.time-bo;font(600,28);txt(g<-.004?'New best here, by '+(-g).toFixed(2)+' s':g<.005?'Matched my best here':'+'+g.toFixed(2)+' s off my best here',w,y-10,g<.005?col.gr:col.mu);}}
+    if(bo!==null&&best.time<bo*1.1){const g=best.time-bo;font(600,28);txt(g<-.004?'New best here, by '+(-g).toFixed(2)+' s':g<.005?'Matched my best here':'+'+g.toFixed(2)+' s off my best here',w,y-10,g<.005?col.gr:col.mu);}}
   else{const t=fmtDist(F[rg.i1].d-F[rg.i0].d);font(850,124);txt(t,P-4,y,col.fg);const w=x.measureText(t).width+P+24;font(700,30);txt('Ridden',w,y-52,col.fg);font(600,28);txt('in '+fmtDur(A.moving),w,y-10,col.mu);}
+  let mv=0;for(let i=rg.i0+1;i<=rg.i1;i++){const f=F[i],p=F[i-1];if(!f.brk&&f.mv&&p.mv&&f.kmh>=2&&p.kmh>=2)mv+=f.t-p.t;}   // same as the ride page: first to last time over the line
   const S=[],add=(v,k)=>S.push([String(v),k]);
   if(best){if(m.race&&m.race.pos)add('P'+m.race.pos+(m.race.of?' of '+m.race.of:''),'Race finish');add(ok.length,ok.length===1?'Lap':'Laps');add(fmtLap(mean(ok.map(l=>l.time))),'Average lap');const k=consist(L);if(k)add(k.score,'Consistency');add(Math.max(...ok.map(l=>l.vmax)).toFixed(0)+' km/h','Top speed');
-    if(I&&I.mostAir)add(I.mostAir.air.toFixed(2)+' s','Biggest air');add(fmtDur(A.moving),'Riding time');add(fmtDist(F[rg.i1].d-F[rg.i0].d),'Ridden');}
+    if(I&&I.mostAir)add(I.mostAir.air.toFixed(2)+' s','Biggest air');add(fmtDur(mv),'Riding time');add(fmtDist(F[rg.i1].d-F[rg.i0].d),'Ridden');}
   else{add(A.vmax.toFixed(0)+' km/h','Top speed');if(A.moving>0)add((A.dist/A.moving*3.6).toFixed(0)+' km/h','Average');add(Math.round(A.climb)+' m','Climbed');if(I&&I.jumps.length){add(I.jumps.length,'Jumps');if(I.mostAir)add(I.mostAir.air.toFixed(2)+' s','Biggest air');}if(I&&I.longWh)add(I.longWh.dur.toFixed(1)+' s','Longest wheelie');add(fmtDur(A.dur),'Total time');}
   const N=S.slice(0,6),gw=16,cw=(mw-2*gw)/3,ch=124;y+=36;
   N.forEach(([v,k],i)=>{const u=P+(i%3)*(cw+gw),v0=y+Math.floor(i/3)*(ch+gw);x.fillStyle=col.pn;rr(u,v0,cw,ch,20);x.fill();fit(v,800,44,cw-44);txt(v,u+22,v0+60,col.fg);font(500,24);txt(k,u+22,v0+98,col.mu);});
   y+=Math.ceil(N.length/3)*(ch+gw)+34;
   // every lap of the session
-  const Q=L.filter(l=>!l.del);if(best&&Q.length){const room=H-64-y,nc=Q.length>16?3:2,most=Math.floor(room/40)*nc,show=Q.slice(0,Q.length>most?most-1:most),rows=Math.ceil(Math.min(Q.length,most)/nc),rh=Math.min(56,room/rows),fs=Math.min(30,rh*.62),w=(mw-(nc-1)*34)/nc;
+  const Q=L.filter(l=>!l.del);if(best&&Q.length){const room=H-64-y,most=Math.floor(room/40)*nc,show=Q.slice(0,Q.length>most?most-1:most),rows=Math.ceil(Math.min(Q.length,most)/nc),rh=Math.min(74,room/rows),fs=Math.min(34,rh*.56),w=(mw-(nc-1)*34)/nc;
     show.forEach((l,i)=>{const u=P+Math.floor(i/rows)*(w+34),v=y+(i%rows)*rh+rh*.7,k=l===best?col.pu:l.bad?'#5d6168':col.fg;font(600,fs*.85);txt(l.n,u,v,col.mu);font(l===best?800:650,fs);txt(fmtLap(l.time),u+52,v,k);font(500,fs*.85);txt(l===best?'best':l.bad?l.flag:'+'+(l.time-best.time).toFixed(2),u+w,v,l===best?col.pu:col.mu,'right');});
     if(Q.length>most){font(500,24);txt('+'+(Q.length-show.length)+' more',W-P,H-26,col.mu,'right');}}
   font(700,22);txt('RideTracker',P,H-26,'#5d6168');
