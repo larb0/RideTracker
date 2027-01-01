@@ -449,7 +449,7 @@ nav#nav.slide button{position:relative}nav#nav.slide button.on{background:none}
   <div class="card help"><h3>Not working?</h3>
     <p><b>Can't connect:</b> Chrome on Android, Bluefy on iPhone. Or switch the unit off and on.</p>
     <p style="margin:0"><b>No GPS:</b> needs open sky - give it a minute.</p></div>
-  <p class="note" style="text-align:center;margin:4px 0 20px">RideTracker v5.6.1</p>
+  <p class="note" style="text-align:center;margin:4px 0 20px">RideTracker v5.7.0</p>
 </section>
 <section id="v-tracks" hidden>
   <div id="trList"></div>
@@ -498,7 +498,9 @@ nav#nav.slide button{position:relative}nav#nav.slide button.on{background:none}
   <div class="card stShut" id="stCard">
     <button class="lapsHead" id="stHead"><span class="lbl">Unit</span><span id="stSum"></span><i id="stChev">&#9662;</i></button>
     <div id="stBody" data-unit style="margin-top:12px"><div class="setRow" style="border-top:0;padding-top:0"><label for="setName"><b>Name</b></label>
-      <input id="setName" type="text" maxlength="20" placeholder="MX-…"></div><div class="kv" id="dStatus"></div></div>
+      <input id="setName" type="text" maxlength="20" placeholder="MX-…"></div><div class="kv" id="dStatus"></div>
+      <div class="setRow" id="calRow" style="margin-top:12px" hidden><label for="calV"><b>Multimeter reads</b><span class="note" id="calNote">Measured at the boost converter's IN+ and IN−</span></label>
+        <div style="display:flex;gap:8px;align-items:center"><input id="calV" type="text" inputmode="decimal" maxlength="5" placeholder="V" style="width:76px"><button class="btn" id="calGo">Set</button></div></div></div>
   </div>
   <div class="card">
     <div id="details">
@@ -2500,10 +2502,16 @@ function renderSettings(live){
     ['IMU',S.imu?(S.imu.ok?S.imu.chip+' · logging '+S.imu.rate+' samples/s':(S.has.imu?'Not found - check the wiring (optional)':'Switched off')):'-'],
     ['Firmware','v'+S.fw+' · boot '+S.boot+' · up '+fmtDur(S.up)+' · last start: '+S.reset]];
   $('dStatus').innerHTML=kv.map(([k,v])=>`<span>${k}</span><div>${esc(v)}</div>`).join('');
+  $('calRow').hidden=S.battCal===undefined||!S.has.battery||S.batt<0;
   $('oldBox').hidden=!S.old.count;if(S.old.count)$('oldMsg').textContent=S.old.count+' files from v1 testing, '+(S.old.bytes/1048576).toFixed(1)+' MB';
 }
 async function setSetting(body){try{S=await BLE.json('settings',body);renderSettings(true);refreshState();}catch(x){toast('Could not save - connect to the unit first');}}
 $('setMode').onclick=e=>{const b=e.target.closest('button');if(b)setSetting('mode='+b.dataset.m);};
+// battery reading: the unit keeps the correction itself, so every unit runs the same firmware
+$('calGo').onclick=async()=>{const v=parseFloat($('calV').value.replace(',','.')),mv=Math.round(v*1000);
+  if(!(mv>=2500&&mv<=4400)){toast('Type the cell voltage, like 3.98');return;}
+  try{S=await BLE.json('settings','battmv='+mv);$('calV').value='';renderSettings(true);refreshState();toast('Battery set - now shows '+(S.battMv/1000).toFixed(2)+' V');}
+  catch(x){toast(/10%/.test(x.message)?'Over 10% out - check the multimeter reading and the divider':'Could not save - connect to the unit first');}};
 $('setRadio').onclick=e=>{const b=e.target.closest('button');if(b)setSetting('radio='+b.dataset.r);};
 $('setName').onchange=()=>{const v=$('setName').value.replace(/[^\x20-\x7e]/g,'').replace(/["\\<>&]/g,'').trim().slice(0,20);$('setName').value=v;setSetting('name='+encodeURIComponent(v));toast('Renamed - Bluetooth shows the new name next time you connect');};
 $('gwIn').value=gateW();$('gwV').textContent=gateW();
